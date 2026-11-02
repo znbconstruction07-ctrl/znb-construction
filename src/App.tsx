@@ -804,22 +804,22 @@ export function App() {
             </section>
 
             {/* Contractor Logos */}
-            <section className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
+            <section className="py-16 sm:py-24 bg-gradient-to-b from-slate-50 via-slate-100/70 to-slate-50 border-b border-slate-200">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <span className="text-xs uppercase tracking-widest text-slate-500 font-bold mb-8 block">
+                <span className="text-xs sm:text-sm uppercase tracking-widest text-slate-700 font-bold mb-8 sm:mb-10 block">
                   Trusted Partner to Major UK Tier-1 Main Contractors & Engineering Groups
                 </span>
-                <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+                <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 max-w-6xl mx-auto">
                   {CLIENT_LOGOS.map((client, idx) => (
                     <div 
                       key={idx} 
-                      className="h-20 w-44 flex items-center justify-center p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:border-[#3b82f6] hover:shadow-md transition-all duration-200"
+                      className="h-24 w-44 sm:h-28 sm:w-56 flex items-center justify-center p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-[#2563eb] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 group"
                       title={client.name}
                     >
                       <img 
                         src={client.image} 
                         alt={client.name} 
-                        className="max-h-full max-w-full object-contain transition-transform duration-200 hover:scale-105" 
+                        className="max-h-14 sm:max-h-16 max-w-[85%] w-auto object-contain transition-transform duration-200 group-hover:scale-105" 
                       />
                     </div>
                   ))}

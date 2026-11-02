@@ -756,17 +756,17 @@ export const TESTIMONIALS_DATA: Testimonial[] = [
 ];
 
 export const CLIENT_LOGOS = [
-  { name: 'Heyrod', image: '/assets/Layer-1-dark.png' },
-  { name: 'Graham', image: '/assets/Layer-2-dark.png' },
-  { name: 'Jennings', image: '/assets/Layer-3-dark.png' },
-  { name: 'J. Reddington', image: '/assets/Layer-4-dark.png' },
-  { name: 'Morrisroe', image: '/assets/Layer-5-dark.png' },
-  { name: 'Thames Formwork', image: '/assets/Layer-6-dark.png' },
-  { name: 'MPB', image: '/assets/Layer-7-dark.png' },
-  { name: 'Laing O’Rourke', image: '/assets/Layer-8-dark.png' },
-  { name: 'Wills Bros', image: '/assets/logo-wills-bros.png' },
-  { name: 'Midwest', image: '/assets/logo-midwest.png' },
-  { name: 'Tide Construction', image: '/assets/logo-tide.png' },
+  { name: 'J. Reddington', image: '/assets/client_logos_v2/j_reddington.png' },
+  { name: 'Jennings', image: '/assets/client_logos_v2/jennings.png' },
+  { name: 'Laing O’Rourke', image: '/assets/client_logos_v2/laing_orourke.png' },
+  { name: 'Morrisroe', image: '/assets/client_logos_v2/morrisroe.png' },
+  { name: 'MPB', image: '/assets/client_logos_v2/mpb.png' },
+  { name: 'Thames Formwork', image: '/assets/client_logos_v2/thames_formwork.png' },
+  { name: 'Heyrod', image: '/assets/client_logos_v2/heyrod.png' },
+  { name: 'Graham', image: '/assets/client_logos_v2/graham.png' },
+  { name: 'Midwest', image: '/assets/client_logos_v2/midwest.png' },
+  { name: 'Wills Bros', image: '/assets/client_logos_v2/wills_bros.png' },
+  { name: 'Tide Construction', image: '/assets/client_logos_v2/tide.png' },
 ];
 
 export const JOB_LISTINGS: JobListing[] = [
