@@ -345,29 +345,29 @@ export function App() {
 
       {/* Main Clean Sticky Navigation */}
       <nav aria-label="Main Navigation" className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 transition-all duration-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
           {/* Logo brand mark */}
-          <div 
+          <button 
             onClick={() => navigateTo('home', '/')} 
-            className="flex items-center gap-3 cursor-pointer group"
+            className="flex items-center gap-3 cursor-pointer group shrink-0 text-left focus:outline-none border-none bg-transparent p-0"
           >
             <img 
               src="/assets/znb-logo.jpg" 
               alt="ZNB Construction Ltd Logo" 
               className="h-10 sm:h-11 w-auto rounded border border-slate-200 shadow-xs group-hover:scale-105 transition-transform" 
             />
-            <div className="flex flex-col">
-              <span className="font-extrabold text-slate-950 text-base sm:text-lg tracking-tight uppercase leading-none">
+            <div className="hidden sm:flex flex-col">
+              <span className="font-extrabold text-slate-950 text-sm sm:text-base tracking-tight uppercase leading-none whitespace-nowrap">
                 ZNB CONSTRUCTION LTD
               </span>
-              <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider mt-1">
+              <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider mt-1 whitespace-nowrap">
                 Specialist Concrete & Slipform
               </span>
             </div>
-          </div>
+          </button>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden xl:flex items-center gap-7 text-xs font-bold text-slate-700">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-6 text-xs font-bold text-slate-700 whitespace-nowrap shrink-0">
             <button 
               onClick={() => navigateTo('home', '/')} 
               className={`hover:text-[#29295d] transition py-1 cursor-pointer ${currentRoute === 'home' ? 'text-[#29295d] border-b-2 border-[#29295d]' : ''}`}
@@ -442,16 +442,16 @@ export function App() {
           </div>
 
           {/* Action CTAs */}
-          <div className="hidden xl:flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-2 xl:gap-3 shrink-0">
             <button 
               onClick={() => navigateTo('contact', '/contact')}
-              className="btn-primary text-xs uppercase tracking-wider py-2.5 px-4 font-bold shadow-md whitespace-nowrap cursor-pointer"
+              className="btn-primary text-xs uppercase tracking-wider py-2.5 px-3.5 xl:px-4 font-bold shadow-md whitespace-nowrap cursor-pointer"
             >
               Request a Quote
             </button>
             <a 
               href={`tel:${COMPANY_PROFILE.contact.office.replace(/\s+/g, '')}`}
-              className="btn-secondary text-xs font-semibold py-2.5 px-3.5 whitespace-nowrap flex items-center gap-1.5"
+              className="btn-secondary text-xs font-semibold py-2.5 px-3 xl:px-3.5 whitespace-nowrap flex items-center gap-1.5"
             >
               <Phone className="w-3.5 h-3.5 text-[#29295d]" />
               <span>{COMPANY_PROFILE.contact.office}</span>
@@ -461,7 +461,7 @@ export function App() {
           {/* Mobile hamburger */}
           <button 
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)} 
-            className="xl:hidden p-2 text-slate-600 hover:text-slate-950 focus:outline-none cursor-pointer"
+            className="lg:hidden p-2 text-slate-600 hover:text-slate-950 focus:outline-none cursor-pointer"
             aria-label="Toggle navigation"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -804,22 +804,22 @@ export function App() {
             </section>
 
             {/* Contractor Logos */}
-            <section className="py-16 sm:py-24 bg-gradient-to-b from-slate-50 via-slate-100/70 to-slate-50 border-b border-slate-200">
+            <section className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <span className="text-xs sm:text-sm uppercase tracking-widest text-slate-700 font-bold mb-8 sm:mb-10 block">
+                <span className="text-xs uppercase tracking-widest text-slate-500 font-bold mb-8 block">
                   Trusted Partner to Major UK Tier-1 Main Contractors & Engineering Groups
                 </span>
-                <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 max-w-6xl mx-auto">
+                <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
                   {CLIENT_LOGOS.map((client, idx) => (
                     <div 
                       key={idx} 
-                      className="h-24 w-44 sm:h-28 sm:w-56 flex items-center justify-center p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-[#2563eb] hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200 group"
+                      className="h-20 w-44 flex items-center justify-center p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:border-[#3b82f6] hover:shadow-md transition-all duration-200"
                       title={client.name}
                     >
                       <img 
                         src={client.image} 
                         alt={client.name} 
-                        className="max-h-14 sm:max-h-16 max-w-[85%] w-auto object-contain transition-transform duration-200 group-hover:scale-105" 
+                        className="max-h-full max-w-full object-contain transition-transform duration-200 hover:scale-105" 
                       />
                     </div>
                   ))}
