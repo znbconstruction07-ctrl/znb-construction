@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://znbconstruction.co.uk/sitemap.xml
