@@ -28,6 +28,7 @@
     scroll-behavior: smooth;
     color-scheme: light;
     background-color: #f8fafc;
+    font-size: 16px;
   }
 
   body {
@@ -35,9 +36,11 @@
     min-height: 100vh;
     background-color: #f8fafc;
     color: #090e17;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 1rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
     overflow-x: clip;
   }
 
@@ -73,13 +76,40 @@ h1, h2, h3, h4, h5, h6 {
   color: #090e17;
 }
 
+/* Ensure headings on dark backgrounds are bright crisp pure white */
+.text-white h1, .text-white h2, .text-white h3, .text-white h4, .text-white h5, .text-white h6,
+.bg-slate-950 h1, .bg-slate-950 h2, .bg-slate-950 h3, .bg-slate-950 h4, .bg-slate-950 h5, .bg-slate-950 h6,
+.bg-slate-900 h1, .bg-slate-900 h2, .bg-slate-900 h3, .bg-slate-900 h4, .bg-slate-900 h5, .bg-slate-900 h6,
+section.text-white h1, section.text-white h2, section.text-white h3,
+section[class*="from-[#1e1e4a]"] h1, section[class*="from-[#1e1e4a]"] h2, section[class*="from-[#1e1e4a]"] h3,
+section[class*="from-[#1e1e4a]"] h4, section[class*="from-[#1e1e4a]"] h5, section[class*="from-[#1e1e4a]"] h6 {
+  color: #ffffff !important;
+}
+
+/* Ensure hero section headings on light backgrounds are solid dark black/navy */
+section.bg-gradient-to-b h1,
+section.bg-gradient-to-b h2,
+section.bg-gradient-to-b h3,
+.text-slate-950 {
+  color: #090e17 !important;
+}
+
 .font-mono-tech {
   font-family: 'JetBrains Mono', monospace;
 }
 
 p {
-  color: #475569;
-  line-height: 1.7;
+  color: #1e293b;
+  line-height: 1.75;
+}
+
+/* Ensure paragraphs and spans inside dark sections are bright, clear and visible */
+.text-white p,
+.bg-slate-950 p,
+.bg-slate-900 p,
+[class*="from-[#1e1e4a]"] p,
+[class*="from-[#1e2338]"] p {
+  color: #f1f5f9 !important;
 }
 
 /* Crisp Minimal Architectural Cards */
@@ -229,4 +259,66 @@ p {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
+}
+
+/* High-Legibility & Ultra-Clear Text Rules Across All Sections */
+.text-slate-600 {
+  color: #1e293b !important; /* deep slate-800: ultra-crisp high contrast */
+}
+
+.text-slate-500 {
+  color: #334155 !important; /* slate-700: clear, bold and easily readable */
+}
+
+.text-slate-400 {
+  color: #475569 !important; /* slate-600: prominent metadata */
+}
+
+label {
+  color: #090e17 !important; /* rich black for all form labels */
+  font-weight: 700 !important;
+}
+
+/* Ensure white and light text on all dark backgrounds, footers, and call-to-action sections */
+.text-white,
+.text-white *,
+.bg-slate-950,
+.bg-slate-950 p,
+.bg-slate-950 span,
+.bg-slate-950 li,
+.bg-slate-950 address,
+.bg-slate-950 button,
+.bg-slate-900,
+.bg-slate-900 p,
+.bg-slate-900 span,
+.bg-slate-900 li,
+.bg-slate-900 address,
+.bg-slate-900 button,
+section[class*="from-[#1e1e4a]"],
+section[class*="from-[#1e1e4a]"] * {
+  --tw-text-opacity: 1;
+}
+
+.bg-slate-950 p,
+.bg-slate-950 li button,
+.bg-slate-950 address p,
+.bg-slate-950 .text-slate-300,
+.bg-slate-950 .text-slate-400 {
+  color: #e2e8f0 !important; /* ultra-crisp slate-200 for flawless footer legibility */
+}
+
+section[class*="from-[#1e1e4a]"] h3,
+section[class*="from-[#1e1e4a]"] h2,
+section[class*="from-[#1e1e4a]"] h1 {
+  color: #ffffff !important;
+}
+
+section[class*="from-[#1e1e4a]"] p,
+section[class*="from-[#1e1e4a]"] .text-slate-200,
+section[class*="from-[#1e1e4a]"] .text-slate-300 {
+  color: #f8fafc !important; /* pure legible light contrast on dark callout */
+}
+
+section[class*="from-[#1e1e4a]"] span {
+  color: #93c5fd !important;
 }

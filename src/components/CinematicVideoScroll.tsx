@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowDown, Play, Sparkles } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
 
 interface CinematicVideoScrollProps {
   totalFrames?: number;
@@ -7,8 +7,7 @@ interface CinematicVideoScrollProps {
 }
 
 export const CinematicVideoScroll: React.FC<CinematicVideoScrollProps> = ({
-  totalFrames = 220,
-  onExploreClick,
+  totalFrames = 210,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -21,6 +20,13 @@ export const CinematicVideoScroll: React.FC<CinematicVideoScrollProps> = ({
   const currentFrameRef = useRef<number>(0);
   const targetFrameRef = useRef<number>(0);
   const lastDrawnImageRef = useRef<HTMLImageElement | null>(null);
+
+  // Computed layout state for covering the watermark with LinkedIn button
+  const [badgePos, setBadgePos] = useState<{ left: number; top: number; visible: boolean }>({
+    left: 0,
+    top: 0,
+    visible: false,
+  });
 
   // Progressive frame preloading with robust error resilience
   useEffect(() => {
@@ -132,7 +138,8 @@ export const CinematicVideoScroll: React.FC<CinematicVideoScrollProps> = ({
 
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Support crisp Retina/4K displays (up to 3x DPR on iPhone/iPad/Mac Pro)
+    const dpr = Math.min(window.devicePixelRatio || 1, 3);
 
     if (canvas.width !== Math.round(width * dpr) || canvas.height !== Math.round(height * dpr)) {
       canvas.width = Math.round(width * dpr);
@@ -157,9 +164,19 @@ export const CinematicVideoScroll: React.FC<CinematicVideoScrollProps> = ({
       offsetX = (width - drawWidth) / 2;
     }
 
+    // Enable high-quality image smoothing on the rendering context
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+
     ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
     ctx.restore();
     lastDrawnImageRef.current = img;
+
+    // Calculate watermark position in canvas coordinates
+    // Watermark is at relative position: x = 90.89%, y = 83.89% of video frame
+    const markX = offsetX + drawWidth * 0.9089;
+    const markY = offsetY + drawHeight * 0.8389;
+    setBadgePos({ left: markX, top: markY, visible: true });
   };
 
   // High-performance RAF lerp loop (interpolates targetFrame smoothly)
@@ -167,8 +184,8 @@ export const CinematicVideoScroll: React.FC<CinematicVideoScrollProps> = ({
     const lerp = (start: number, end: number, factor: number) => start + (end - start) * factor;
 
     const tick = () => {
-      // Smooth interpolation towards target frame
-      currentFrameRef.current = lerp(currentFrameRef.current, targetFrameRef.current, 0.2);
+      // Smooth interpolation towards target frame with gentle easing factor
+      currentFrameRef.current = lerp(currentFrameRef.current, targetFrameRef.current, 0.08);
       const targetIndex = Math.max(0, Math.min(totalFrames - 1, Math.round(currentFrameRef.current)));
 
       drawFrame(targetIndex);
@@ -248,84 +265,69 @@ export const CinematicVideoScroll: React.FC<CinematicVideoScrollProps> = ({
     <div
       ref={containerRef}
       className="relative w-full bg-[#1e2338]"
-      style={{ height: '240vh' }}
+      style={{ height: '420vh' }}
     >
-      {/* Sticky Fullscreen Player: pinned cleanly directly below the 80px (h-20) main navbar */}
-      <div className="sticky top-20 h-[calc(100vh-5rem)] w-full overflow-hidden flex items-center justify-center bg-[#1e2338] z-20">
+      {/* Sticky Fullscreen Player: pinned cleanly below sticky navbar */}
+      <div className="sticky top-18 sm:top-20 h-[calc(100dvh-4.5rem)] sm:h-[calc(100dvh-5rem)] w-full overflow-hidden flex items-center justify-center bg-[#1e2338] z-20">
         {/* Render Canvas */}
         <canvas
           ref={canvasRef}
           className="w-full h-full block object-cover"
         />
 
-        {/* Top HUD: Status Bar */}
-        <div className="absolute top-6 sm:top-8 left-0 right-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between pointer-events-none z-30">
-          <div className="flex items-center gap-3 bg-[#1e2338]/85 backdrop-blur-md px-4 py-2 rounded-full border border-blue-400/20 text-xs text-slate-200 shadow-xl">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#3b82f6] animate-pulse" />
-            <span className="font-mono-tech tracking-wider uppercase font-semibold text-[11px] text-[#93c5fd]">
+        {/* Top HUD: Status Bar (Responsive on Mobile, Tablet & Desktop) */}
+        <div className="absolute top-3 sm:top-6 lg:top-8 left-0 right-0 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between pointer-events-none z-30">
+          <div className="flex items-center gap-2 sm:gap-3 bg-[#1e2338]/90 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-blue-400/20 text-xs text-slate-200 shadow-xl">
+            <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#3b82f6] animate-pulse shrink-0" />
+            <span className="font-mono-tech tracking-wider uppercase font-semibold text-[10px] sm:text-[11px] text-[#93c5fd] truncate max-w-[150px] sm:max-w-none">
               Slipform Engineering Sequence
             </span>
           </div>
 
-          <div className="flex items-center gap-3 bg-[#1e2338]/85 backdrop-blur-md px-4 py-2 rounded-full border border-blue-400/20 text-xs text-slate-200 shadow-xl font-mono-tech">
-            <span className="text-slate-300">{stage.step}</span>
-            <span className="text-slate-500">|</span>
-            <span className="text-[#93c5fd] font-bold">{Math.round(currentProgress * 100)}% SCROLLED</span>
+          <div className="flex items-center gap-2 sm:gap-3 bg-[#1e2338]/90 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-blue-400/20 text-xs text-slate-200 shadow-xl font-mono-tech">
+            <span className="text-slate-300 hidden md:inline text-[11px]">{stage.step}</span>
+            <span className="text-slate-500 hidden md:inline">|</span>
+            <span className="text-[#93c5fd] font-bold text-[10px] sm:text-xs">{Math.round(currentProgress * 100)}% SCROLLED</span>
           </div>
         </div>
 
-        {/* Compact Right-Aligned Overlay Card */}
-        <div className="absolute bottom-8 right-4 sm:right-8 md:right-12 z-30 pointer-events-none max-w-sm sm:max-w-md w-full">
-          <div className="bg-[#1e2338]/90 backdrop-blur-xl border border-blue-400/25 rounded-2xl p-5 sm:p-6 shadow-2xl relative overflow-hidden">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="badge-amber text-[10px]">
-                <Sparkles className="w-3 h-3 text-[#3b82f6]" />
-                {stage.badge}
-              </span>
-            </div>
+        {/* LinkedIn Button positioned directly over the Gemini logo */}
+        {badgePos.visible && (
+          <a
+            href="https://uk.linkedin.com/company/www.znbconstruction.co.uk"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Visit ZNB Construction Ltd on LinkedIn"
+            title="Follow ZNB Construction Ltd on LinkedIn"
+            style={{
+              left: `${badgePos.left}px`,
+              top: `${badgePos.top}px`,
+              transform: 'translate(-50%, -50%)',
+            }}
+            className="absolute z-30 flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full bg-[#0a66c2] hover:bg-[#004182] text-white shadow-2xl border-2 sm:border-3 border-white hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer pointer-events-auto"
+          >
+            <svg className="w-8 h-8 sm:w-9 sm:h-9 md:w-11 md:h-11 fill-current" viewBox="0 0 24 24">
+              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+            </svg>
+          </a>
+        )}
 
-            <h2 className="text-lg sm:text-xl font-extrabold text-white tracking-tight uppercase leading-snug mb-1.5">
+        {/* Bottom Clean Floating Stage Tag: clear, legible, non-intrusive */}
+        <div className="absolute bottom-12 sm:bottom-10 left-1/2 -translate-x-1/2 z-30 pointer-events-none w-full max-w-lg px-4 text-center">
+          <div className="inline-flex flex-col items-center gap-1 bg-[#1e2338]/85 backdrop-blur-md px-5 py-2.5 rounded-2xl border border-blue-400/20 shadow-xl">
+            <span className="text-[10px] sm:text-xs font-mono-tech uppercase tracking-wider text-[#93c5fd] font-bold">
+              {stage.badge}
+            </span>
+            <span className="text-xs sm:text-sm font-extrabold text-white uppercase tracking-tight">
               {stage.title}
-            </h2>
-
-            <p className="text-xs text-slate-300 leading-relaxed mb-4 font-normal">
-              {stage.subtitle}
-            </p>
-
-            {/* Scrub Progress Bar */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between text-[11px] font-mono-tech text-slate-400">
-                <span className="flex items-center gap-1.5 text-[#93c5fd] font-semibold">
-                  <Play className="w-3 h-3 fill-[#93c5fd] text-[#93c5fd]" /> Frame-by-frame scrub
-                </span>
-                <span>{Math.round(currentFrameRef.current) + 1} / {totalFrames}</span>
-              </div>
-              <div className="w-full h-1.5 bg-slate-800/80 rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-gradient-to-r from-[#29295d] via-[#3b82f6] to-[#60a5fa] transition-all duration-75 rounded-full"
-                  style={{ width: `${Math.max(4, currentProgress * 100)}%` }}
-                />
-              </div>
-
-              {onExploreClick && (
-                <div className="pt-2 pointer-events-auto flex items-center justify-between">
-                  <button
-                    onClick={onExploreClick}
-                    className="text-xs uppercase font-bold text-[#93c5fd] hover:text-white transition flex items-center gap-1.5 cursor-pointer font-mono-tech"
-                  >
-                    <span>View Completed Projects</span>
-                    <span>→</span>
-                  </button>
-                </div>
-              )}
-            </div>
+            </span>
           </div>
         </div>
 
         {/* Scroll Indicator Prompt */}
-        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 text-[11px] font-mono-tech uppercase tracking-widest text-slate-300 pointer-events-none z-30 animate-bounce">
-          <ArrowDown className="w-3.5 h-3.5 text-[#93c5fd]" />
-          <span>Scroll down to advance build</span>
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 text-[10px] sm:text-[11px] font-mono-tech uppercase tracking-widest text-slate-300/80 pointer-events-none z-30 animate-bounce">
+          <ArrowDown className="w-3 sm:w-3.5 h-3 sm:h-3.5 text-[#93c5fd]" />
+          <span>Scroll slowly to view process</span>
         </div>
 
         {/* Preload Status Indicator */}

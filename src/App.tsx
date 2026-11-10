@@ -31,6 +31,9 @@ import {
   TESTIMONIALS_DATA, 
   CLIENT_LOGOS, 
   JOB_LISTINGS,
+  SECTORS_DATA,
+  DELIVERY_METHODOLOGY,
+  SAFETY_QUALITY_COMMITMENTS,
   type ServiceItem,
   type CaseStudy
 } from './data/siteData';
@@ -344,30 +347,30 @@ export function App() {
       <ConcreteGridBackground />
 
       {/* Main Clean Sticky Navigation */}
-      <nav aria-label="Main Navigation" className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 transition-all duration-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <nav aria-label="Main Navigation" className="sticky top-0 z-50 bg-white/98 backdrop-blur-md border-b border-slate-200 transition-all duration-200 shadow-xs">
+        <div className="w-full max-w-[1520px] mx-auto px-3 sm:px-5 lg:px-6 h-18 sm:h-20 flex items-center justify-between gap-2 lg:gap-3 xl:gap-5">
           {/* Logo brand mark */}
           <button 
             onClick={() => navigateTo('home', '/')} 
-            className="flex items-center gap-3 cursor-pointer group shrink-0 text-left focus:outline-none border-none bg-transparent p-0"
+            className="flex items-center gap-2 sm:gap-2.5 cursor-pointer group shrink-0 text-left focus:outline-none border-none bg-transparent p-0"
           >
             <img 
               src="/assets/znb-logo.jpg" 
               alt="ZNB Construction Ltd Logo" 
-              className="h-10 sm:h-11 w-auto rounded border border-slate-200 shadow-xs group-hover:scale-105 transition-transform" 
+              className="h-9 sm:h-10 w-auto rounded border border-slate-200 shadow-xs group-hover:scale-105 transition-transform" 
             />
-            <div className="hidden sm:flex flex-col">
-              <span className="font-extrabold text-slate-950 text-sm sm:text-base tracking-tight uppercase leading-none whitespace-nowrap">
+            <div className="flex flex-col">
+              <span className="font-extrabold text-slate-950 text-xs sm:text-sm tracking-tight uppercase leading-none whitespace-nowrap">
                 ZNB CONSTRUCTION LTD
               </span>
-              <span className="text-[10px] text-slate-500 font-semibold uppercase tracking-wider mt-1 whitespace-nowrap">
+              <span className="text-[9px] sm:text-[10px] text-[#29295d] font-bold uppercase tracking-wider mt-0.5 whitespace-nowrap">
                 Specialist Concrete & Slipform
               </span>
             </div>
           </button>
 
-          {/* Desktop Navigation Links */}
-          <div className="hidden lg:flex items-center gap-4 xl:gap-6 text-xs font-bold text-slate-700 whitespace-nowrap shrink-0">
+          {/* Desktop Navigation Links - ALWAYS IN THE NAVBAR on all desktop/laptop viewports (lg: >=1024px) */}
+          <div className="hidden lg:flex items-center gap-2.5 xl:gap-4 2xl:gap-5 text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-800 whitespace-nowrap shrink-0">
             <button 
               onClick={() => navigateTo('home', '/')} 
               className={`hover:text-[#29295d] transition py-1 cursor-pointer ${currentRoute === 'home' ? 'text-[#29295d] border-b-2 border-[#29295d]' : ''}`}
@@ -442,35 +445,35 @@ export function App() {
           </div>
 
           {/* Action CTAs */}
-          <div className="hidden md:flex items-center gap-2 xl:gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <button 
               onClick={() => navigateTo('contact', '/contact')}
-              className="btn-primary text-xs uppercase tracking-wider py-2.5 px-3.5 xl:px-4 font-bold shadow-md whitespace-nowrap cursor-pointer"
+              className="btn-primary text-[11px] xl:text-xs uppercase tracking-wider py-2 xl:py-2.5 px-2.5 sm:px-3.5 xl:px-4 font-bold shadow-xs whitespace-nowrap cursor-pointer"
             >
               Request a Quote
             </button>
             <a 
               href={`tel:${COMPANY_PROFILE.contact.office.replace(/\s+/g, '')}`}
-              className="btn-secondary text-xs font-semibold py-2.5 px-3 xl:px-3.5 whitespace-nowrap flex items-center gap-1.5"
+              className="btn-secondary hidden sm:flex text-[11px] xl:text-xs font-bold py-2 xl:py-2.5 px-2 sm:px-3 whitespace-nowrap items-center gap-1 xl:gap-1.5"
             >
               <Phone className="w-3.5 h-3.5 text-[#29295d]" />
               <span>{COMPANY_PROFILE.contact.office}</span>
             </a>
-          </div>
 
-          {/* Mobile hamburger */}
-          <button 
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)} 
-            className="lg:hidden p-2 text-slate-600 hover:text-slate-950 focus:outline-none cursor-pointer"
-            aria-label="Toggle navigation"
-          >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+            {/* Mobile hamburger toggle ONLY for tablets and mobile devices (< 1024px) */}
+            <button 
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)} 
+              className="lg:hidden p-2 text-slate-700 hover:text-slate-950 focus:outline-none cursor-pointer rounded-lg hover:bg-slate-100 transition-colors"
+              aria-label="Toggle navigation"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
         </div>
 
-        {/* Mobile menu drawer */}
+        {/* Mobile & Tablet menu drawer (only below lg: 1024px) */}
         {mobileMenuOpen && (
-          <div className="xl:hidden glass-panel border-t border-slate-200 px-6 py-6 flex flex-col gap-4 text-base font-semibold">
+          <div className="lg:hidden glass-panel border-t border-slate-200 px-6 py-6 flex flex-col gap-4 text-base font-semibold shadow-2xl bg-white/98">
             <button onClick={() => navigateTo('home', '/')} className="text-left py-2 border-b border-slate-100">Home</button>
             <button onClick={() => navigateTo('about', '/about')} className="text-left py-2 border-b border-slate-100">About Us</button>
             <button onClick={() => navigateTo('team', '/team')} className="text-left py-2 border-b border-slate-100">Our Team</button>
@@ -513,7 +516,7 @@ export function App() {
           <div>
             {/* Cinematic High-Quality Scroll Video Animation Sequence */}
             <CinematicVideoScroll 
-              totalFrames={220} 
+              totalFrames={210} 
               onExploreClick={() => navigateTo('projects', '/projects')} 
             />
 
@@ -536,10 +539,10 @@ export function App() {
                 </div>
                 
                 {/* EXACT CLIENT HEADING REQUIREMENT */}
-                <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-950 mb-6 leading-[1.08] max-w-4xl">
-                  Specialist Concrete & <br />
+                <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-950 mb-6 leading-[1.12] sm:leading-[1.08] max-w-4xl uppercase px-2">
+                  SPECIALIST CONCRETE & <br className="hidden sm:inline" />
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#29295d] via-[#3b82f6] to-[#1e1e4a]">
-                    Slipform Contractors
+                    SLIPFORM CONTRACTORS
                   </span>
                 </h1>
 
@@ -563,35 +566,44 @@ export function App() {
                 </div>
 
                 {/* Metric Strip */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-4xl text-left pt-8 border-t border-slate-200">
-                  <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 w-full max-w-4xl text-left pt-8 border-t border-slate-200">
+                  <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
                     <span className="block text-2xl sm:text-3xl font-extrabold text-slate-950 font-mono-tech">2013</span>
                     <div className="mt-2">
                       <span className="text-xs uppercase text-slate-800 font-bold tracking-wide block">Established</span>
                       <span className="text-[11px] text-slate-500">Manchester & UK-Wide</span>
                     </div>
                   </div>
-                  <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
+                  <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
                     <span className="block text-2xl sm:text-3xl font-extrabold text-slate-950 font-mono-tech">50 Floors</span>
                     <div className="mt-2">
                       <span className="text-xs uppercase text-slate-800 font-bold tracking-wide block">Full Slipform</span>
                       <span className="text-[11px] text-slate-500">Croydon & UK Cores</span>
                     </div>
                   </div>
-                  <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
+                  <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
                     <span className="block text-2xl sm:text-3xl font-extrabold text-slate-950 font-mono-tech">36,000 m³</span>
                     <div className="mt-2">
                       <span className="text-xs uppercase text-slate-800 font-bold tracking-wide block">MECD Concrete</span>
                       <span className="text-[11px] text-slate-500">4,500t rebar fixed</span>
                     </div>
                   </div>
-                  <div className="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
-                    <span className="block text-2xl sm:text-3xl font-extrabold text-slate-950 font-mono-tech">100% CSCS</span>
-                    <div className="mt-2">
-                      <span className="text-xs uppercase text-slate-800 font-bold tracking-wide block">CHAS SSIP</span>
-                      <span className="text-[11px] text-slate-500">Vetted Operatives</span>
+                  <a 
+                    href={COMPANY_PROFILE.accreditations.chasCertPath} 
+                    target="_blank" 
+                    rel="noreferrer" 
+                    className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between hover:border-[#2563eb] hover:shadow-md transition group cursor-pointer text-left"
+                    title="Click to view verified CHAS SSIP Certificate"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="block text-2xl sm:text-3xl font-extrabold text-slate-950 font-mono-tech">100% CSCS</span>
+                      <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-[#2563eb] transition" />
                     </div>
-                  </div>
+                    <div className="mt-2">
+                      <span className="text-xs uppercase text-slate-800 font-bold tracking-wide block group-hover:text-[#2563eb] transition">CHAS SSIP (2027)</span>
+                      <span className="text-[11px] text-slate-500">Verified Contractor [CDM]</span>
+                    </div>
+                  </a>
                 </div>
               </div>
             </section>
@@ -637,19 +649,10 @@ export function App() {
                 <div className="lg:col-span-5">
                   <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-xl relative">
                     <img 
-                      src="/assets/rockingham/05_Slipform_Climb.webp" 
+                      src="/assets/slipform-cores-watkin-jones.jpg" 
                       alt="ZNB Slipform Rig in Progress" 
-                      className="w-full h-80 sm:h-96 object-cover"
+                      className="w-full h-80 sm:h-96 md:h-[420px] object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
-                    <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-white/95 backdrop-blur border border-slate-200 text-xs shadow-md">
-                      <span className="font-mono-tech text-[#29295d] uppercase font-bold tracking-wider block mb-1">
-                        Turnkey Vertical Solutions
-                      </span>
-                      <p className="text-slate-600">
-                        Proven vertical core delivery beside live rail, high-density residential towers, and complex city-centre sites.
-                      </p>
-                    </div>
                   </div>
                 </div>
               </div>
@@ -806,14 +809,14 @@ export function App() {
             {/* Contractor Logos */}
             <section className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <span className="text-xs uppercase tracking-widest text-slate-500 font-bold mb-8 block">
+                <span className="text-xs sm:text-sm uppercase tracking-widest text-slate-600 font-extrabold mb-8 block">
                   Trusted Partner to Major UK Tier-1 Main Contractors & Engineering Groups
                 </span>
-                <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+                <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-7">
                   {CLIENT_LOGOS.map((client, idx) => (
                     <div 
                       key={idx} 
-                      className="h-20 w-44 flex items-center justify-center p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:border-[#3b82f6] hover:shadow-md transition-all duration-200"
+                      className="h-24 w-52 flex items-center justify-center p-4 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-[#2563eb] hover:shadow-lg transition-all duration-200"
                       title={client.name}
                     >
                       <img 
@@ -821,6 +824,192 @@ export function App() {
                         alt={client.name} 
                         className="max-h-full max-w-full object-contain transition-transform duration-200 hover:scale-105" 
                       />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* Core Sectors & Market Experience (HG & GRAHAM Benchmark) */}
+            <section className="py-20 sm:py-24 bg-white border-b border-slate-200">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
+                  <div>
+                    <div className="badge-amber mb-3">Sector Expertise</div>
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-950 uppercase tracking-tight">
+                      Sectors We Transform
+                    </h2>
+                    <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">
+                      Specialist reinforced concrete, full slipform packages, and high-tolerance placing across four core market sectors.
+                    </p>
+                  </div>
+                  <button 
+                    onClick={() => navigateTo('projects', '/projects')} 
+                    className="btn-secondary self-start md:self-auto text-xs py-3 px-6 cursor-pointer"
+                  >
+                    Explore Sector Portfolios <ArrowRight className="w-3.5 h-3.5 text-[#29295d]" />
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  {SECTORS_DATA.map((sector) => (
+                    <div 
+                      key={sector.id} 
+                      className="card-clean bg-white border border-slate-200 overflow-hidden flex flex-col justify-between group hover:border-[#2563eb] transition-all duration-300"
+                    >
+                      <div className="relative h-64 overflow-hidden">
+                        <img 
+                          src={sector.image} 
+                          alt={sector.title} 
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent" />
+                        <div className="absolute bottom-4 left-4 right-4">
+                          <span className="text-[11px] font-mono-tech uppercase font-bold text-blue-300 block mb-1">
+                            {sector.subtitle}
+                          </span>
+                          <h3 className="text-xl sm:text-2xl font-extrabold text-white">
+                            {sector.title}
+                          </h3>
+                        </div>
+                      </div>
+
+                      <div className="p-6 sm:p-7 flex flex-col justify-between flex-grow">
+                        <p className="text-sm text-slate-600 mb-6 leading-relaxed">
+                          {sector.description}
+                        </p>
+
+                        <div className="space-y-4 pt-4 border-t border-slate-100">
+                          <div>
+                            <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-2">
+                              Notable Scheme Deliveries
+                            </span>
+                            <div className="flex flex-wrap gap-2">
+                              {sector.keyProjects.map((p, idx) => (
+                                <span 
+                                  key={idx} 
+                                  className="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 border border-slate-200"
+                                >
+                                  {p}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-3 pt-3 border-t border-slate-100 bg-slate-50 p-3 rounded-xl">
+                            {sector.metrics.map((m, idx) => (
+                              <div key={idx}>
+                                <span className="block text-[10px] uppercase font-bold text-slate-400">{m.label}</span>
+                                <span className="text-sm font-extrabold text-[#29295d] font-mono-tech">{m.value}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* Construction Delivery Methodology (OBR Group Technical Formula Benchmark) */}
+            <section className="py-20 sm:py-24 bg-white border-b border-slate-200 relative overflow-hidden">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div className="text-center max-w-3xl mx-auto mb-16">
+                  <div className="badge-amber mb-3">
+                    Engineered Execution
+                  </div>
+                  <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-950 uppercase tracking-tight mb-4">
+                    The Turnkey Delivery Formula
+                  </h2>
+                  <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                    A rigorous 3-stage methodology refined across high-rise cores, transfer structures, and 24-hour continuous concrete pours throughout the UK.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                  {DELIVERY_METHODOLOGY.map((pillar) => (
+                    <div 
+                      key={pillar.number} 
+                      className="p-8 rounded-2xl bg-slate-50 border border-slate-200 shadow-sm flex flex-col justify-between hover:border-[#2563eb] hover:shadow-xl transition-all duration-300"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between mb-6">
+                          <span className="text-5xl font-extrabold font-mono-tech text-[#29295d]">
+                            {pillar.number}
+                          </span>
+                          <span className="text-xs font-mono-tech uppercase font-bold px-2.5 py-1 rounded bg-blue-100 text-[#1e1e4a] border border-blue-200">
+                            Stage {pillar.number}
+                          </span>
+                        </div>
+                        <h3 className="text-xl sm:text-2xl font-extrabold text-slate-950 mb-2">{pillar.title}</h3>
+                        <span className="text-xs font-mono-tech font-bold text-[#2563eb] block mb-4 uppercase tracking-wider">{pillar.subtitle}</span>
+                        <p className="text-sm text-slate-700 leading-relaxed mb-6 font-medium">
+                          {pillar.description}
+                        </p>
+                      </div>
+
+                      <div className="pt-5 border-t border-slate-200 space-y-2.5">
+                        {pillar.points.map((pt, i) => (
+                          <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-800 font-semibold">
+                            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                            <span>{pt}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* Quality, Safety & Accreditation Benchmarks */}
+            <section className="py-20 sm:py-24 bg-slate-50 border-b border-slate-200">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
+                  <div>
+                    <div className="badge-amber mb-3">Accreditation & Quality</div>
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-950 uppercase tracking-tight">
+                      Safety & Operational Commitments
+                    </h2>
+                    <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">
+                      Verified standards underpinning all site operations, protecting personnel and guaranteeing programme certainty.
+                    </p>
+                  </div>
+                  <button 
+                    onClick={() => navigateTo('health-safety', '/health-and-safety')} 
+                    className="btn-primary self-start md:self-auto text-xs py-3 px-6 cursor-pointer"
+                  >
+                    View H&S & Accreditations <ShieldCheck className="w-4 h-4 ml-1" />
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                  {SAFETY_QUALITY_COMMITMENTS.map((item, idx) => (
+                    <div 
+                      key={idx} 
+                      className="card-clean bg-white p-7 border border-slate-200 flex flex-col justify-between hover:shadow-lg transition-all"
+                    >
+                      <div>
+                        <div className="flex items-center justify-between mb-4">
+                          <span className="text-[10px] font-mono-tech uppercase font-bold px-2 py-0.5 rounded bg-blue-50 text-[#1e1e4a] border border-blue-200">
+                            {item.tag}
+                          </span>
+                          <span className="text-2xl font-extrabold text-[#29295d] font-mono-tech">
+                            {item.stat}
+                          </span>
+                        </div>
+                        <h3 className="font-extrabold text-slate-950 text-base mb-2">
+                          {item.title}
+                        </h3>
+                        <p className="text-xs text-slate-600 leading-relaxed mb-4">
+                          {item.description}
+                        </p>
+                      </div>
+                      <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-500">
+                        <span>Metric</span>
+                        <span className="text-slate-900 font-bold">{item.statLabel}</span>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -869,22 +1058,34 @@ export function App() {
             </section>
 
             {/* Bottom Call to Action Bar */}
-            <section className="py-20 sm:py-24 bg-slate-950 text-white border-b border-slate-900">
+            <section className="py-20 sm:py-24 bg-gradient-to-br from-[#1e1e4a] via-[#29295d] to-[#0f172a] text-white border-b border-slate-900 shadow-2xl">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left">
                 <div className="max-w-2xl">
-                  <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-3">
+                  <span className="text-xs font-mono-tech uppercase tracking-widest text-blue-300 font-bold block mb-2">
+                    Nationwide Tender Enquiries & Plant Mobilisation
+                  </span>
+                  <h3 className="text-3xl sm:text-4xl font-extrabold text-white mb-3 tracking-tight">
                     Need a Quote or Have an Urgent Concrete Requirement?
                   </h3>
-                  <p className="text-sm text-slate-400">
-                    Contact our estimating team today for Full Slipform Packages, Reinforced Concrete Frames, or emergency assistance.
+                  <p className="text-base text-slate-200 font-normal leading-relaxed">
+                    Contact our Manchester estimating team today for Full Slipform Packages, Reinforced Concrete Frames, or rapid emergency assistance.
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 shrink-0">
-                  <button onClick={() => navigateTo('contact', '/contact')} className="btn-amber py-3.5 px-7 text-sm font-bold">
+                  <button onClick={() => navigateTo('contact', '/contact')} className="btn-amber py-4 px-8 text-sm font-bold shadow-xl cursor-pointer">
                     Submit Project Drawings
                   </button>
-                  <a href={`tel:${COMPANY_PROFILE.contact.office}`} className="btn-secondary py-3.5 px-6 text-sm font-semibold">
+                  <a href={`tel:${COMPANY_PROFILE.contact.office}`} className="btn-secondary py-4 px-7 text-sm font-bold shadow-xl flex items-center gap-2">
                     <Phone className="w-4 h-4 text-[#29295d]" /> {COMPANY_PROFILE.contact.office}
+                  </a>
+                  <a 
+                    href={COMPANY_PROFILE.contact.linkedin} 
+                    target="_blank" 
+                    rel="noreferrer" 
+                    className="inline-flex items-center gap-2 bg-[#0a66c2] hover:bg-[#084e96] text-white py-4 px-6 text-sm font-bold rounded-xl shadow-xl transition-colors"
+                  >
+                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    <span>LinkedIn Profile</span>
                   </a>
                 </div>
               </div>
@@ -1412,61 +1613,101 @@ export function App() {
                   </div>
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="text-xs bg-emerald-50 text-emerald-800 border border-emerald-200 px-3.5 py-1.5 rounded-full font-bold">
-                      Membership No.: 170693
+                      Membership No.: {COMPANY_PROFILE.accreditations.chasMembershipNo}
                     </span>
                     <span className="text-xs bg-blue-50 text-[#1e1e4a] border border-blue-200 px-3.5 py-1.5 rounded-full font-bold">
                       SSIP Approved [CDM]
                     </span>
+                    <span className="text-xs bg-slate-100 text-slate-700 border border-slate-200 px-3.5 py-1.5 rounded-full font-semibold">
+                      Valid Until: {COMPANY_PROFILE.accreditations.chasValidUntil}
+                    </span>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {/* Certificate 1 */}
-                  <div className="card-clean bg-slate-50/70 p-7 border border-slate-200 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center gap-3 mb-3">
-                        <FileText className="w-8 h-8 text-[#29295d] shrink-0" />
-                        <div>
-                          <h4 className="font-bold text-slate-950 text-base">CHAS SSIP Certificate</h4>
-                          <span className="text-xs text-slate-500">SSIP Approved Contractor [CDM]</span>
-                        </div>
-                      </div>
-                      <p className="text-xs text-slate-600 mb-6 leading-relaxed">
-                        Demonstrating compliance with CHAS standards in line with the requirements of SSIP Core Criteria and UK H&S Legislation.
-                      </p>
-                    </div>
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-8">
+                  {/* Certificate Interactive Preview */}
+                  <div className="lg:col-span-5 flex flex-col items-center">
                     <a 
                       href={COMPANY_PROFILE.accreditations.chasCertPath} 
                       target="_blank" 
                       rel="noreferrer"
-                      className="btn-secondary text-xs py-2.5 flex items-center justify-center gap-2"
+                      className="group relative block rounded-xl overflow-hidden border border-slate-200 shadow-md hover:shadow-xl transition-all duration-200"
                     >
-                      <ExternalLink className="w-4 h-4 text-[#29295d]" /> View Verified Certificate (PDF)
+                      <img 
+                        src={COMPANY_PROFILE.accreditations.chasPreviewImage} 
+                        alt="CHAS Certificate of Accreditation ZNB Construction Ltd" 
+                        className="w-full max-w-[340px] h-auto object-contain transition-transform duration-200 group-hover:scale-102"
+                      />
+                      <div className="absolute inset-0 bg-[#29295d]/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span className="btn-primary text-xs py-2 px-4 shadow-lg flex items-center gap-1.5">
+                          <ExternalLink className="w-3.5 h-3.5" /> View Full PDF
+                        </span>
+                      </div>
                     </a>
+                    <span className="text-[11px] text-slate-400 mt-2 font-mono-tech">
+                      Certificate ID: {COMPANY_PROFILE.accreditations.chasCertNumber.slice(0, 16)}...
+                    </span>
                   </div>
 
-                  {/* Certificate 2 */}
-                  <div className="card-clean bg-slate-50/70 p-7 border border-slate-200 flex flex-col justify-between">
+                  {/* Certificate Audit Details & Download */}
+                  <div className="lg:col-span-7 flex flex-col justify-between space-y-5">
                     <div>
-                      <div className="flex items-center gap-3 mb-3">
-                        <FileText className="w-8 h-8 text-[#29295d] shrink-0" />
+                      <div className="flex items-center gap-3 mb-2">
+                        <ShieldCheck className="w-7 h-7 text-emerald-600 shrink-0" />
                         <div>
-                          <h4 className="font-bold text-slate-950 text-base">Standard GB Certificate</h4>
-                          <span className="text-xs text-slate-500">CHAS Standards Compliance Document</span>
+                          <h4 className="font-extrabold text-slate-950 text-lg">CHAS SSIP Standard Accreditation</h4>
+                          <span className="text-xs text-slate-500 font-medium">Stage 1 Safety Schemes in Procurement [CDM Core Criteria]</span>
                         </div>
                       </div>
-                      <p className="text-xs text-slate-600 mb-6 leading-relaxed">
-                        Full compliance verification via SSIP Portal & Veriforce ONE audit databases.
+                      <p className="text-sm text-slate-600 leading-relaxed mt-3">
+                        ZNB Construction Ltd has been awarded official certification after demonstrating compliance with CHAS standards in line with the requirements of SSIP Core Criteria and UK Health & Safety Legislation.
                       </p>
                     </div>
-                    <a 
-                      href={COMPANY_PROFILE.accreditations.standardGbCertPath} 
-                      target="_blank" 
-                      rel="noreferrer"
-                      className="btn-secondary text-xs py-2.5 flex items-center justify-center gap-2"
-                    >
-                      <ExternalLink className="w-4 h-4 text-[#29295d]" /> View Verified Certificate (PDF)
-                    </a>
+
+                    {/* Meta specs list */}
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                      <div>
+                        <span className="block text-[10px] uppercase font-bold text-slate-400">Status</span>
+                        <span className="font-bold text-emerald-700 flex items-center gap-1 mt-0.5">
+                          <CheckCircle2 className="w-3.5 h-3.5" /> Certified
+                        </span>
+                      </div>
+                      <div>
+                        <span className="block text-[10px] uppercase font-bold text-slate-400">Valid Until</span>
+                        <span className="font-bold text-slate-900 font-mono-tech mt-0.5 block">{COMPANY_PROFILE.accreditations.chasValidUntil}</span>
+                      </div>
+                      <div>
+                        <span className="block text-[10px] uppercase font-bold text-slate-400">Membership No.</span>
+                        <span className="font-bold text-slate-900 font-mono-tech mt-0.5 block">{COMPANY_PROFILE.accreditations.chasMembershipNo}</span>
+                      </div>
+                      <div>
+                        <span className="block text-[10px] uppercase font-bold text-slate-400">Issue Date</span>
+                        <span className="font-medium text-slate-700 font-mono-tech mt-0.5 block">{COMPANY_PROFILE.accreditations.chasDateOfIssue}</span>
+                      </div>
+                      <div className="sm:col-span-2">
+                        <span className="block text-[10px] uppercase font-bold text-slate-400">Verification Source</span>
+                        <span className="font-medium text-slate-700 mt-0.5 block">SSIP Portal & Veriforce ONE</span>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap gap-3 pt-2">
+                      <a 
+                        href={COMPANY_PROFILE.accreditations.chasCertPath} 
+                        target="_blank" 
+                        rel="noreferrer"
+                        className="btn-primary text-xs py-3 px-5 flex items-center justify-center gap-2"
+                      >
+                        <FileText className="w-4 h-4" /> Download CHAS Certificate (PDF)
+                      </a>
+                      <a 
+                        href="https://www.ssipportal.org.uk/" 
+                        target="_blank" 
+                        rel="noreferrer"
+                        className="btn-secondary text-xs py-3 px-4 flex items-center justify-center gap-2"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5 text-[#29295d]" /> Verify on SSIP Portal
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -2028,25 +2269,31 @@ export function App() {
       </main>
 
       {/* Comprehensive Refined Footer */}
-      <footer className="bg-slate-950 border-t border-slate-900 pt-16 pb-12 text-slate-400 text-xs">
+      <footer className="bg-slate-950 border-t border-slate-900 pt-16 pb-12 text-slate-300 text-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
           {/* Brand Column */}
           <div className="lg:col-span-2">
-            <div className="flex items-center gap-3 mb-4">
-              <img src="/assets/znb-logo.jpg" alt="ZNB Logo" className="h-10 w-auto rounded border border-slate-800" />
+            <div className="flex items-center gap-3.5 sm:gap-4 mb-4">
+              <img src="/assets/znb-logo.jpg" alt="ZNB Logo" className="h-14 w-auto rounded-lg border border-slate-700 shadow-sm" />
               <div>
-                <span className="block font-bold text-white text-base">ZNB CONSTRUCTION LTD</span>
-                <span className="block text-[10px] uppercase text-[#3b82f6] tracking-widest font-semibold">Specialist Concrete & Slipform • Est. 2013</span>
+                <span className="block font-extrabold text-white text-xl tracking-tight">ZNB CONSTRUCTION LTD</span>
+                <span className="block text-xs uppercase text-[#60a5fa] tracking-widest font-bold mt-1">Specialist Concrete & Slipform • Est. 2013</span>
               </div>
             </div>
-            <p className="text-xs text-slate-400 leading-relaxed mb-6 max-w-sm">
+            <p className="text-sm text-slate-300 leading-relaxed mb-6 max-w-sm">
               Established in Manchester in 2013, delivering full slipform packages, reinforced concrete works, formwork, reinforcement fixing, concrete placing and finishing, and skilled site operatives nationwide.
             </p>
             <div className="flex items-center gap-3">
-              <span className="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-[11px] text-slate-300 font-medium">
-                CHAS SSIP 170693
-              </span>
-              <span className="px-2.5 py-1 rounded bg-slate-900 border border-slate-800 text-[11px] text-slate-300 font-medium">
+              <a 
+                href={COMPANY_PROFILE.accreditations.chasCertPath} 
+                target="_blank" 
+                rel="noreferrer"
+                className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-emerald-400 font-bold hover:border-emerald-500/50 transition flex items-center gap-1.5"
+                title="View Verified CHAS SSIP Certificate"
+              >
+                <ShieldCheck className="w-4 h-4 text-emerald-400" /> CHAS SSIP 170693 (2027)
+              </a>
+              <span className="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 font-semibold">
                 Family-Run Business
               </span>
             </div>
@@ -2054,11 +2301,11 @@ export function App() {
 
           {/* All 8 Specialist Services */}
           <div>
-            <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-4">Specialist Services</h4>
-            <ul className="space-y-2">
+            <h4 className="text-white font-extrabold text-sm uppercase tracking-wider mb-4 border-b border-slate-800 pb-2">Specialist Services</h4>
+            <ul className="space-y-2.5">
               {SERVICES_DATA.map(s => (
                 <li key={s.id}>
-                  <button onClick={() => openService(s.slug)} className="hover:text-[#60a5fa] transition text-left text-slate-400 cursor-pointer">
+                  <button onClick={() => openService(s.slug)} className="hover:text-white transition text-left text-slate-300 text-xs sm:text-sm cursor-pointer font-medium">
                     {s.title}
                   </button>
                 </li>
@@ -2068,31 +2315,31 @@ export function App() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-4">Navigation</h4>
-            <ul className="space-y-2">
-              <li><button onClick={() => navigateTo('about', '/about')} className="hover:text-[#60a5fa] transition text-slate-400 cursor-pointer">About Us</button></li>
-              <li><button onClick={() => navigateTo('team', '/team')} className="hover:text-[#60a5fa] transition text-slate-400 cursor-pointer">Our Management Team</button></li>
-              <li><button onClick={() => navigateTo('projects', '/projects')} className="hover:text-[#60a5fa] transition text-slate-400 cursor-pointer">Case Studies Archive</button></li>
-              <li><button onClick={() => navigateTo('health-safety', '/health-and-safety')} className="hover:text-[#60a5fa] transition text-slate-400 cursor-pointer">Health & Safety</button></li>
-              <li><button onClick={() => navigateTo('careers', '/careers')} className="hover:text-[#60a5fa] transition text-slate-400 cursor-pointer">Careers & Operatives</button></li>
-              <li><button onClick={() => navigateTo('contact', '/contact')} className="hover:text-[#60a5fa] transition text-slate-400 cursor-pointer">Contact & Quotations</button></li>
+            <h4 className="text-white font-extrabold text-sm uppercase tracking-wider mb-4 border-b border-slate-800 pb-2">Navigation</h4>
+            <ul className="space-y-2.5">
+              <li><button onClick={() => navigateTo('about', '/about')} className="hover:text-white transition text-slate-300 text-xs sm:text-sm cursor-pointer font-medium">About Us</button></li>
+              <li><button onClick={() => navigateTo('team', '/team')} className="hover:text-white transition text-slate-300 text-xs sm:text-sm cursor-pointer font-medium">Our Management Team</button></li>
+              <li><button onClick={() => navigateTo('projects', '/projects')} className="hover:text-white transition text-slate-300 text-xs sm:text-sm cursor-pointer font-medium">Case Studies Archive</button></li>
+              <li><button onClick={() => navigateTo('health-safety', '/health-and-safety')} className="hover:text-white transition text-slate-300 text-xs sm:text-sm cursor-pointer font-medium">Health & Safety</button></li>
+              <li><button onClick={() => navigateTo('careers', '/careers')} className="hover:text-white transition text-slate-300 text-xs sm:text-sm cursor-pointer font-medium">Careers & Operatives</button></li>
+              <li><button onClick={() => navigateTo('contact', '/contact')} className="hover:text-white transition text-slate-300 text-xs sm:text-sm cursor-pointer font-medium">Contact & Quotations</button></li>
             </ul>
           </div>
 
           {/* Head Office Details */}
           <div>
-            <h4 className="text-white font-bold text-sm uppercase tracking-wider mb-4">Head Office</h4>
-            <address className="not-italic space-y-2 text-slate-400">
-              <p>{COMPANY_PROFILE.contact.company}</p>
+            <h4 className="text-white font-extrabold text-sm uppercase tracking-wider mb-4 border-b border-slate-800 pb-2">Head Office</h4>
+            <address className="not-italic space-y-2 text-slate-300 text-xs sm:text-sm">
+              <p className="font-semibold text-white">{COMPANY_PROFILE.contact.company}</p>
               <p>{COMPANY_PROFILE.contact.address.line1}</p>
               <p>{COMPANY_PROFILE.contact.address.city}, {COMPANY_PROFILE.contact.address.postcode}</p>
-              <p className="pt-2 text-white font-semibold">
-                Office: <a href={`tel:${COMPANY_PROFILE.contact.office.replace(/\s+/g, '')}`} className="hover:text-[#60a5fa]">{COMPANY_PROFILE.contact.office}</a>
+              <p className="pt-2 text-white font-bold">
+                Office: <a href={`tel:${COMPANY_PROFILE.contact.office.replace(/\s+/g, '')}`} className="text-blue-400 hover:underline">{COMPANY_PROFILE.contact.office}</a>
               </p>
-              <p className="text-white font-semibold">
-                Mobile: <a href={`tel:${COMPANY_PROFILE.contact.mobile.replace(/\s+/g, '')}`} className="hover:text-[#60a5fa]">{COMPANY_PROFILE.contact.mobile}</a>
+              <p className="text-white font-bold">
+                Mobile: <a href={`tel:${COMPANY_PROFILE.contact.mobile.replace(/\s+/g, '')}`} className="text-blue-400 hover:underline">{COMPANY_PROFILE.contact.mobile}</a>
               </p>
-              <p className="text-[#60a5fa] font-semibold pt-1">
+              <p className="text-blue-400 font-semibold pt-1">
                 Email: <a href={`mailto:${COMPANY_PROFILE.contact.primaryEmail}`} className="hover:underline">{COMPANY_PROFILE.contact.primaryEmail}</a>
               </p>
             </address>
@@ -2100,19 +2347,19 @@ export function App() {
         </div>
 
         {/* Bottom bar with Privacy, Cookies, Copyright */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-400">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <p>© {new Date().getFullYear()} ZNB Construction Ltd. All rights reserved. Registered in England & Wales.</p>
           <div className="flex items-center gap-6">
-            <a href={COMPANY_PROFILE.contact.linkedin} target="_blank" rel="noreferrer" className="hover:text-[#60a5fa]">
+            <a href={COMPANY_PROFILE.contact.linkedin} target="_blank" rel="noreferrer" className="hover:text-white font-medium">
               LinkedIn
             </a>
-            <button onClick={() => navigateTo('health-safety', '/health-and-safety')} className="hover:text-[#60a5fa] cursor-pointer">
+            <button onClick={() => navigateTo('health-safety', '/health-and-safety')} className="hover:text-white cursor-pointer font-medium">
               HSE Compliance
             </button>
-            <button onClick={() => navigateTo('privacy-policy', '/privacy-policy')} className="hover:text-[#60a5fa] cursor-pointer">
+            <button onClick={() => navigateTo('privacy-policy', '/privacy-policy')} className="hover:text-white cursor-pointer font-medium">
               Privacy Policy
             </button>
-            <button onClick={() => navigateTo('cookie-policy', '/cookie-policy')} className="hover:text-[#60a5fa] cursor-pointer">
+            <button onClick={() => navigateTo('cookie-policy', '/cookie-policy')} className="hover:text-white cursor-pointer font-medium">
               Cookie Policy
             </button>
           </div>

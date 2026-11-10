@@ -106,8 +106,12 @@ export const COMPANY_PROFILE = {
   accreditations: {
     chasMembershipNo: '170693',
     chasScheme: 'SSIP Approved: Contractor [CDM]',
-    chasCertPath: '/assets/Chas-certificate.pdf',
+    chasCertNumber: 'B3890D2C-8E92-4252-A226-B44705F1BCCD',
+    chasValidUntil: '22/08/2027',
+    chasDateOfIssue: '04/08/2026',
+    chasCertPath: '/assets/Certificate_Standard_GB.pdf',
     standardGbCertPath: '/assets/Certificate_Standard_GB.pdf',
+    chasPreviewImage: '/assets/chas-certificate-preview.png',
   },
 };
 
@@ -756,17 +760,17 @@ export const TESTIMONIALS_DATA: Testimonial[] = [
 ];
 
 export const CLIENT_LOGOS = [
-  { name: 'J. Reddington', image: '/assets/client_logos_v2/j_reddington.png' },
-  { name: 'Jennings', image: '/assets/client_logos_v2/jennings.png' },
-  { name: 'Laing O’Rourke', image: '/assets/client_logos_v2/laing_orourke.png' },
-  { name: 'Morrisroe', image: '/assets/client_logos_v2/morrisroe.png' },
-  { name: 'MPB', image: '/assets/client_logos_v2/mpb.png' },
-  { name: 'Thames Formwork', image: '/assets/client_logos_v2/thames_formwork.png' },
-  { name: 'Heyrod', image: '/assets/client_logos_v2/heyrod.png' },
-  { name: 'Graham', image: '/assets/client_logos_v2/graham.png' },
-  { name: 'Midwest', image: '/assets/client_logos_v2/midwest.png' },
-  { name: 'Wills Bros', image: '/assets/client_logos_v2/wills_bros.png' },
-  { name: 'Tide Construction', image: '/assets/client_logos_v2/tide.png' },
+  { name: 'Heyrod', image: '/assets/Layer-1-dark.png' },
+  { name: 'Graham', image: '/assets/Layer-2-dark.png' },
+  { name: 'Jennings', image: '/assets/Layer-3-dark.png' },
+  { name: 'J. Reddington', image: '/assets/Layer-4-dark.png' },
+  { name: 'Morrisroe', image: '/assets/Layer-5-dark.png' },
+  { name: 'Thames Formwork', image: '/assets/Layer-6-dark.png' },
+  { name: 'MPB', image: '/assets/Layer-7-dark.png' },
+  { name: 'Laing O’Rourke', image: '/assets/Layer-8-dark.png' },
+  { name: 'Midwest', image: '/assets/logo-midwest.png' },
+  { name: 'Wills Bros', image: '/assets/logo-wills-bros.png' },
+  { name: 'Tide Construction', image: '/assets/logo-tide.svg' },
 ];
 
 export const JOB_LISTINGS: JobListing[] = [
@@ -829,5 +833,160 @@ export const JOB_LISTINGS: JobListing[] = [
       'Applying release agents and inspecting seals prior to concrete pour',
       'Maintaining orderly and safe work decks at all times',
     ],
+  },
+];
+
+export interface SectorItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  image: string;
+  keyProjects: string[];
+  metrics: { label: string; value: string }[];
+}
+
+export const SECTORS_DATA: SectorItem[] = [
+  {
+    id: 'high-rise-residential',
+    title: 'High-Rise Residential & BTR',
+    subtitle: 'Skyscraper Vertical Cores & RC Superstructures',
+    description:
+      'Turnkey delivery of landmark high-density residential towers, private build-to-rent (BTR) communities, and urban apartment complexes climbing up to 50 storeys.',
+    image: '/assets/page_7_asset_1.jpg',
+    keyProjects: ['Croydon Twin Towers (50 & 35 Storeys)', 'X1 Media City (Twin 27 Storeys)', 'Pall Mall Liverpool (22 Storeys)', 'Wirral Waters Waterfront (500 Units)'],
+    metrics: [
+      { label: 'Max Core Height', value: '50 Storeys' },
+      { label: 'Units Delivered', value: '2,500+ Beds' },
+    ],
+  },
+  {
+    id: 'student-accommodation',
+    title: 'Student Living Schemes',
+    subtitle: 'Rapid Programme Delivery & Constrained Urban Sites',
+    description:
+      'Fast-track RC frames and continuous climbing slipforms tailored for tight academic handover deadlines, often executed adjacent to live rail corridors and congested city plots.',
+    image: '/assets/rockingham/00_HERO_Rockingham_Street_1920x1080.webp',
+    keyProjects: ['Rockingham Street London (24 Storeys beside Live Rail)', 'Island Quarter Nottingham (693 Beds)'],
+    metrics: [
+      { label: 'PBSA Bed Capacity', value: '1,000+ Units' },
+      { label: 'Programme Speed', value: 'Ahead of Schedule' },
+    ],
+  },
+  {
+    id: 'higher-education-research',
+    title: 'Higher Education & Major Science',
+    subtitle: 'Mass Concrete Placement & Heavy Civil Substructures',
+    description:
+      'Massive educational developments requiring complex dual watertight basements, contiguous piled perimeter retainers, culvert spans, and immense post-tensioned laboratory decks.',
+    image: '/assets/page_5_asset_1.jpg',
+    keyProjects: ['MECD Manchester Engineering Campus (£400m+ Investment, 36,000m³ Concrete)'],
+    metrics: [
+      { label: 'Concrete Placed', value: '36,000 m³' },
+      { label: 'Steel Fixed', value: '4,500 Tonnes' },
+    ],
+  },
+  {
+    id: 'commercial-regeneration',
+    title: 'Commercial & Mixed-Use Regeneration',
+    subtitle: 'High-Tolerance Retail, Logistics & Urban Masterplans',
+    description:
+      'Multi-storey commercial developments, transfer podiums, post-tensioned commercial floor plates, and power-floated internal and external high-tolerance flat slabs.',
+    image: '/assets/page_9_asset_1.jpg',
+    keyProjects: ['St Michael’s Manchester City Centre', 'New Bailey Urban Regeneration Salford', 'Stockport Exchange'],
+    metrics: [
+      { label: 'Core Placement', value: 'Rapid Hydraulic' },
+      { label: 'Slab Finish', value: 'Power-Float / Brushed' },
+    ],
+  },
+];
+
+export interface DeliveryPillar {
+  number: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  points: string[];
+}
+
+export const DELIVERY_METHODOLOGY: DeliveryPillar[] = [
+  {
+    number: '01',
+    title: 'Pre-Construction Engineering & Rig Design',
+    subtitle: 'Hydraulic Calculations & 3D Logistics',
+    description:
+      'Early contractor involvement (ECI) to optimize climbing cycles, crane hook-time allocations, hydraulic jack layouts, reinforcement detailing, and temporary works engineering before breaking ground.',
+    points: [
+      'Tailored hydraulic slipform rig & shuttering schematics',
+      'Pour schedule optimization & concrete mix thermal control',
+      'RAMS and CDM risk assessments vetted to Tier-1 contractor standards',
+    ],
+  },
+  {
+    number: '02',
+    title: 'Ground Assembly & Laser-Guided Ascent',
+    subtitle: 'Micron-Level Tolerance & Continuous Cycles',
+    description:
+      'Precision ground-level rig assembly followed by synchronized hydraulic jacking. Round-the-clock shift management ensures continuous vertical progress with real-time optical plumbing and laser verticality checks.',
+    points: [
+      'Synchronized hydraulic climbing jacks with dual-redundant safety',
+      'Dual-shift reinforcement tying and continuous concrete placement',
+      'Real-time optical plumb and laser alignment monitoring at every level',
+    ],
+  },
+  {
+    number: '03',
+    title: 'Trailing Platform Finishing & Striking',
+    subtitle: 'Integrated Surface Protection & Dismantling',
+    description:
+      'Integrated trailing scaffolds provide immediate, safe operative access to green concrete as it clears the shutter, delivering seamless architectural sponging, rub-down finishing, and safe crane-coordinated dismantling.',
+    points: [
+      'Immediate trailing platform sponging, rubbing down, and curing',
+      'Integrated cast-in plates, embedment pockets, and coupler anchors',
+      'Engineered crane-lift dismantling protocols executed ahead of critical path',
+    ],
+  },
+];
+
+export interface QualitySafetyCommitment {
+  title: string;
+  tag: string;
+  description: string;
+  stat: string;
+  statLabel: string;
+}
+
+export const SAFETY_QUALITY_COMMITMENTS: QualitySafetyCommitment[] = [
+  {
+    title: 'CHAS SSIP 2027 Accreditation',
+    tag: 'Accreditation',
+    description:
+      'Fully certified SSIP Approved Contractor [CDM] under CHAS Standards through August 2027 (Membership No. 170693, Cert ID B3890D2C-8E92-4252-A226-B44705F1BCCD).',
+    stat: '100%',
+    statLabel: 'SSIP Compliance',
+  },
+  {
+    title: '100% CSCS-Carded Trade Operatives',
+    tag: 'Workforce',
+    description:
+      'Every operative on site holds a verified CSCS skilled worker qualification alongside working-at-height, manual handling, and SSSTS/SMSTS site leadership credentials.',
+    stat: 'Zero',
+    statLabel: 'Unvetted Personnel',
+  },
+  {
+    title: 'Precision Structural Tolerances',
+    tag: 'Engineering',
+    description:
+      'Strict adherence to BS 8110, BS EN 1992 (Eurocode 2), and BS 8666, with test cubes, pour log records, and laser verticality audits for every structural pour.',
+    stat: '±3mm',
+    statLabel: 'Vertical Tolerance Target',
+  },
+  {
+    title: 'Emergency "Save a Slab" Rapid Response',
+    tag: 'Agility',
+    description:
+      'Renowned throughout the UK concrete industry for rapid mobilization to remediate rain-damaged, setting, or imperfect slabs, eliminating costly teardowns for clients.',
+    stat: '24/7',
+    statLabel: 'Emergency Mob Capability',
   },
 ];
