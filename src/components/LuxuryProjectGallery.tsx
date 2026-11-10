@@ -51,13 +51,14 @@ export const LuxuryProjectGallery: React.FC<{ onSelectProject: (id: string) => v
             className="absolute inset-0 overflow-hidden"
             style={{ width: `${sliderPosition}%` }}
           >
-            <img 
-              src="/assets/page_2_asset_1.jpg" 
-              alt="Slipform Steelwork In-Progress" 
-              className="absolute inset-0 w-full h-full object-cover max-w-none"
-              style={{ width: '100%', minWidth: '1000px' }}
-            />
-            <div className="absolute top-4 left-4 bg-[#2563eb] backdrop-blur px-3 py-1.5 rounded-full border border-white/20 text-xs font-semibold text-white">
+            <div className="absolute inset-0 w-full h-full min-w-full">
+              <img 
+                src="/assets/page_2_asset_1.jpg" 
+                alt="Slipform Steelwork In-Progress" 
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="absolute top-4 left-4 bg-[#2563eb] backdrop-blur px-3 py-1.5 rounded-full border border-white/20 text-xs font-semibold text-white whitespace-nowrap">
               Slipform Climbing Stage
             </div>
           </div>
