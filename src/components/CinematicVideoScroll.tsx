@@ -7,7 +7,7 @@ interface CinematicVideoScrollProps {
 }
 
 export const CinematicVideoScroll: React.FC<CinematicVideoScrollProps> = ({
-  totalFrames = 210,
+  totalFrames = 240,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -173,9 +173,9 @@ export const CinematicVideoScroll: React.FC<CinematicVideoScrollProps> = ({
     lastDrawnImageRef.current = img;
 
     // Calculate watermark position in canvas coordinates
-    // Watermark is at relative position: x = 90.89%, y = 83.89% of video frame
-    const markX = offsetX + drawWidth * 0.9089;
-    const markY = offsetY + drawHeight * 0.8389;
+    // Watermark is at relative position: x = 90.05%, y = 83.61% of video frame
+    const markX = offsetX + drawWidth * 0.9005;
+    const markY = offsetY + drawHeight * 0.8361;
     setBadgePos({ left: markX, top: markY, visible: true });
   };
 
