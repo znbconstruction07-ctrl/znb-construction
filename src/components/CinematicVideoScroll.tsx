@@ -28,7 +28,7 @@ export const CinematicVideoScroll: React.FC<CinematicVideoScrollProps> = ({
     visible: false,
   });
 
-  // Progressive frame preloading with robust error resilience
+  // Progressive frame preloading with robust concurrent chunking
   useEffect(() => {
     let isCancelled = false;
     imagesRef.current = new Array(totalFrames).fill(null);
@@ -47,8 +47,11 @@ export const CinematicVideoScroll: React.FC<CinematicVideoScrollProps> = ({
         drawFrame(0);
       }
     };
+    firstImg.onerror = () => {
+      console.warn('Frame 0 failed to load');
+    };
 
-    // Staggered loading: load every 2nd keyframe first, then the remaining frames
+    // Staggered loading: load keyframes in small controlled chunks of 6 images
     const keyframes: number[] = [];
     const inBetweenFrames: number[] = [];
 
@@ -60,42 +63,59 @@ export const CinematicVideoScroll: React.FC<CinematicVideoScrollProps> = ({
       }
     }
 
-    const loadBatch = (indices: number[], onDone?: () => void) => {
-      let loadedInBatch = 0;
-      if (indices.length === 0) {
-        onDone?.();
+    const loadInChunks = (queue: number[], chunkSize: number, onComplete?: () => void) => {
+      if (isCancelled || queue.length === 0) {
+        onComplete?.();
         return;
       }
-      indices.forEach((index) => {
-        const img = new Image();
-        img.src = `/frames/frame_${String(index).padStart(3, '0')}.webp`;
-        img.onload = () => {
-          if (!isCancelled) {
-            imagesRef.current[index] = img;
-            count++;
-            setLoadedCount(count);
-            loadedInBatch++;
-            if (count >= 8) {
-              setIsLoaded(true);
+
+      let activeIndex = 0;
+      let running = 0;
+
+      const launchNext = () => {
+        if (isCancelled) return;
+        if (activeIndex >= queue.length && running === 0) {
+          onComplete?.();
+          return;
+        }
+
+        while (running < chunkSize && activeIndex < queue.length) {
+          const idx = queue[activeIndex++];
+          running++;
+          const img = new Image();
+          img.src = `/frames/frame_${String(idx).padStart(3, '0')}.webp`;
+          const handleDone = () => {
+            running--;
+            if (!isCancelled) {
+              launchNext();
             }
-            if (loadedInBatch === indices.length) {
-              onDone?.();
+          };
+
+          img.onload = () => {
+            if (!isCancelled) {
+              imagesRef.current[idx] = img;
+              count++;
+              setLoadedCount(count);
+              if (count >= 3) {
+                setIsLoaded(true);
+              }
             }
-          }
-        };
-        img.onerror = () => {
-          loadedInBatch++;
-          if (loadedInBatch === indices.length) {
-            onDone?.();
-          }
-        };
-      });
+            handleDone();
+          };
+
+          img.onerror = () => {
+            handleDone();
+          };
+        }
+      };
+
+      launchNext();
     };
 
-    // Fast priority load of keyframes, then complete set
-    loadBatch(keyframes, () => {
+    // Load keyframes first with concurrency limit of 6, then in-between frames
+    loadInChunks(keyframes, 6, () => {
       if (!isCancelled) {
-        loadBatch(inBetweenFrames);
+        loadInChunks(inBetweenFrames, 6);
       }
     });
 
@@ -269,10 +289,17 @@ export const CinematicVideoScroll: React.FC<CinematicVideoScrollProps> = ({
     >
       {/* Sticky Fullscreen Player: pinned cleanly below sticky navbar */}
       <div className="sticky top-18 sm:top-20 h-[calc(100dvh-4.5rem)] sm:h-[calc(100dvh-5rem)] w-full overflow-hidden flex items-center justify-center bg-[#1e2338] z-20">
+        {/* Fallback image to guarantee immediate visual appearance on any network */}
+        <img
+          src="/frames/frame_000.webp"
+          alt="High-Rise Slipform Construction"
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none z-0"
+        />
+
         {/* Render Canvas */}
         <canvas
           ref={canvasRef}
-          className="w-full h-full block object-cover"
+          className="relative w-full h-full block object-cover z-10"
         />
 
         {/* Top HUD: Status Bar (Responsive on Mobile, Tablet & Desktop) */}
