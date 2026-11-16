@@ -151,10 +151,10 @@ export const SERVICES_DATA: ServiceItem[] = [
       {
         title: 'Proven Core Achievements',
         content:
-          'Our portfolio includes landmark vertical structures: Rockingham Street London (24 storeys beside live rail), Croydon (50 and 35 storeys), X1 Media City (twin 27-storey cores), St Michaels Manchester (core completed ahead of programme), and Stoke-on-Trent (34 and 27-storey cores).',
+          'Our portfolio includes landmark vertical structures: Watkin Road Wembley (27 and 21 storeys for HG Construction), Rockingham Street London (24 storeys beside live rail), Croydon (50 and 35 storeys), X1 Media City (twin 27-storey cores), St Michaels Manchester (core completed ahead of programme), and Stoke-on-Trent (34 and 27-storey cores).',
       },
     ],
-    relatedProjects: ['rockingham-street-london', 'x1-media-city', 'croydon-london', 'st-michaels-manchester', 'stoke-on-trent'],
+    relatedProjects: ['watkin-road-wembley', 'rockingham-street-london', 'x1-media-city', 'croydon-london', 'st-michaels-manchester'],
   },
   {
     id: 'reinforced-concrete-frames',
@@ -362,6 +362,42 @@ export const SERVICES_DATA: ServiceItem[] = [
 ];
 
 export const PROJECTS_DATA: CaseStudy[] = [
+  {
+    id: 'watkin-road-wembley',
+    title: 'Watkin Road, Wembley',
+    location: 'Watkin Road, Wembley, London',
+    client: 'HG Construction',
+    sector: 'Student Living Schemes & High-Rise Commercial',
+    status: 'Current',
+    value: '609 Student Beds across 27 & 21 Storeys',
+    duration: 'Full Slipform Package Delivery',
+    heroImage: '/assets/watkin-road-wembley-3.jpg',
+    galleryImages: [
+      '/assets/watkin-road-wembley-1.jpg',
+      '/assets/watkin-road-wembley-2.jpg',
+      '/assets/watkin-road-wembley-3.jpg',
+      '/assets/watkin-road-wembley-4.jpg',
+    ],
+    summary:
+      'ZNB Construction was appointed to deliver the full slipform package for HG Construction at Watkin Road, Wembley. The high-profile development provides 609 student beds across two residential towers of 27 and 21 storeys, alongside communal amenities and 15,000 sq ft of commercial space.\n\nLocated close to Wembley Stadium, this constrained urban site demands precision logistical planning for deliveries, access, and work sequencing. Close ongoing coordination with HG Construction ensures seamless integration of our continuous vertical slipform climbing operations with the wider construction programme. The scheme further solidifies our long-standing working relationship with HG Construction and highlights ZNB’s Tier-1 expertise in specialist high-rise slipform packages.',
+    scopeOfWorks: [
+      'Slipform rig assembly and ground-level hydraulic rig setup',
+      'Continuous reinforcement fixing and prefabricated rebar placement',
+      'High-specification concrete placing and poker compaction',
+      'Continuous 24/7 slipform climbing operations with strict verticality monitoring',
+      'Integrated trailing scaffold platforms and monolithic concrete finishing',
+      'Controlled crane-assisted slipform rig dismantling',
+      'Dedicated on-site supervision and full safety management throughout',
+    ],
+    technicalMetrics: [
+      { label: 'Client', value: 'HG Construction' },
+      { label: 'Location', value: 'Wembley, London' },
+      { label: 'Tower Heights', value: '27 & 21 Storeys' },
+      { label: 'Development', value: '609 Student Beds' },
+      { label: 'Commercial Space', value: '15,000 sq ft' },
+      { label: 'ZNB Scope', value: 'Full Slipform Package' },
+    ],
+  },
   {
     id: 'rockingham-street-london',
     title: 'Rockingham Street, Elephant & Castle',
@@ -866,10 +902,14 @@ export const SECTORS_DATA: SectorItem[] = [
     subtitle: 'Rapid Programme Delivery & Constrained Urban Sites',
     description:
       'Fast-track RC frames and continuous climbing slipforms tailored for tight academic handover deadlines, often executed adjacent to live rail corridors and congested city plots.',
-    image: '/assets/rockingham/00_HERO_Rockingham_Street_1920x1080.webp',
-    keyProjects: ['Rockingham Street London (24 Storeys beside Live Rail)', 'Island Quarter Nottingham (693 Beds)'],
+    image: '/assets/watkin-road-wembley-3.jpg',
+    keyProjects: [
+      'Watkin Road Wembley (609 Beds across 27 & 21 Storeys for HG Construction)',
+      'Rockingham Street London (24 Storeys beside Live Rail)',
+      'Island Quarter Nottingham (693 Beds)'
+    ],
     metrics: [
-      { label: 'PBSA Bed Capacity', value: '1,000+ Units' },
+      { label: 'PBSA Bed Capacity', value: '1,600+ Units' },
       { label: 'Programme Speed', value: 'Ahead of Schedule' },
     ],
   },
