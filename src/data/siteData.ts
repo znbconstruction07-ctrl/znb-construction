@@ -151,10 +151,10 @@ export const SERVICES_DATA: ServiceItem[] = [
       {
         title: 'Proven Core Achievements',
         content:
-          'Our portfolio includes landmark vertical structures: Watkin Road Wembley (27 and 21 storeys for HG Construction), Rockingham Street London (24 storeys beside live rail), Croydon (50 and 35 storeys), X1 Media City (twin 27-storey cores), St Michaels Manchester (core completed ahead of programme), and Stoke-on-Trent (34 and 27-storey cores).',
+          'Our portfolio includes landmark vertical structures: India Street Glasgow (3 slipform cores & full RC frame for Watkin Jones Group), Watkin Road Wembley (27 and 21 storeys for HG Construction), Rockingham Street London (24 storeys beside live rail), Croydon (50 and 35 storeys), X1 Media City (twin 27-storey cores), St Michaels Manchester (core completed ahead of programme), and Stoke-on-Trent (34 and 27-storey cores).',
       },
     ],
-    relatedProjects: ['watkin-road-wembley', 'rockingham-street-london', 'x1-media-city', 'croydon-london', 'st-michaels-manchester'],
+    relatedProjects: ['india-street-glasgow', 'watkin-road-wembley', 'rockingham-street-london', 'x1-media-city', 'croydon-london'],
   },
   {
     id: 'reinforced-concrete-frames',
@@ -362,6 +362,39 @@ export const SERVICES_DATA: ServiceItem[] = [
 ];
 
 export const PROJECTS_DATA: CaseStudy[] = [
+  {
+    id: 'india-street-glasgow',
+    title: 'India Street, Glasgow',
+    location: 'India Street, Glasgow, Scotland',
+    client: 'Watkin Jones Group',
+    sector: 'Student Living Schemes & Purpose-Built Student Accommodation',
+    status: 'Completed',
+    value: '591 Vita Student Apartments across 19 Storeys',
+    duration: 'Full Reinforced Concrete Package Delivery',
+    heroImage: '/assets/india-street-glasgow.jpg',
+    galleryImages: [
+      '/assets/india-street-glasgow.jpg',
+    ],
+    summary:
+      'ZNB Construction completed the full reinforced concrete works for the purpose-built student accommodation (PBSA) development on India Street, Glasgow.\n\nThe 19-storey landmark scheme comprises 591 Vita Student studio apartments, spanning an expansive gross internal area of 18,450 m². Our comprehensive package covered formwork, reinforcement fixing, concrete placing and finishing, incorporating three high-tolerance slipform cores alongside the building’s reinforced concrete floor slabs.\n\nThe project highlights ZNB’s proven capability to deliver complete reinforced concrete packages and multi-core slipform schemes for high-rise developments across the UK.',
+    scopeOfWorks: [
+      'Construction of three synchronized vertical slipform cores up to 19 storeys',
+      'Full formwork and falsework installation across 18,450 m² of building area',
+      'High-yield reinforcement steel fixing for shear cores, columns, and slabs',
+      'Concrete placing and power-float finishing for reinforced concrete floor slabs',
+      'Continuous 24-hour slipform ascent and integrated trailing platform finishing',
+      'Dedicated on-site supervision, optical plumbing, and strict quality assurance',
+    ],
+    technicalMetrics: [
+      { label: 'Location', value: 'India Street, Glasgow' },
+      { label: 'Client', value: 'Watkin Jones Group' },
+      { label: 'Height', value: '19 Storeys' },
+      { label: 'Floor Area', value: '18,450 m²' },
+      { label: 'Cores', value: '3 Slipform Cores' },
+      { label: 'Development', value: '591 Vita Student Beds' },
+      { label: 'ZNB Scope', value: 'Full RC Package' },
+    ],
+  },
   {
     id: 'watkin-road-wembley',
     title: 'Watkin Road, Wembley',
@@ -902,14 +935,15 @@ export const SECTORS_DATA: SectorItem[] = [
     subtitle: 'Rapid Programme Delivery & Constrained Urban Sites',
     description:
       'Fast-track RC frames and continuous climbing slipforms tailored for tight academic handover deadlines, often executed adjacent to live rail corridors and congested city plots.',
-    image: '/assets/watkin-road-wembley-3.jpg',
+    image: '/assets/india-street-glasgow.jpg',
     keyProjects: [
+      'India Street Glasgow (591 Vita Student Beds, 19 Storeys & 3 Slipform Cores)',
       'Watkin Road Wembley (609 Beds across 27 & 21 Storeys for HG Construction)',
       'Rockingham Street London (24 Storeys beside Live Rail)',
       'Island Quarter Nottingham (693 Beds)'
     ],
     metrics: [
-      { label: 'PBSA Bed Capacity', value: '1,600+ Units' },
+      { label: 'PBSA Bed Capacity', value: '2,200+ Units' },
       { label: 'Programme Speed', value: 'Ahead of Schedule' },
     ],
   },
