@@ -21,12 +21,23 @@ export const CinematicVideoScroll: React.FC<CinematicVideoScrollProps> = ({
   const targetFrameRef = useRef<number>(0);
   const lastDrawnImageRef = useRef<HTMLImageElement | null>(null);
 
-  // Computed layout state for covering the watermark with LinkedIn button
-  const [badgePos, setBadgePos] = useState<{ left: number; top: number; visible: boolean }>({
-    left: 0,
-    top: 0,
-    visible: false,
+  // Responsive device mode check (Mobile: width < 768px, Desktop/Tablet: >= 768px)
+  const [isMobile, setIsMobile] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      return window.innerWidth < 768;
+    }
+    return false;
   });
+
+  useEffect(() => {
+    const checkIsMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    window.addEventListener('resize', checkIsMobile, { passive: true });
+    return () => window.removeEventListener('resize', checkIsMobile);
+  }, []);
+
+  const frameFolder = isMobile ? '/frames-mobile' : '/frames';
 
   // Progressive frame preloading with robust concurrent chunking
   useEffect(() => {
@@ -36,7 +47,7 @@ export const CinematicVideoScroll: React.FC<CinematicVideoScrollProps> = ({
 
     // Load first frame immediately to paint instantly on page open
     const firstImg = new Image();
-    firstImg.src = `/frames/frame_000.webp`;
+    firstImg.src = `${frameFolder}/frame_000.webp`;
     firstImg.onload = () => {
       if (!isCancelled) {
         imagesRef.current[0] = firstImg;
@@ -83,7 +94,7 @@ export const CinematicVideoScroll: React.FC<CinematicVideoScrollProps> = ({
           const idx = queue[activeIndex++];
           running++;
           const img = new Image();
-          img.src = `/frames/frame_${String(idx).padStart(3, '0')}.webp`;
+          img.src = `${frameFolder}/frame_${String(idx).padStart(3, '0')}.webp`;
           const handleDone = () => {
             running--;
             if (!isCancelled) {
@@ -122,7 +133,7 @@ export const CinematicVideoScroll: React.FC<CinematicVideoScrollProps> = ({
     return () => {
       isCancelled = true;
     };
-  }, [totalFrames]);
+  }, [totalFrames, frameFolder]);
 
   // Robust canvas drawing with DPR scaling and guaranteed fallback image
   const drawFrame = (frameIndex: number) => {
@@ -191,12 +202,6 @@ export const CinematicVideoScroll: React.FC<CinematicVideoScrollProps> = ({
     ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
     ctx.restore();
     lastDrawnImageRef.current = img;
-
-    // Calculate watermark position in canvas coordinates
-    // Watermark is at relative position: x = 90.05%, y = 83.61% of video frame
-    const markX = offsetX + drawWidth * 0.9005;
-    const markY = offsetY + drawHeight * 0.8361;
-    setBadgePos({ left: markX, top: markY, visible: true });
   };
 
   // High-performance RAF lerp loop (interpolates targetFrame smoothly)
@@ -291,7 +296,7 @@ export const CinematicVideoScroll: React.FC<CinematicVideoScrollProps> = ({
       <div className="sticky top-18 sm:top-20 h-[calc(100dvh-4.5rem)] sm:h-[calc(100dvh-5rem)] w-full overflow-hidden flex items-center justify-center bg-[#1e2338] z-20">
         {/* Fallback image to guarantee immediate visual appearance on any network */}
         <img
-          src="/frames/frame_000.webp"
+          src={`${frameFolder}/frame_000.webp`}
           alt="High-Rise Slipform Construction"
           className="absolute inset-0 w-full h-full object-cover pointer-events-none select-none z-0"
         />
@@ -318,20 +323,15 @@ export const CinematicVideoScroll: React.FC<CinematicVideoScrollProps> = ({
           </div>
         </div>
 
-        {/* LinkedIn Button positioned directly over the Gemini logo */}
-        {badgePos.visible && (
+        {/* LinkedIn Button positioned directly over the Gemini logo on desktop */}
+        {!isMobile && (
           <a
             href="https://uk.linkedin.com/company/www.znbconstruction.co.uk"
             target="_blank"
             rel="noreferrer"
             aria-label="Visit ZNB Construction Ltd on LinkedIn"
             title="Follow ZNB Construction Ltd on LinkedIn"
-            style={{
-              left: `${badgePos.left}px`,
-              top: `${badgePos.top}px`,
-              transform: 'translate(-50%, -50%)',
-            }}
-            className="absolute z-30 flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full bg-[#0a66c2] hover:bg-[#004182] text-white shadow-2xl border-2 sm:border-3 border-white hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer pointer-events-auto"
+            className="absolute bottom-6 right-6 z-30 flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full bg-[#0a66c2] hover:bg-[#004182] text-white shadow-2xl border-2 sm:border-3 border-white hover:scale-110 active:scale-95 transition-all duration-200 cursor-pointer pointer-events-auto"
           >
             <svg className="w-8 h-8 sm:w-9 sm:h-9 md:w-11 md:h-11 fill-current" viewBox="0 0 24 24">
               <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
