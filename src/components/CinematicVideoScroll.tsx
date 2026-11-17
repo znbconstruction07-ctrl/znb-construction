@@ -13,7 +13,7 @@ export const CinematicVideoScroll: React.FC<CinematicVideoScrollProps> = ({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imagesRef = useRef<(HTMLImageElement | null)[]>([]);
   const [loadedCount, setLoadedCount] = useState<number>(0);
-  const [isLoaded, setIsLoaded] = useState<boolean>(false);
+  const [minBufferReady, setMinBufferReady] = useState<boolean>(false);
   const [currentProgress, setCurrentProgress] = useState<number>(0);
 
   const animationFrameId = useRef<number | null>(null);
@@ -54,7 +54,6 @@ export const CinematicVideoScroll: React.FC<CinematicVideoScrollProps> = ({
         lastDrawnImageRef.current = firstImg;
         count++;
         setLoadedCount(count);
-        setIsLoaded(true);
         drawFrame(0);
       }
     };
@@ -107,8 +106,8 @@ export const CinematicVideoScroll: React.FC<CinematicVideoScrollProps> = ({
               imagesRef.current[idx] = img;
               count++;
               setLoadedCount(count);
-              if (count >= 3) {
-                setIsLoaded(true);
+              if (count >= 12) {
+                setMinBufferReady(true);
               }
             }
             handleDone();
@@ -357,15 +356,34 @@ export const CinematicVideoScroll: React.FC<CinematicVideoScrollProps> = ({
           <span>Scroll slowly to view process</span>
         </div>
 
-        {/* Preload Status Indicator */}
-        {!isLoaded && (
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#1e2338]/95 backdrop-blur-md border border-blue-400/25 px-6 py-4 rounded-2xl flex items-center gap-3 z-40 shadow-2xl">
-            <div className="w-5 h-5 border-2 border-[#3b82f6] border-t-transparent rounded-full animate-spin" />
-            <div className="text-xs text-slate-300">
-              <span className="font-bold text-white block">Buffering Full Slipform Sequence</span>
-              <span className="text-[11px] text-slate-400 font-mono-tech">
-                {Math.round((loadedCount / totalFrames) * 100)}% preloaded
+        {/* Polished Glassmorphic Scroll Loading Screen (Mobile, Tablet & Desktop) */}
+        {!minBufferReady && (
+          <div className="absolute inset-0 bg-[#0f172a]/85 backdrop-blur-md flex flex-col items-center justify-center z-50 px-4 transition-opacity duration-500">
+            <div className="w-full max-w-xs sm:max-w-sm bg-[#1e2338]/95 border border-blue-400/30 rounded-2xl p-5 sm:p-6 shadow-2xl flex flex-col items-center text-center">
+              {/* Animated Spinner with pulse effect */}
+              <div className="relative mb-4 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full border-2 border-blue-500/20 border-t-blue-500 animate-spin" />
+                <div className="absolute inset-0 rounded-full bg-blue-500/10 animate-ping pointer-events-none" />
+              </div>
+
+              {/* Title & Status */}
+              <span className="font-mono-tech text-[10px] uppercase tracking-widest text-blue-400 font-semibold mb-1">
+                Precision Sequence Initialization
               </span>
+              <h3 className="text-sm sm:text-base font-bold text-white tracking-tight mb-2">
+                Buffering Slipform Animation
+              </h3>
+              <p className="text-xs text-slate-300 font-mono-tech mb-4">
+                {Math.min(100, Math.round((loadedCount / 12) * 100))}% Ready to Scroll
+              </p>
+
+              {/* Progress Bar */}
+              <div className="w-full bg-slate-800/80 rounded-full h-1.5 overflow-hidden border border-slate-700/50">
+                <div
+                  className="bg-gradient-to-r from-blue-600 to-cyan-400 h-full rounded-full transition-all duration-300"
+                  style={{ width: `${Math.min(100, (loadedCount / 12) * 100)}%` }}
+                />
+              </div>
             </div>
           </div>
         )}
