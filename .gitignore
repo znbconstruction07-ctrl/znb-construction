@@ -26,6 +26,9 @@ Rockingham_Website_Photos/
 
 # Raw Large Media & Local Scratch
 *.mp4
+*.MOV
+*.mov
 *.pdf
+WhatsApp Image*
 scratch_served_css.js
 .vercel
