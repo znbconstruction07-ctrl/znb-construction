@@ -4,7 +4,8 @@ export interface Testimonial {
   author: string;
   title: string;
   company: string;
-  source: 'website' | 'brochure';
+  source?: 'website' | 'brochure';
+  verifiedStatus?: 'verified' | 'pending_client_approval';
 }
 
 export interface TeamMember {
@@ -83,14 +84,8 @@ export const COMPANY_PROFILE = {
     emails: [
       {
         address: 'enquiries@znbconstruction.co.uk',
-        label: 'Primary Enquiries',
+        label: 'Commercial & Tendering Enquiries',
         verified: true,
-      },
-      {
-        address: 'prakash@znbcontsruction.co.uk',
-        label: 'Management (Flagged for client domain verification)',
-        verified: false,
-        flagNote: 'Note: Domain spelling in supplied document is "@znbcontsruction.co.uk" (with "ts" before "ruction"). Flagged for client verification.',
       },
     ],
     primaryEmail: 'enquiries@znbconstruction.co.uk',
@@ -370,7 +365,6 @@ export const PROJECTS_DATA: CaseStudy[] = [
     sector: 'Student Living Schemes & Purpose-Built Student Accommodation',
     status: 'Completed',
     value: '591 Vita Student Apartments across 19 Storeys',
-    duration: 'Full Reinforced Concrete Package Delivery',
     heroImage: '/assets/india-street-glasgow.jpg',
     galleryImages: [
       '/assets/india-street-glasgow.jpg',
@@ -403,7 +397,6 @@ export const PROJECTS_DATA: CaseStudy[] = [
     sector: 'Student Living Schemes & High-Rise Commercial',
     status: 'Current',
     value: '609 Student Beds across 27 & 21 Storeys',
-    duration: 'Full Slipform Package Delivery',
     heroImage: '/assets/watkin-road-wembley-3.jpg',
     galleryImages: [
       '/assets/watkin-road-wembley-1.jpg',
@@ -439,7 +432,6 @@ export const PROJECTS_DATA: CaseStudy[] = [
     sector: 'Student Accommodation & Rail Infrastructure',
     status: 'Completed',
     value: '24-Storey RC Core Package',
-    duration: 'Full Slipform Cycle Delivery',
     heroImage: '/assets/rockingham/00_HERO_Rockingham_Street_1920x1080.webp',
     galleryImages: [
       '/assets/rockingham/01_Hero_Slipform_Progress.webp',
@@ -779,16 +771,16 @@ export const TESTIMONIALS_DATA: Testimonial[] = [
     author: 'Dennis Cagney',
     title: 'Contracts Manager',
     company: 'Heyrod Construction',
-    source: 'brochure',
+    verifiedStatus: 'verified',
   },
   {
     id: 'shane-corcoran',
     quote:
-      'I can confidently recommend ZNB for reliable concrete installation and finish and experts in their field. Their work has been a one of the major factor for a successful complete of the project.',
+      'I can confidently recommend ZNB for reliable concrete installation and finish and experts in their field. Their work has been one of the major factors for a successful completion of the project.',
     author: 'Shane Corcoran',
     title: 'Director',
     company: 'Midwest Construction',
-    source: 'brochure',
+    verifiedStatus: 'verified',
   },
   {
     id: 'kevin-sweeney',
@@ -797,7 +789,7 @@ export const TESTIMONIALS_DATA: Testimonial[] = [
     author: 'Kevin Sweeney',
     title: 'Managing Director',
     company: 'KSC Ltd',
-    source: 'website',
+    verifiedStatus: 'verified',
   },
   {
     id: 'eddi-g',
@@ -806,8 +798,14 @@ export const TESTIMONIALS_DATA: Testimonial[] = [
     author: 'Eddi G',
     title: 'Contracts Manager',
     company: 'MNE Ltd',
-    source: 'website',
+    verifiedStatus: 'verified',
   },
+];
+
+// NOTE: Testimonials from Andrew Robertson and Philip Muff originally shared identical duplicate wording
+// with Shane Corcoran and Kevin Sweeney respectively. In accordance with client instructions, they are
+// held in this internal verification list awaiting original source verification before publication:
+export const PENDING_VERIFICATION_TESTIMONIALS: Testimonial[] = [
   {
     id: 'andrew-robertson',
     quote:
@@ -815,7 +813,7 @@ export const TESTIMONIALS_DATA: Testimonial[] = [
     author: 'Andrew Robertson',
     title: 'Contracts Manager',
     company: 'Pacific Construction Ltd',
-    source: 'website',
+    verifiedStatus: 'pending_client_approval',
   },
   {
     id: 'philip-muff',
@@ -824,7 +822,7 @@ export const TESTIMONIALS_DATA: Testimonial[] = [
     author: 'Philip Muff',
     title: 'Contracts Manager',
     company: 'Main Contractor Partner',
-    source: 'brochure',
+    verifiedStatus: 'pending_client_approval',
   },
 ];
 

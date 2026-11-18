@@ -31,16 +31,12 @@ import {
   TESTIMONIALS_DATA, 
   CLIENT_LOGOS, 
   JOB_LISTINGS,
-  SECTORS_DATA,
-  DELIVERY_METHODOLOGY,
-  SAFETY_QUALITY_COMMITMENTS,
   type ServiceItem,
   type CaseStudy
 } from './data/siteData';
 import { ConcreteGridBackground } from './components/ConcreteGridBackground';
 import { ConcreteVolumeCalculator } from './components/ConcreteVolumeCalculator';
 import { LuxuryProjectGallery } from './components/LuxuryProjectGallery';
-import { CinematicVideoScroll } from './components/CinematicVideoScroll';
 
 export function App() {
   const [currentRoute, setCurrentRoute] = useState<string>('home');
@@ -183,6 +179,42 @@ export function App() {
     const targetUrl = urlPath || (route === 'home' ? '/' : `/${route}`);
     if (window.location.pathname !== targetUrl) {
       window.history.pushState({}, '', targetUrl);
+    }
+
+    // Explicitly update title and meta tags when navigating
+    switch (route) {
+      case 'home':
+        updateMeta('Home | Specialist Concrete & Slipform Contractors UK', 'ZNB Construction delivers specialist slipform packages, reinforced concrete works and concrete placing and finishing for complex construction projects across the UK.');
+        break;
+      case 'about':
+        updateMeta('About Us | ZNB Construction Ltd', 'Established in Manchester in 2013, ZNB Construction Ltd delivers specialist concrete and full slipform packages throughout the UK.');
+        break;
+      case 'team':
+        updateMeta('Our Management Team | ZNB Construction Ltd', 'Meet the experienced management team directing ZNB Construction Ltd across high-rise slipform and RC frame contracts nationwide.');
+        break;
+      case 'services':
+        updateMeta('Specialist Services | ZNB Construction Ltd', 'Full slipform packages, reinforced concrete works, formwork, steel fixing, concrete placing and finishing, groundworks, repairs and skilled labour supply.');
+        break;
+      case 'projects':
+        updateMeta('Case Studies & Projects | ZNB Construction Ltd', 'Explore verified high-rise slipform cores and RC frame schemes delivered across London, Manchester, and throughout the UK.');
+        break;
+      case 'health-safety':
+        updateMeta('Health & Safety Policy | CHAS SSIP Accredited | ZNB Construction Ltd', 'Uncompromising commitment to workforce safety, CDM compliance, and verified CHAS SSIP accreditation.');
+        break;
+      case 'careers':
+        updateMeta('Careers & Site Operatives | ZNB Construction Ltd', 'Join our nationwide site workforce: concrete finishers, steel fixers, shuttering carpenters, and site supervisors.');
+        break;
+      case 'contact':
+        updateMeta('Contact & Tender Enquiries | ZNB Construction Ltd', 'Discuss your project, submit drawings, or send tender estimates to ZNB Construction Ltd in Manchester.');
+        break;
+      case 'privacy-policy':
+        updateMeta('Privacy Policy | ZNB Construction Ltd', 'Information on how ZNB Construction Ltd processes, stores, and protects commercial enquiry and operative data.');
+        break;
+      case 'cookie-policy':
+        updateMeta('Cookie Policy | ZNB Construction Ltd', 'Details on how essential cookies and anonymous analytics are managed on znbconstruction.co.uk.');
+        break;
+      default:
+        break;
     }
   };
 
@@ -369,7 +401,7 @@ export function App() {
             </div>
           </button>
 
-          {/* Desktop Navigation Links - ALWAYS IN THE NAVBAR on all desktop/laptop viewports (lg: >=1024px) */}
+          {/* Desktop Navigation Links */}
           <div className="hidden lg:flex items-center gap-2.5 xl:gap-4 2xl:gap-5 text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-800 whitespace-nowrap shrink-0">
             <button 
               onClick={() => navigateTo('home', '/')} 
@@ -377,18 +409,29 @@ export function App() {
             >
               Home
             </button>
-            <button 
-              onClick={() => navigateTo('about', '/about')} 
-              className={`hover:text-[#29295d] transition py-1 cursor-pointer ${currentRoute === 'about' ? 'text-[#29295d] border-b-2 border-[#29295d]' : ''}`}
-            >
-              About Us
-            </button>
-            <button 
-              onClick={() => navigateTo('team', '/team')} 
-              className={`hover:text-[#29295d] transition py-1 cursor-pointer ${currentRoute === 'team' ? 'text-[#29295d] border-b-2 border-[#29295d]' : ''}`}
-            >
-              Our Team
-            </button>
+            <div className="relative group">
+              <button 
+                onClick={() => navigateTo('about', '/about')} 
+                className={`flex items-center gap-1 hover:text-[#29295d] transition py-1 cursor-pointer ${currentRoute === 'about' || currentRoute === 'team' ? 'text-[#29295d] border-b-2 border-[#29295d]' : ''}`}
+              >
+                <span>About</span>
+                <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:rotate-180 transition-transform duration-200" />
+              </button>
+              <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-slate-200 p-2 hidden group-hover:flex flex-col gap-1 z-50">
+                <button
+                  onClick={() => navigateTo('about', '/about')}
+                  className="text-left text-xs py-2 px-3 rounded-lg text-slate-700 hover:bg-slate-50 hover:text-[#29295d] transition cursor-pointer"
+                >
+                  Company Overview
+                </button>
+                <button
+                  onClick={() => navigateTo('team', '/team')}
+                  className="text-left text-xs py-2 px-3 rounded-lg text-slate-700 hover:bg-slate-50 hover:text-[#29295d] transition cursor-pointer"
+                >
+                  Our Management Team
+                </button>
+              </div>
+            </div>
 
             {/* Services Dropdown */}
             <div className="relative group">
@@ -422,13 +465,7 @@ export function App() {
               onClick={() => navigateTo('projects', '/projects')} 
               className={`hover:text-[#29295d] transition py-1 cursor-pointer ${currentRoute.startsWith('project') ? 'text-[#29295d] border-b-2 border-[#29295d]' : ''}`}
             >
-              Projects & Case Studies
-            </button>
-            <button 
-              onClick={() => navigateTo('health-safety', '/health-and-safety')} 
-              className={`hover:text-[#29295d] transition py-1 cursor-pointer ${currentRoute === 'health-safety' ? 'text-[#29295d] border-b-2 border-[#29295d]' : ''}`}
-            >
-              Health & Safety
+              Projects
             </button>
             <button 
               onClick={() => navigateTo('careers', '/careers')} 
@@ -448,9 +485,9 @@ export function App() {
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
             <button 
               onClick={() => navigateTo('contact', '/contact')}
-              className="btn-primary text-[11px] xl:text-xs uppercase tracking-wider py-2 xl:py-2.5 px-2.5 sm:px-3.5 xl:px-4 font-bold shadow-xs whitespace-nowrap cursor-pointer"
+              className="btn-primary text-[11px] xl:text-xs uppercase tracking-wider py-2 xl:py-2.5 px-3 sm:px-4 xl:px-5 font-bold shadow-xs whitespace-nowrap cursor-pointer"
             >
-              Request a Quote
+              DISCUSS YOUR PROJECT
             </button>
             <a 
               href={`tel:${COMPANY_PROFILE.contact.office.replace(/\s+/g, '')}`}
@@ -476,13 +513,13 @@ export function App() {
           <div className="lg:hidden glass-panel border-t border-slate-200 px-6 py-6 flex flex-col gap-4 text-base font-semibold shadow-2xl bg-white/98">
             <button onClick={() => navigateTo('home', '/')} className="text-left py-2 border-b border-slate-100">Home</button>
             <button onClick={() => navigateTo('about', '/about')} className="text-left py-2 border-b border-slate-100">About Us</button>
-            <button onClick={() => navigateTo('team', '/team')} className="text-left py-2 border-b border-slate-100">Our Team</button>
+            <button onClick={() => navigateTo('team', '/team')} className="text-left py-2 pl-4 text-sm text-slate-600 border-b border-slate-100">↳ Our Management Team</button>
             <div>
               <button 
                 onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)} 
                 className="w-full text-left py-2 flex items-center justify-between border-b border-slate-100"
               >
-                <span>Services (All 8 Categories)</span>
+                <span>Services</span>
                 <ChevronDown className={`w-4 h-4 transition ${servicesDropdownOpen ? 'rotate-180' : ''}`} />
               </button>
               {servicesDropdownOpen && (
@@ -495,12 +532,11 @@ export function App() {
                 </div>
               )}
             </div>
-            <button onClick={() => navigateTo('projects', '/projects')} className="text-left py-2 border-b border-slate-100">Projects & Case Studies</button>
-            <button onClick={() => navigateTo('health-safety', '/health-and-safety')} className="text-left py-2 border-b border-slate-100">Health & Safety</button>
+            <button onClick={() => navigateTo('projects', '/projects')} className="text-left py-2 border-b border-slate-100">Projects</button>
             <button onClick={() => navigateTo('careers', '/careers')} className="text-left py-2 border-b border-slate-100">Careers</button>
-            <button onClick={() => navigateTo('contact', '/contact')} className="text-left py-2 border-b border-slate-100">Contact Us</button>
+            <button onClick={() => navigateTo('contact', '/contact')} className="text-left py-2 border-b border-slate-100">Contact</button>
             <div className="pt-2 flex flex-col gap-3">
-              <button onClick={() => navigateTo('contact', '/contact')} className="btn-primary w-full py-3">Request a Quote</button>
+              <button onClick={() => navigateTo('contact', '/contact')} className="btn-primary w-full py-3">DISCUSS YOUR PROJECT</button>
               <a href={`tel:${COMPANY_PROFILE.contact.office}`} className="btn-secondary w-full py-3 flex items-center justify-center gap-2">
                 <Phone className="w-4 h-4" /> Call {COMPANY_PROFILE.contact.office}
               </a>
@@ -512,537 +548,469 @@ export function App() {
       {/* Main Dynamic View Content */}
       <main className="flex-grow">
         {/* VIEW: HOME */}
+        {/* VIEW: HOME — REDESIGNED ARCHITECTURAL & INDUSTRIAL CONCEPT */}
         {currentRoute === 'home' && (
-          <div>
-            {/* Cinematic High-Quality Scroll Video Animation Sequence */}
-            <CinematicVideoScroll 
-              totalFrames={240} 
-              onExploreClick={() => navigateTo('projects', '/projects')} 
-            />
-
-            {/* Exact Client Headline Hero Section */}
-            <section className="relative min-h-[75vh] flex items-center justify-center overflow-hidden border-b border-slate-200 bg-gradient-to-b from-white via-slate-50 to-slate-100 py-24 sm:py-32">
+          <div className="bg-[#0b0d14] text-slate-100">
+            {/* 1. POWERFUL HERO SECTION (PHOTOGRAPHY-LED, REPLACING SCROLL ANIMATION) */}
+            <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden border-b border-slate-800 bg-[#0b0d14]">
+              {/* Genuine ZNB High-Rise Reinforced Concrete Project Photograph */}
               <div 
                 className="absolute inset-0 z-0 bg-cover bg-center"
                 style={{ 
                   backgroundImage: `url('/assets/page_1_asset_3.jpg')`,
-                  filter: 'brightness(0.95) contrast(1.02)', 
-                  opacity: 0.10
+                  filter: 'brightness(0.55) contrast(1.15)',
                 }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-50 via-slate-50/80 to-transparent z-10" />
+              {/* Architectural Dark Gradient Overlays for Razor-Sharp Text Contrast */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d14] via-[#0b0d14]/70 to-[#0b0d14]/50 z-10" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0b0d14]/90 via-[#0b0d14]/60 to-transparent z-10" />
 
-              <div className="max-w-5xl mx-auto flex flex-col items-center text-center px-4 sm:px-6 lg:px-8 relative z-20">
-                <div className="badge-amber mb-6">
-                  <ShieldCheck className="w-4 h-4 text-[#29295d]" />
-                  <span>Established in Manchester 2013 • Nationwide Delivery</span>
-                </div>
-                
-                {/* EXACT CLIENT HEADING REQUIREMENT */}
-                <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-950 mb-6 leading-[1.12] sm:leading-[1.08] max-w-4xl uppercase px-2">
-                  SPECIALIST CONCRETE & <br className="hidden sm:inline" />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#29295d] via-[#3b82f6] to-[#1e1e4a]">
-                    SLIPFORM CONTRACTORS
-                  </span>
-                </h1>
-
-                <p className="text-base sm:text-lg md:text-xl text-slate-600 mb-10 max-w-2xl font-normal leading-relaxed">
-                  Delivering full slipform packages, reinforced concrete works, and specialist concrete placing and finishing with micron-level tolerance for Tier-1 contractors across the UK.
-                </p>
-
-                <div className="flex flex-wrap items-center justify-center gap-4 w-full max-w-md mb-14">
-                  <button 
-                    onClick={() => navigateTo('contact', '/contact')}
-                    className="btn-primary w-full sm:w-auto py-3.5 px-8 font-bold"
-                  >
-                    Request a Quote <ArrowRight className="w-4 h-4 ml-1" />
-                  </button>
-                  <button 
-                    onClick={() => navigateTo('projects', '/projects')}
-                    className="btn-secondary w-full sm:w-auto py-3.5 px-7"
-                  >
-                    View Completed Works
-                  </button>
-                </div>
-
-                {/* Metric Strip */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 w-full max-w-4xl text-left pt-8 border-t border-slate-200">
-                  <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
-                    <span className="block text-2xl sm:text-3xl font-extrabold text-slate-950 font-mono-tech">2013</span>
-                    <div className="mt-2">
-                      <span className="text-xs uppercase text-slate-800 font-bold tracking-wide block">Established</span>
-                      <span className="text-[11px] text-slate-500">Manchester & UK-Wide</span>
-                    </div>
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 relative z-20 w-full">
+                <div className="max-w-3xl">
+                  {/* Verified Credential Tag */}
+                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700/80 text-blue-400 font-mono-tech text-xs tracking-wider uppercase mb-6 backdrop-blur-md">
+                    <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
+                    <span>Specialist Concrete Contractor • Manchester & UK-Wide</span>
                   </div>
-                  <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
-                    <span className="block text-2xl sm:text-3xl font-extrabold text-slate-950 font-mono-tech">50 Floors</span>
-                    <div className="mt-2">
-                      <span className="text-xs uppercase text-slate-800 font-bold tracking-wide block">Full Slipform</span>
-                      <span className="text-[11px] text-slate-500">Croydon & UK Cores</span>
-                    </div>
+
+                  {/* Confirmed High-Impact Headline */}
+                  <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white mb-6 leading-[1.08] uppercase">
+                    Specialist Concrete Construction. <br />
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-slate-200">
+                      Delivered with Expertise.
+                    </span>
+                  </h1>
+
+                  {/* Clear, Straightforward Supporting Copy */}
+                  <p className="text-base sm:text-lg md:text-xl text-slate-300 mb-10 max-w-2xl font-normal leading-relaxed">
+                    ZNB Construction delivers specialist slipform packages, reinforced concrete works and concrete placing and finishing for complex construction schemes across the UK.
+                  </p>
+
+                  {/* Dual Action CTAs */}
+                  <div className="flex flex-wrap items-center gap-4 pt-2">
+                    <button 
+                      onClick={() => navigateTo('contact', '/contact')}
+                      className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-8 rounded-lg shadow-xl hover:shadow-blue-600/30 transition-all duration-200 flex items-center gap-2 uppercase tracking-wider text-xs sm:text-sm cursor-pointer"
+                    >
+                      DISCUSS YOUR PROJECT <ArrowRight className="w-4 h-4" />
+                    </button>
+                    <button 
+                      onClick={() => navigateTo('contact', '/contact')}
+                      className="bg-slate-900/90 hover:bg-slate-800 text-slate-200 hover:text-white font-bold py-4 px-8 rounded-lg border border-slate-700 hover:border-slate-500 shadow-lg transition-all duration-200 flex items-center gap-2 uppercase tracking-wider text-xs sm:text-sm cursor-pointer backdrop-blur-md"
+                    >
+                      SEND US YOUR TENDER
+                    </button>
                   </div>
-                  <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between">
-                    <span className="block text-2xl sm:text-3xl font-extrabold text-slate-950 font-mono-tech">36,000 m³</span>
-                    <div className="mt-2">
-                      <span className="text-xs uppercase text-slate-800 font-bold tracking-wide block">MECD Concrete</span>
-                      <span className="text-[11px] text-slate-500">4,500t rebar fixed</span>
-                    </div>
-                  </div>
-                  <a 
-                    href={COMPANY_PROFILE.accreditations.chasCertPath} 
-                    target="_blank" 
-                    rel="noreferrer" 
-                    className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 shadow-xs flex flex-col justify-between hover:border-[#2563eb] hover:shadow-md transition group cursor-pointer text-left"
-                    title="Click to view verified CHAS SSIP Certificate"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="block text-2xl sm:text-3xl font-extrabold text-slate-950 font-mono-tech">100% CSCS</span>
-                      <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-[#2563eb] transition" />
-                    </div>
-                    <div className="mt-2">
-                      <span className="text-xs uppercase text-slate-800 font-bold tracking-wide block group-hover:text-[#2563eb] transition">CHAS SSIP (2027)</span>
-                      <span className="text-[11px] text-slate-500">Verified Contractor [CDM]</span>
-                    </div>
-                  </a>
                 </div>
               </div>
             </section>
 
-            {/* Refined Concise Value Proposition */}
-            <section className="py-20 sm:py-24 bg-white border-b border-slate-200">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
-                <div className="lg:col-span-7">
-                  <div className="badge-amber mb-4">Core Specialist Capabilities</div>
-                  <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-950 mb-6 leading-tight">
-                    Full Slipform Packages & Structural Reinforced Concrete
+            {/* 2. COMPACT CREDIBILITY STRIP */}
+            <section className="py-6 sm:py-8 bg-[#0e121d] border-b border-slate-800">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
+                  {/* Accreditations & Credentials */}
+                  <div className="flex flex-wrap items-center gap-4 sm:gap-6 shrink-0">
+                    <a 
+                      href={COMPANY_PROFILE.accreditations.chasCertPath} 
+                      target="_blank" 
+                      rel="noreferrer" 
+                      className="flex items-center gap-3 px-4 py-2.5 rounded-lg bg-slate-900/80 border border-slate-700 hover:border-blue-500 transition group cursor-pointer"
+                      title="View Verified CHAS SSIP Certificate"
+                    >
+                      <ShieldCheck className="w-5 h-5 text-blue-400 group-hover:scale-110 transition-transform" />
+                      <div>
+                        <span className="block text-xs font-bold text-white uppercase tracking-wider">CHAS SSIP Approved</span>
+                        <span className="block text-[10px] text-slate-400 font-mono-tech">Contractor [CDM] • Valid to 2027</span>
+                      </div>
+                    </a>
+
+                    <div className="flex items-center gap-3 px-4 py-2.5 rounded-lg bg-slate-900/80 border border-slate-700">
+                      <span className="font-mono-tech font-extrabold text-blue-400 text-sm">2013</span>
+                      <div>
+                        <span className="block text-xs font-bold text-white uppercase tracking-wider">Established Heritage</span>
+                        <span className="block text-[10px] text-slate-400 font-mono-tech">13+ Years Delivering UK Schemes</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Verified Client Logo Strip */}
+                  <div className="flex items-center gap-3 overflow-x-auto max-w-full py-1">
+                    <span className="text-[11px] font-mono-tech uppercase tracking-wider text-slate-400 shrink-0 hidden xl:inline">
+                      Tier-1 Contractor Partners:
+                    </span>
+                    <div className="flex items-center gap-3">
+                      {CLIENT_LOGOS.slice(0, 7).map((client, idx) => (
+                        <div 
+                          key={idx}
+                          className="h-10 px-3 bg-slate-900/90 rounded border border-slate-800 flex items-center justify-center shrink-0"
+                          title={client.name}
+                        >
+                          <img 
+                            src={client.image} 
+                            alt={client.name} 
+                            className="h-6 w-auto object-contain opacity-75 hover:opacity-100 transition-opacity"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* 3. MAIN SERVICES SECTION (STRONG VISUAL HIERARCHY FOR 3 LEADING SERVICES) */}
+            <section className="py-20 sm:py-28 bg-[#0b0d14] border-b border-slate-800">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-3xl mb-14">
+                  <span className="text-xs font-mono-tech uppercase tracking-widest text-blue-400 font-semibold block mb-2">
+                    Core Capabilities
+                  </span>
+                  <h2 className="text-3xl sm:text-5xl font-extrabold text-white uppercase tracking-tight">
+                    Specialist Concrete Services
                   </h2>
-                  <div className="space-y-4 text-slate-600 text-sm sm:text-base leading-relaxed">
-                    <p className="font-medium text-slate-900 text-base sm:text-lg">
-                      ZNB Construction Ltd operates as a principal specialist contractor undertaking turnkey slipform packages and complete reinforced concrete frames for high-rise residential towers, commercial cores, and institutional infrastructure throughout the UK.
+                  <p className="text-slate-400 text-base sm:text-lg mt-3">
+                    Full-package concrete contracting delivered by seasoned site teams and dedicated supervisory leadership across the UK.
+                  </p>
+                </div>
+
+                {/* 3 Primary Services: Full Slipform Packages, Reinforced Concrete Works, Concrete Placing & Finishing */}
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-14">
+                  {/* 1. FULL SLIPFORM PACKAGES */}
+                  <div 
+                    onClick={() => openService('full-slipform-packages')}
+                    className="group bg-[#111624] border border-slate-800 hover:border-blue-500/60 rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-300 cursor-pointer shadow-lg hover:shadow-blue-900/20"
+                  >
+                    <div>
+                      <div className="relative h-64 overflow-hidden">
+                        <img 
+                          src="/assets/page_1_asset_3.jpg" 
+                          alt="Full Slipform Packages" 
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#111624] via-[#111624]/40 to-transparent" />
+                        <span className="absolute top-4 left-4 bg-blue-600 text-white text-[11px] font-mono-tech uppercase font-bold px-3 py-1 rounded">
+                          Principal Specialist Package
+                        </span>
+                      </div>
+                      <div className="p-7">
+                        <h3 className="text-2xl font-extrabold text-white uppercase group-hover:text-blue-400 transition mb-3">
+                          Full Slipform Packages
+                        </h3>
+                        <p className="text-slate-300 text-sm leading-relaxed mb-6">
+                          Complete turnkey slipform packages for high-rise vertical cores and towers: hydraulic rig assembly, reinforcement fixing, continuous concrete placing, laser plumb monitoring and dismantling.
+                        </p>
+                        <ul className="space-y-2 text-xs text-slate-300 font-mono-tech">
+                          <li className="flex items-center gap-2">
+                            <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0" /> Turnkey core engineering & supervision
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0" /> Continuous hydraulic climbing operations
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0" /> Integrated trailing platform finishing
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div className="p-7 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-bold text-blue-400 group-hover:text-blue-300">
+                      <span>VIEW SLIPFORM SCOPE</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </div>
+
+                  {/* 2. REINFORCED CONCRETE WORKS */}
+                  <div 
+                    onClick={() => openService('reinforced-concrete-frames')}
+                    className="group bg-[#111624] border border-slate-800 hover:border-blue-500/60 rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-300 cursor-pointer shadow-lg hover:shadow-blue-900/20"
+                  >
+                    <div>
+                      <div className="relative h-64 overflow-hidden">
+                        <img 
+                          src="/assets/page_3_asset_1.jpg" 
+                          alt="Reinforced Concrete Works" 
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#111624] via-[#111624]/40 to-transparent" />
+                        <span className="absolute top-4 left-4 bg-slate-900/90 border border-slate-700 text-slate-200 text-[11px] font-mono-tech uppercase font-bold px-3 py-1 rounded">
+                          Turnkey Structures
+                        </span>
+                      </div>
+                      <div className="p-7">
+                        <h3 className="text-2xl font-extrabold text-white uppercase group-hover:text-blue-400 transition mb-3">
+                          Reinforced Concrete Works
+                        </h3>
+                        <p className="text-slate-300 text-sm leading-relaxed mb-6">
+                          Multi-storey reinforced concrete superstructure frames, foundation rafts, heavy transfer slabs, columns, shear walls, and post-tensioned suspended slabs delivered to exact tolerances.
+                        </p>
+                        <ul className="space-y-2 text-xs text-slate-300 font-mono-tech">
+                          <li className="flex items-center gap-2">
+                            <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0" /> Substructure rafts & transfer slabs
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0" /> In-situ columns & structural shear walls
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0" /> Post-tensioned suspended floor slabs
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div className="p-7 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-bold text-blue-400 group-hover:text-blue-300">
+                      <span>VIEW RC SCOPE</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </div>
+
+                  {/* 3. CONCRETE PLACING & FINISHING */}
+                  <div 
+                    onClick={() => openService('concrete-placing-and-finishing')}
+                    className="group bg-[#111624] border border-slate-800 hover:border-blue-500/60 rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-300 cursor-pointer shadow-lg hover:shadow-blue-900/20"
+                  >
+                    <div>
+                      <div className="relative h-64 overflow-hidden">
+                        <img 
+                          src="/assets/float-1.jpg" 
+                          alt="Concrete Placing and Finishing" 
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#111624] via-[#111624]/40 to-transparent" />
+                        <span className="absolute top-4 left-4 bg-slate-900/90 border border-slate-700 text-slate-200 text-[11px] font-mono-tech uppercase font-bold px-3 py-1 rounded">
+                          Specialist Finishing
+                        </span>
+                      </div>
+                      <div className="p-7">
+                        <h3 className="text-2xl font-extrabold text-white uppercase group-hover:text-blue-400 transition mb-3">
+                          Concrete Placing & Finishing
+                        </h3>
+                        <p className="text-slate-300 text-sm leading-relaxed mb-6">
+                          Specialist placing, compaction, power floating, easy floating, skip floating, tamping, and textured brushed finishes for commercial floor slabs, yards, and infrastructure.
+                        </p>
+                        <ul className="space-y-2 text-xs text-slate-300 font-mono-tech">
+                          <li className="flex items-center gap-2">
+                            <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0" /> Ride-on & pedestrian power floating
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0" /> Laser screeding & poker compaction
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0" /> External yards, brushed & tamped surfaces
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div className="p-7 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-bold text-blue-400 group-hover:text-blue-300">
+                      <span>VIEW FINISHING SCOPE</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Clear Access to Supporting Services */}
+                <div className="p-6 sm:p-8 rounded-xl bg-[#0e121d] border border-slate-800">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-6 pb-6 border-b border-slate-800">
+                    <div>
+                      <h4 className="text-lg font-bold text-white uppercase">Supporting Specialist Trade Packages</h4>
+                      <p className="text-xs sm:text-sm text-slate-400 mt-1">Available as standalone packages or integrated into full turnkey deliveries.</p>
+                    </div>
+                    <button 
+                      onClick={() => navigateTo('services', '/services')}
+                      className="text-xs font-mono-tech text-blue-400 hover:text-blue-300 font-bold uppercase tracking-wider flex items-center gap-1.5 self-start md:self-auto cursor-pointer"
+                    >
+                      View All 8 Services <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                    {[
+                      { slug: 'formwork-and-shuttering', title: 'Formwork & Shuttering', desc: 'Proprietary systems & timber shuttering' },
+                      { slug: 'steel-fixing', title: 'Steel Fixing', desc: 'Prefabricated cages & high-yield rebar fixing' },
+                      { slug: 'groundworks-and-foundations', title: 'Groundworks & Foundations', desc: 'Piling mats, deep drainage & ground beams' },
+                      { slug: 'concrete-repairs-and-making-good', title: 'Concrete Repairs', desc: 'Patching, making good & structural repairs' },
+                      { slug: 'skilled-labour-and-operative-supply', title: 'Skilled Operative Supply', desc: 'CSCS-certified trade labour nationwide' },
+                    ].map((item, idx) => (
+                      <button 
+                        key={idx}
+                        onClick={() => openService(item.slug)}
+                        className="p-3.5 rounded-lg bg-slate-900/90 border border-slate-800 hover:border-slate-600 text-left transition group cursor-pointer"
+                      >
+                        <span className="block text-xs font-bold text-slate-200 group-hover:text-blue-400 transition">{item.title}</span>
+                        <span className="block text-[11px] text-slate-400 mt-0.5">{item.desc}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            {/* 4. FEATURED PROJECTS SECTION (IMAGE-LED, ACTUAL VERIFIED SCHEMES) */}
+            <section className="py-20 sm:py-28 bg-[#0e121d] border-b border-slate-800">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                  <div>
+                    <span className="text-xs font-mono-tech uppercase tracking-widest text-blue-400 font-semibold block mb-2">
+                      Verified Track Record
+                    </span>
+                    <h2 className="text-3xl sm:text-5xl font-extrabold text-white uppercase tracking-tight">
+                      Featured Projects
+                    </h2>
+                    <p className="text-slate-400 text-base sm:text-lg mt-3">
+                      Large-scale concrete structures and vertical slipform packages delivered across the UK.
+                    </p>
+                  </div>
+                  <button 
+                    onClick={() => navigateTo('projects', '/projects')} 
+                    className="bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-700 font-bold text-xs py-3.5 px-6 rounded-lg uppercase tracking-wider flex items-center gap-2 self-start md:self-auto cursor-pointer"
+                  >
+                    View All Case Studies ({PROJECTS_DATA.length}) <ArrowRight className="w-3.5 h-3.5 text-blue-400" />
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                  {[
+                    PROJECTS_DATA.find(p => p.id === 'watkin-road-wembley') || PROJECTS_DATA[0],
+                    PROJECTS_DATA.find(p => p.id === 'india-street-glasgow') || PROJECTS_DATA[1],
+                    PROJECTS_DATA.find(p => p.id === 'rockingham-street-london') || PROJECTS_DATA[2],
+                  ].map((proj) => (
+                    <div 
+                      key={proj.id} 
+                      className="group bg-[#111624] border border-slate-800 hover:border-slate-600 rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-300 cursor-pointer shadow-lg"
+                      onClick={() => openProject(proj.id)}
+                    >
+                      <div>
+                        <div className="relative h-72 overflow-hidden">
+                          <img 
+                            src={proj.heroImage} 
+                            alt={proj.title} 
+                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-[#111624] via-[#111624]/20 to-transparent" />
+                          <div className="absolute top-4 left-4 bg-slate-900/90 backdrop-blur px-3 py-1 rounded text-xs font-semibold text-white border border-slate-700">
+                            {proj.location}
+                          </div>
+                          <div className={`absolute top-4 right-4 text-xs font-mono-tech font-bold uppercase px-3 py-1 rounded ${
+                            proj.status === 'Current' 
+                              ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' 
+                              : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                          }`}>
+                            {proj.status}
+                          </div>
+                        </div>
+
+                        <div className="p-7">
+                          {proj.client && (
+                            <span className="text-[11px] font-mono-tech uppercase tracking-wider text-blue-400 font-semibold block mb-1.5">
+                              Client: {proj.client}
+                            </span>
+                          )}
+                          <h3 className="text-xl font-bold text-white group-hover:text-blue-400 transition mb-3">
+                            {proj.title}
+                          </h3>
+                          <p className="text-xs sm:text-sm text-slate-300 line-clamp-3 mb-6 leading-relaxed">
+                            {proj.summary}
+                          </p>
+
+                          <div className="grid grid-cols-2 gap-3 p-3.5 rounded-lg bg-slate-900/80 border border-slate-800">
+                            {proj.technicalMetrics.slice(0, 2).map((m, i) => (
+                              <div key={i}>
+                                <span className="block text-[10px] uppercase font-bold text-slate-400">{m.label}</span>
+                                <span className="text-xs font-bold text-white font-mono-tech">{m.value}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-7 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-bold text-blue-400 group-hover:text-blue-300">
+                        <span>VIEW PROJECT DETAILS</span>
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* 5. SHORT COMPANY INTRODUCTION */}
+            <section className="py-20 sm:py-28 bg-[#0b0d14] border-b border-slate-800">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <div className="lg:col-span-7">
+                  <span className="text-xs font-mono-tech uppercase tracking-widest text-blue-400 font-semibold block mb-2">
+                    About ZNB Construction
+                  </span>
+                  <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white uppercase tracking-tight mb-6">
+                    Specialist Concrete Contractors Established in 2013
+                  </h2>
+                  <div className="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+                    <p className="font-medium text-white text-base sm:text-lg">
+                      Established in Manchester in 2013, ZNB Construction Ltd provides specialist reinforced concrete and full slipform solutions across the UK construction and infrastructure sectors.
                     </p>
                     <p>
-                      We coordinate the entire operation with our in-house site leadership: from hydraulic slipform rig assembly, reinforcement fixing, and continuous 24-hour concrete placement to precision laser alignment and controlled crane dismantling.
+                      We specialise in turnkey vertical slipform packages, multi-storey reinforced concrete frames, and precision concrete placing and finishing. Working closely with principal contractors, our experienced leadership and site teams ensure coordinated, safe execution on constrained high-rise sites.
                     </p>
                     <p>
-                      Our dedicated teams also provide specialist concrete placing and finishing, operating ride-on power floats and textured finishes, supported by rapid-deployment emergency teams.
+                      With full CHAS SSIP accreditation and 100% CSCS-certified site operatives, we deliver complex structural packages safely, efficiently, and to rigorous engineering tolerances.
                     </p>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 pt-6 border-t border-slate-200">
-                    <div className="flex items-start gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
-                      <CheckCircle2 className="w-5 h-5 text-[#29295d] shrink-0 mt-0.5" />
-                      <div>
-                        <h4 className="font-bold text-sm text-slate-950">Turnkey Core Delivery</h4>
-                        <p className="text-xs text-slate-600 mt-0.5">Rig build, steel, pour, laser plumb & dismantle</p>
-                      </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-8 pt-6 border-t border-slate-800">
+                    <div>
+                      <span className="block text-2xl sm:text-3xl font-extrabold text-white font-mono-tech">2013</span>
+                      <span className="text-xs text-slate-400 block mt-1">Established Heritage</span>
                     </div>
-                    <div className="flex items-start gap-3 p-4 rounded-xl bg-slate-50 border border-slate-200">
-                      <CheckCircle2 className="w-5 h-5 text-[#29295d] shrink-0 mt-0.5" />
-                      <div>
-                        <h4 className="font-bold text-sm text-slate-950">First-Time Precision</h4>
-                        <p className="text-xs text-slate-600 mt-0.5">Eliminating costly post-pour remedial delays</p>
-                      </div>
+                    <div>
+                      <span className="block text-2xl sm:text-3xl font-extrabold text-white font-mono-tech">100%</span>
+                      <span className="text-xs text-slate-400 block mt-1">CSCS Compliant Workforce</span>
+                    </div>
+                    <div>
+                      <span className="block text-2xl sm:text-3xl font-extrabold text-white font-mono-tech">SSIP</span>
+                      <span className="text-xs text-slate-400 block mt-1">CHAS Accredited Contractor</span>
                     </div>
                   </div>
                 </div>
 
                 <div className="lg:col-span-5">
-                  <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-xl relative">
+                  <div className="rounded-xl overflow-hidden border border-slate-800 shadow-2xl relative">
                     <img 
-                      src="/assets/slipform-cores-watkin-jones.jpg" 
-                      alt="ZNB Slipform Rig in Progress" 
-                      className="w-full h-80 sm:h-96 md:h-[420px] object-cover"
+                      src="/assets/About-1.jpg" 
+                      alt="ZNB Site Leadership on Complex Scheme" 
+                      className="w-full h-80 sm:h-96 md:h-[440px] object-cover" 
                     />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d14]/80 via-transparent to-transparent" />
+                    <div className="absolute bottom-6 left-6 right-6">
+                      <span className="text-xs uppercase font-mono-tech tracking-wider text-blue-400 font-bold block mb-1">UK Wide Delivery</span>
+                      <span className="text-sm font-bold text-white">Full-package capability on high-rise residential & commercial developments.</span>
+                    </div>
                   </div>
                 </div>
               </div>
             </section>
 
-            {/* 4 Key Featured Services (With Clear Link to Complete Services Page) */}
-            <section className="py-20 sm:py-24 bg-slate-50 border-b border-slate-200">
+            {/* 6. VERIFIED TESTIMONIALS */}
+            <section className="py-20 sm:py-24 bg-[#0e121d] border-b border-slate-800">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
-                  <div>
-                    <div className="badge-amber mb-3">Key Services</div>
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-950">
-                      Featured Specialist Capabilities
-                    </h2>
-                    <p className="text-xs sm:text-sm text-slate-600 mt-2">
-                      Highlighting our core high-demand structural and vertical concrete packages.
-                    </p>
-                  </div>
-                  <button 
-                    onClick={() => navigateTo('services', '/services')} 
-                    className="btn-primary self-start md:self-auto text-xs py-3 px-6"
-                  >
-                    View All 8 Service Categories <ArrowRight className="w-3.5 h-3.5 ml-1" />
-                  </button>
+                <div className="max-w-3xl mb-14">
+                  <span className="text-xs font-mono-tech uppercase tracking-widest text-blue-400 font-semibold block mb-2">
+                    Client References
+                  </span>
+                  <h2 className="text-3xl sm:text-4xl font-extrabold text-white uppercase tracking-tight">
+                    Verified Contractor Feedback
+                  </h2>
+                  <p className="text-slate-400 text-sm sm:text-base mt-2">
+                    Direct feedback from contracts managers and directors on delivered construction packages.
+                  </p>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                  {SERVICES_DATA.slice(0, 4).map((srv) => (
-                    <div 
-                      key={srv.id} 
-                      className="card-clean bg-white flex flex-col justify-between group cursor-pointer"
-                      onClick={() => openService(srv.slug)}
-                    >
-                      <div className="relative h-48 overflow-hidden">
-                        <img 
-                          src={srv.heroImage} 
-                          alt={srv.title} 
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-slate-950/20 to-transparent" />
-                        <div className="absolute top-3 left-3 bg-white/95 backdrop-blur p-2.5 rounded-xl border border-slate-200 shadow-sm">
-                          {getServiceIcon(srv.iconName)}
-                        </div>
-                        {srv.id === 'full-slipform-packages' && (
-                          <div className="absolute top-3 right-3 bg-[#2563eb] text-white text-[10px] font-mono-tech font-extrabold uppercase px-2.5 py-1 rounded-full shadow-sm">
-                            Principal Package
-                          </div>
-                        )}
-                      </div>
-
-                      <div className="p-5 flex-grow flex flex-col justify-between">
-                        <div>
-                          <h3 className="text-lg font-bold text-slate-950 group-hover:text-[#29295d] transition mb-2">
-                            {srv.title}
-                          </h3>
-                          <p className="text-xs text-slate-600 leading-relaxed mb-4 line-clamp-3">
-                            {srv.shortDescription}
-                          </p>
-                        </div>
-
-                        <div className="pt-3 border-t border-slate-200 flex items-center justify-between text-xs font-semibold text-[#29295d]">
-                          <span>Explore Package</span>
-                          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-12 text-center">
-                  <button 
-                    onClick={() => navigateTo('services', '/services')}
-                    className="btn-secondary text-xs py-3 px-8 font-semibold shadow-xs"
-                  >
-                    Explore Complete 8 Service Offerings (Including Concrete Placing, Groundworks, Repairs & Labour) →
-                  </button>
-                </div>
-              </div>
-            </section>
-
-            {/* 3 Strongest Completed Projects with Genuine Photography */}
-            <section className="py-20 sm:py-24 bg-white border-b border-slate-200">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
-                  <div>
-                    <div className="badge-amber mb-3">Proven Track Record</div>
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-950">
-                      Featured Completed Projects
-                    </h2>
-                    <p className="text-xs sm:text-sm text-slate-600 mt-2">
-                      Verified delivered schemes photographed on site with client attributions.
-                    </p>
-                  </div>
-                  <button 
-                    onClick={() => navigateTo('projects', '/projects')} 
-                    className="btn-secondary self-start md:self-auto text-xs py-3 px-6"
-                  >
-                    View All Case Studies ({PROJECTS_DATA.length}) <ArrowRight className="w-3.5 h-3.5 text-[#29295d]" />
-                  </button>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {PROJECTS_DATA.slice(0, 3).map((proj) => (
-                    <div 
-                      key={proj.id} 
-                      className="card-clean bg-white overflow-hidden group cursor-pointer flex flex-col justify-between"
-                      onClick={() => openProject(proj.id)}
-                    >
-                      <div className="relative h-60 overflow-hidden">
-                        <img 
-                          src={proj.heroImage} 
-                          alt={proj.title} 
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
-                        <span className="absolute top-4 left-4 bg-white/90 backdrop-blur text-slate-900 text-xs font-bold px-2.5 py-1 rounded-md border border-slate-200 shadow-xs">
-                          {proj.location}
-                        </span>
-                        <span className="absolute top-4 right-4 text-xs font-bold px-2.5 py-1 rounded-md shadow-xs bg-emerald-50 text-emerald-800 border border-emerald-200">
-                          {proj.status}
-                        </span>
-                      </div>
-
-                      <div className="p-6 flex-grow flex flex-col justify-between">
-                        <div>
-                          <h3 className="text-xl font-bold text-slate-900 group-hover:text-[#29295d] transition mb-2">
-                            {proj.title}
-                          </h3>
-                          <p className="text-xs text-slate-600 line-clamp-3 mb-6">
-                            {proj.summary}
-                          </p>
-
-                          <div className="grid grid-cols-2 gap-3 mb-6 bg-slate-50 p-3 rounded-xl border border-slate-100">
-                            {proj.technicalMetrics.slice(0, 2).map((m, i) => (
-                              <div key={i}>
-                                <span className="block text-[10px] uppercase font-bold text-slate-500">{m.label}</span>
-                                <span className="text-xs font-extrabold text-[#29295d] font-mono-tech">{m.value}</span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-
-                        <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-xs font-semibold text-[#29295d]">
-                          <span>Read Case Study</span>
-                          <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            {/* Contractor Logos */}
-            <section className="py-16 sm:py-20 bg-slate-50 border-b border-slate-200">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <span className="text-xs sm:text-sm uppercase tracking-widest text-slate-600 font-extrabold mb-8 block">
-                  Trusted Partner to Major UK Tier-1 Main Contractors & Engineering Groups
-                </span>
-                <div className="flex flex-wrap items-center justify-center gap-5 sm:gap-7">
-                  {CLIENT_LOGOS.map((client, idx) => (
-                    <div 
-                      key={idx} 
-                      className="h-24 w-52 flex items-center justify-center p-4 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-[#2563eb] hover:shadow-lg transition-all duration-200"
-                      title={client.name}
-                    >
-                      <img 
-                        src={client.image} 
-                        alt={client.name} 
-                        className="max-h-full max-w-full object-contain transition-transform duration-200 hover:scale-105" 
-                      />
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            {/* Core Sectors & Market Experience (HG & GRAHAM Benchmark) */}
-            <section className="py-20 sm:py-24 bg-white border-b border-slate-200">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
-                  <div>
-                    <div className="badge-amber mb-3">Sector Expertise</div>
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-950 uppercase tracking-tight">
-                      Sectors We Transform
-                    </h2>
-                    <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">
-                      Specialist reinforced concrete, full slipform packages, and high-tolerance placing across four core market sectors.
-                    </p>
-                  </div>
-                  <button 
-                    onClick={() => navigateTo('projects', '/projects')} 
-                    className="btn-secondary self-start md:self-auto text-xs py-3 px-6 cursor-pointer"
-                  >
-                    Explore Sector Portfolios <ArrowRight className="w-3.5 h-3.5 text-[#29295d]" />
-                  </button>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  {SECTORS_DATA.map((sector) => (
-                    <div 
-                      key={sector.id} 
-                      className="card-clean bg-white border border-slate-200 overflow-hidden flex flex-col justify-between group hover:border-[#2563eb] transition-all duration-300"
-                    >
-                      <div className="relative h-64 overflow-hidden">
-                        <img 
-                          src={sector.image} 
-                          alt={sector.title} 
-                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent" />
-                        <div className="absolute bottom-4 left-4 right-4">
-                          <span className="text-[11px] font-mono-tech uppercase font-bold text-blue-300 block mb-1">
-                            {sector.subtitle}
-                          </span>
-                          <h3 className="text-xl sm:text-2xl font-extrabold text-white">
-                            {sector.title}
-                          </h3>
-                        </div>
-                      </div>
-
-                      <div className="p-6 sm:p-7 flex flex-col justify-between flex-grow">
-                        <p className="text-sm text-slate-600 mb-6 leading-relaxed">
-                          {sector.description}
-                        </p>
-
-                        <div className="space-y-4 pt-4 border-t border-slate-100">
-                          <div>
-                            <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400 block mb-2">
-                              Notable Scheme Deliveries
-                            </span>
-                            <div className="flex flex-wrap gap-2">
-                              {sector.keyProjects.map((p, idx) => (
-                                <span 
-                                  key={idx} 
-                                  className="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 border border-slate-200"
-                                >
-                                  {p}
-                                </span>
-                              ))}
-                            </div>
-                          </div>
-
-                          <div className="grid grid-cols-2 gap-3 pt-3 border-t border-slate-100 bg-slate-50 p-3 rounded-xl">
-                            {sector.metrics.map((m, idx) => (
-                              <div key={idx}>
-                                <span className="block text-[10px] uppercase font-bold text-slate-400">{m.label}</span>
-                                <span className="text-sm font-extrabold text-[#29295d] font-mono-tech">{m.value}</span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            {/* Construction Delivery Methodology (OBR Group Technical Formula Benchmark) */}
-            <section className="py-20 sm:py-24 bg-white border-b border-slate-200 relative overflow-hidden">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div className="text-center max-w-3xl mx-auto mb-16">
-                  <div className="badge-amber mb-3">
-                    Engineered Execution
-                  </div>
-                  <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-950 uppercase tracking-tight mb-4">
-                    The Turnkey Delivery Formula
-                  </h2>
-                  <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-                    A rigorous 3-stage methodology refined across high-rise cores, transfer structures, and 24-hour continuous concrete pours throughout the UK.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                  {DELIVERY_METHODOLOGY.map((pillar) => (
-                    <div 
-                      key={pillar.number} 
-                      className="p-8 rounded-2xl bg-slate-50 border border-slate-200 shadow-sm flex flex-col justify-between hover:border-[#2563eb] hover:shadow-xl transition-all duration-300"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between mb-6">
-                          <span className="text-5xl font-extrabold font-mono-tech text-[#29295d]">
-                            {pillar.number}
-                          </span>
-                          <span className="text-xs font-mono-tech uppercase font-bold px-2.5 py-1 rounded bg-blue-100 text-[#1e1e4a] border border-blue-200">
-                            Stage {pillar.number}
-                          </span>
-                        </div>
-                        <h3 className="text-xl sm:text-2xl font-extrabold text-slate-950 mb-2">{pillar.title}</h3>
-                        <span className="text-xs font-mono-tech font-bold text-[#2563eb] block mb-4 uppercase tracking-wider">{pillar.subtitle}</span>
-                        <p className="text-sm text-slate-700 leading-relaxed mb-6 font-medium">
-                          {pillar.description}
-                        </p>
-                      </div>
-
-                      <div className="pt-5 border-t border-slate-200 space-y-2.5">
-                        {pillar.points.map((pt, i) => (
-                          <div key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-800 font-semibold">
-                            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                            <span>{pt}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            {/* Quality, Safety & Accreditation Benchmarks */}
-            <section className="py-20 sm:py-24 bg-slate-50 border-b border-slate-200">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-16 gap-6">
-                  <div>
-                    <div className="badge-amber mb-3">Accreditation & Quality</div>
-                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-950 uppercase tracking-tight">
-                      Safety & Operational Commitments
-                    </h2>
-                    <p className="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">
-                      Verified standards underpinning all site operations, protecting personnel and guaranteeing programme certainty.
-                    </p>
-                  </div>
-                  <button 
-                    onClick={() => navigateTo('health-safety', '/health-and-safety')} 
-                    className="btn-primary self-start md:self-auto text-xs py-3 px-6 cursor-pointer"
-                  >
-                    View H&S & Accreditations <ShieldCheck className="w-4 h-4 ml-1" />
-                  </button>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                  {SAFETY_QUALITY_COMMITMENTS.map((item, idx) => (
-                    <div 
-                      key={idx} 
-                      className="card-clean bg-white p-7 border border-slate-200 flex flex-col justify-between hover:shadow-lg transition-all"
-                    >
-                      <div>
-                        <div className="flex items-center justify-between mb-4">
-                          <span className="text-[10px] font-mono-tech uppercase font-bold px-2 py-0.5 rounded bg-blue-50 text-[#1e1e4a] border border-blue-200">
-                            {item.tag}
-                          </span>
-                          <span className="text-2xl font-extrabold text-[#29295d] font-mono-tech">
-                            {item.stat}
-                          </span>
-                        </div>
-                        <h3 className="font-extrabold text-slate-950 text-base mb-2">
-                          {item.title}
-                        </h3>
-                        <p className="text-xs text-slate-600 leading-relaxed mb-4">
-                          {item.description}
-                        </p>
-                      </div>
-                      <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-500">
-                        <span>Metric</span>
-                        <span className="text-slate-900 font-bold">{item.statLabel}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
-
-            {/* Testimonials */}
-            <section className="py-20 sm:py-24 bg-white border-b border-slate-200">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center max-w-3xl mx-auto mb-16">
-                  <div className="badge-amber mb-3">Verified Client Feedback</div>
-                  <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-950 mb-4">
-                    What Our Main Contractor Partners Say
-                  </h2>
-                  <p className="text-sm text-slate-600">
-                    Direct verified feedback from commercial tenders, project managers, and contractor directors.
-                  </p>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {TESTIMONIALS_DATA.map((t) => (
-                    <div key={t.id} className="card-clean bg-white p-7 flex flex-col justify-between">
-                      <p className="text-sm text-slate-600 italic mb-6 leading-relaxed">
+                    <div key={t.id} className="bg-[#111624] p-7 rounded-xl border border-slate-800 flex flex-col justify-between">
+                      <p className="text-xs sm:text-sm text-slate-300 italic mb-6 leading-relaxed">
                         "{t.quote}"
                       </p>
-                      <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
-                        <div>
-                          <h4 className="font-bold text-slate-950 text-sm">{t.author}</h4>
-                          <span className="text-xs text-[#29295d] font-medium">{t.title} — {t.company}</span>
-                        </div>
-                        <span className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">
-                          {t.source === 'brochure' ? 'Brochure' : 'Website'}
-                        </span>
+                      <div className="pt-4 border-t border-slate-800">
+                        <h4 className="font-bold text-white text-sm">{t.author}</h4>
+                        <span className="text-xs text-blue-400 font-medium block mt-0.5">{t.title}</span>
+                        <span className="text-xs text-slate-400 block">{t.company}</span>
                       </div>
                     </div>
                   ))}
@@ -1050,48 +1018,49 @@ export function App() {
               </div>
             </section>
 
-            {/* Concrete Estimator */}
-            <section className="py-20 bg-slate-50 border-b border-slate-200">
+            {/* 7. VISUALLY PROMINENT TENDER ENQUIRY SECTION */}
+            <section className="py-20 sm:py-28 bg-gradient-to-b from-[#111624] via-[#0e121d] to-[#0b0d14] text-white border-b border-slate-800">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <ConcreteVolumeCalculator onApplyToQuote={handleCalculatorTransfer} />
-              </div>
-            </section>
+                <div className="p-8 sm:p-12 md:p-16 rounded-2xl bg-[#0b0d14] border border-slate-800 shadow-2xl relative overflow-hidden">
+                  <div className="max-w-3xl">
+                    <span className="text-xs font-mono-tech uppercase tracking-widest text-blue-400 font-bold block mb-3">
+                      Commercial & Tender Enquiries
+                    </span>
+                    <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white uppercase tracking-tight mb-4">
+                      Tender Enquiries & Project Discussion
+                    </h2>
+                    <p className="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
+                      Our Manchester estimating team reviews drawings and bills of quantities for Full Slipform Packages, Reinforced Concrete Works, and specialist concrete finishing packages across the UK.
+                    </p>
 
-            {/* Bottom Call to Action Bar */}
-            <section className="py-20 sm:py-24 bg-gradient-to-br from-[#1e1e4a] via-[#29295d] to-[#0f172a] text-white border-b border-slate-900 shadow-2xl">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left">
-                <div className="max-w-2xl">
-                  <span className="text-xs font-mono-tech uppercase tracking-widest text-blue-300 font-bold block mb-2">
-                    Nationwide Tender Enquiries & Plant Mobilisation
-                  </span>
-                  <h3 className="text-3xl sm:text-4xl font-extrabold text-white mb-3 tracking-tight">
-                    Need a Quote or Have an Urgent Concrete Requirement?
-                  </h3>
-                  <p className="text-base text-slate-200 font-normal leading-relaxed">
-                    Contact our Manchester estimating team today for Full Slipform Packages, Reinforced Concrete Frames, or rapid emergency assistance.
-                  </p>
-                </div>
-                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 shrink-0">
-                  <button onClick={() => navigateTo('contact', '/contact')} className="btn-amber py-4 px-8 text-sm font-bold shadow-xl cursor-pointer">
-                    Submit Project Drawings
-                  </button>
-                  <a href={`tel:${COMPANY_PROFILE.contact.office}`} className="btn-secondary py-4 px-7 text-sm font-bold shadow-xl flex items-center gap-2">
-                    <Phone className="w-4 h-4 text-[#29295d]" /> {COMPANY_PROFILE.contact.office}
-                  </a>
-                  <a 
-                    href={COMPANY_PROFILE.contact.linkedin} 
-                    target="_blank" 
-                    rel="noreferrer" 
-                    className="inline-flex items-center gap-2 bg-[#0a66c2] hover:bg-[#084e96] text-white py-4 px-6 text-sm font-bold rounded-xl shadow-xl transition-colors"
-                  >
-                    <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                    <span>LinkedIn Profile</span>
-                  </a>
+                    <div className="flex flex-wrap items-center gap-4">
+                      <button 
+                        onClick={() => navigateTo('contact', '/contact')}
+                        className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-8 rounded-lg shadow-xl hover:shadow-blue-600/30 transition-all duration-200 uppercase tracking-wider text-xs sm:text-sm cursor-pointer"
+                      >
+                        DISCUSS YOUR PROJECT
+                      </button>
+                      <button 
+                        onClick={() => navigateTo('contact', '/contact')}
+                        className="bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-700 font-bold py-4 px-8 rounded-lg transition-all duration-200 uppercase tracking-wider text-xs sm:text-sm cursor-pointer"
+                      >
+                        SEND US YOUR TENDER
+                      </button>
+                      <a 
+                        href={`tel:${COMPANY_PROFILE.contact.office.replace(/\s+/g, '')}`} 
+                        className="flex items-center gap-2 text-slate-300 hover:text-white text-sm font-mono-tech py-4 px-4"
+                      >
+                        <Phone className="w-4 h-4 text-blue-400" />
+                        <span>{COMPANY_PROFILE.contact.office}</span>
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </div>
             </section>
           </div>
         )}
+
 
         {/* VIEW: ABOUT US */}
         {currentRoute === 'about' && (
@@ -1199,6 +1168,23 @@ export function App() {
                   </p>
                 </div>
               </div>
+
+              {/* Direct Link to Leadership Team under About */}
+              <div className="card-clean bg-slate-900 text-white p-8 sm:p-10 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
+                <div>
+                  <span className="text-xs font-mono-tech uppercase text-blue-300 font-bold tracking-wider block mb-1">Company Leadership</span>
+                  <h3 className="text-2xl font-extrabold text-white">Meet Our Management Team</h3>
+                  <p className="text-sm text-slate-300 mt-1 max-w-xl">
+                    Discover the site experience and commercial governance guiding our high-rise slipform and structural RC schemes.
+                  </p>
+                </div>
+                <button
+                  onClick={() => navigateTo('team', '/team')}
+                  className="btn-amber py-3.5 px-7 text-xs font-bold whitespace-nowrap shrink-0"
+                >
+                  View Management Team <ArrowRight className="w-4 h-4 ml-1" />
+                </button>
+              </div>
             </div>
           </div>
         )}
@@ -1273,7 +1259,7 @@ export function App() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
                 {SERVICES_DATA.map((s) => (
                   <div 
                     key={s.id} 
@@ -1323,6 +1309,16 @@ export function App() {
                     </div>
                   </div>
                 ))}
+              </div>
+
+              {/* Concrete Volume Calculator Section on Services Page */}
+              <div className="mt-16 pt-12 border-t border-slate-200">
+                <div className="max-w-3xl mb-8">
+                  <span className="text-xs uppercase font-mono-tech tracking-wider text-[#29295d] font-bold block mb-1">Estimating Tool</span>
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-950">Concrete Volume Estimator</h2>
+                  <p className="text-sm text-slate-600 mt-1">Calculate approximate cubic meterage for slabs, walls, or columns and transfer directly into your project enquiry.</p>
+                </div>
+                <ConcreteVolumeCalculator onApplyToQuote={handleCalculatorTransfer} />
               </div>
             </div>
           </div>
@@ -1995,11 +1991,6 @@ export function App() {
                               {em.address}
                             </a>
                             <span className="text-[11px] text-slate-500">{em.label}</span>
-                            {em.flagNote && (
-                              <span className="block text-[10px] text-amber-700 bg-amber-50 p-1.5 rounded mt-0.5 border border-amber-200">
-                                ⚠ {em.flagNote}
-                              </span>
-                            )}
                           </div>
                         ))}
                       </div>
