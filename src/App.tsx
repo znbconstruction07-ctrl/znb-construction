@@ -379,54 +379,54 @@ export function App() {
       <ConcreteGridBackground />
 
       {/* Main Clean Sticky Navigation */}
-      <nav aria-label="Main Navigation" className="sticky top-0 z-50 bg-white/98 backdrop-blur-md border-b border-slate-200 transition-all duration-200 shadow-xs">
-        <div className="w-full max-w-[1520px] mx-auto px-3 sm:px-5 lg:px-6 h-18 sm:h-20 flex items-center justify-between gap-2 lg:gap-3 xl:gap-5">
-          {/* Logo brand mark */}
+      <nav aria-label="Main Navigation" className="sticky top-0 z-50 bg-[#0e121d] border-b border-slate-800 transition-all duration-200 shadow-xl">
+        <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between gap-4">
+          {/* Logo brand mark: ZNB logo + crisp white/light-blue branding */}
           <button 
             onClick={() => navigateTo('home', '/')} 
-            className="flex items-center gap-2 sm:gap-2.5 cursor-pointer group shrink-0 text-left focus:outline-none border-none bg-transparent p-0"
+            className="flex items-center gap-2.5 sm:gap-3 cursor-pointer group shrink-0 text-left focus:outline-none border-none bg-transparent p-0"
           >
             <img 
               src="/assets/znb-logo.jpg" 
               alt="ZNB Construction Ltd Logo" 
-              className="h-9 sm:h-10 w-auto rounded border border-slate-200 shadow-xs group-hover:scale-105 transition-transform" 
+              className="h-9 sm:h-10 w-auto rounded border border-slate-700 shadow-xs group-hover:scale-105 transition-transform" 
             />
             <div className="flex flex-col">
-              <span className="font-extrabold text-slate-950 text-xs sm:text-sm tracking-tight uppercase leading-none whitespace-nowrap">
+              <span className="font-extrabold text-white text-xs sm:text-sm tracking-tight uppercase leading-none whitespace-nowrap">
                 ZNB CONSTRUCTION LTD
               </span>
-              <span className="text-[9px] sm:text-[10px] text-[#29295d] font-bold uppercase tracking-wider mt-0.5 whitespace-nowrap">
+              <span className="text-[9px] sm:text-[10px] text-[#8FB8FF] font-mono-tech font-bold uppercase tracking-wider mt-0.5 whitespace-nowrap">
                 Specialist Concrete & Slipform
               </span>
             </div>
           </button>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden lg:flex items-center gap-2.5 xl:gap-4 2xl:gap-5 text-xs xl:text-[13px] 2xl:text-sm font-bold text-slate-800 whitespace-nowrap shrink-0">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-6 text-xs xl:text-[13px] font-bold text-slate-200 whitespace-nowrap shrink-0">
             <button 
               onClick={() => navigateTo('home', '/')} 
-              className={`hover:text-[#29295d] transition py-1 cursor-pointer ${currentRoute === 'home' ? 'text-[#29295d] border-b-2 border-[#29295d]' : ''}`}
+              className={`hover:text-[#8FB8FF] transition py-1 cursor-pointer ${currentRoute === 'home' ? 'text-[#8FB8FF] border-b-2 border-[#2F6FDE]' : ''}`}
             >
               Home
             </button>
             <div className="relative group">
               <button 
                 onClick={() => navigateTo('about', '/about')} 
-                className={`flex items-center gap-1 hover:text-[#29295d] transition py-1 cursor-pointer ${currentRoute === 'about' || currentRoute === 'team' ? 'text-[#29295d] border-b-2 border-[#29295d]' : ''}`}
+                className={`flex items-center gap-1 hover:text-[#8FB8FF] transition py-1 cursor-pointer ${currentRoute === 'about' || currentRoute === 'team' ? 'text-[#8FB8FF] border-b-2 border-[#2F6FDE]' : ''}`}
               >
                 <span>About</span>
                 <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:rotate-180 transition-transform duration-200" />
               </button>
-              <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-xl border border-slate-200 p-2 hidden group-hover:flex flex-col gap-1 z-50">
+              <div className="absolute top-full left-0 mt-2 w-48 bg-[#111624] rounded-xl shadow-2xl border border-slate-700 p-2 hidden group-hover:flex flex-col gap-1 z-50">
                 <button
                   onClick={() => navigateTo('about', '/about')}
-                  className="text-left text-xs py-2 px-3 rounded-lg text-slate-700 hover:bg-slate-50 hover:text-[#29295d] transition cursor-pointer"
+                  className="text-left text-xs py-2 px-3 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-white transition cursor-pointer"
                 >
                   Company Overview
                 </button>
                 <button
                   onClick={() => navigateTo('team', '/team')}
-                  className="text-left text-xs py-2 px-3 rounded-lg text-slate-700 hover:bg-slate-50 hover:text-[#29295d] transition cursor-pointer"
+                  className="text-left text-xs py-2 px-3 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-white transition cursor-pointer"
                 >
                   Our Management Team
                 </button>
@@ -437,22 +437,22 @@ export function App() {
             <div className="relative group">
               <button 
                 onClick={() => navigateTo('services', '/services')}
-                className={`flex items-center gap-1 hover:text-[#29295d] transition py-1 cursor-pointer ${currentRoute.startsWith('service') ? 'text-[#29295d] border-b-2 border-[#29295d]' : ''}`}
+                className={`flex items-center gap-1 hover:text-[#8FB8FF] transition py-1 cursor-pointer ${currentRoute.startsWith('service') ? 'text-[#8FB8FF] border-b-2 border-[#2F6FDE]' : ''}`}
               >
                 <span>Services</span>
                 <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:rotate-180 transition-transform duration-200" />
               </button>
 
-              <div className="absolute top-full left-0 mt-2 w-72 bg-white rounded-xl shadow-xl border border-slate-200 p-2 hidden group-hover:flex flex-col gap-1 z-50">
+              <div className="absolute top-full left-0 mt-2 w-72 bg-[#111624] rounded-xl shadow-2xl border border-slate-700 p-2 hidden group-hover:flex flex-col gap-1 z-50">
                 {SERVICES_DATA.map(s => (
                   <button
                     key={s.id}
                     onClick={() => openService(s.slug)}
-                    className="text-left text-xs py-2 px-3 rounded-lg text-slate-700 hover:bg-slate-50 hover:text-[#29295d] transition flex items-center justify-between cursor-pointer"
+                    className="text-left text-xs py-2 px-3 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-white transition flex items-center justify-between cursor-pointer"
                   >
                     <span>{s.title}</span>
                     {s.id === 'full-slipform-packages' && (
-                      <span className="text-[9px] bg-blue-100 text-blue-900 px-1.5 py-0.5 rounded font-mono-tech font-bold uppercase">
+                      <span className="text-[9px] bg-[#2F6FDE]/30 text-[#8FB8FF] border border-[#2F6FDE]/50 px-1.5 py-0.5 rounded font-mono-tech font-bold uppercase">
                         Principal
                       </span>
                     )}
@@ -463,82 +463,97 @@ export function App() {
 
             <button 
               onClick={() => navigateTo('projects', '/projects')} 
-              className={`hover:text-[#29295d] transition py-1 cursor-pointer ${currentRoute.startsWith('project') ? 'text-[#29295d] border-b-2 border-[#29295d]' : ''}`}
+              className={`hover:text-[#8FB8FF] transition py-1 cursor-pointer ${currentRoute.startsWith('project') ? 'text-[#8FB8FF] border-b-2 border-[#2F6FDE]' : ''}`}
             >
               Projects
             </button>
             <button 
               onClick={() => navigateTo('careers', '/careers')} 
-              className={`hover:text-[#29295d] transition py-1 cursor-pointer ${currentRoute === 'careers' ? 'text-[#29295d] border-b-2 border-[#29295d]' : ''}`}
+              className={`hover:text-[#8FB8FF] transition py-1 cursor-pointer ${currentRoute === 'careers' ? 'text-[#8FB8FF] border-b-2 border-[#2F6FDE]' : ''}`}
             >
               Careers
             </button>
             <button 
               onClick={() => navigateTo('contact', '/contact')} 
-              className={`hover:text-[#29295d] transition py-1 cursor-pointer ${currentRoute === 'contact' ? 'text-[#29295d] border-b-2 border-[#29295d]' : ''}`}
+              className={`hover:text-[#8FB8FF] transition py-1 cursor-pointer ${currentRoute === 'contact' ? 'text-[#8FB8FF] border-b-2 border-[#2F6FDE]' : ''}`}
             >
               Contact
             </button>
           </div>
 
-          {/* Action CTAs */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          {/* Action CTAs (Desktop) */}
+          <div className="flex items-center gap-3 shrink-0">
             <button 
               onClick={() => navigateTo('contact', '/contact')}
-              className="btn-primary text-[11px] xl:text-xs uppercase tracking-wider py-2 xl:py-2.5 px-3 sm:px-4 xl:px-5 font-bold shadow-xs whitespace-nowrap cursor-pointer"
+              className="hidden sm:inline-flex items-center justify-center bg-[#2F6FDE] hover:bg-[#255ec4] text-white text-xs font-bold uppercase tracking-wider py-2.5 px-5 rounded-lg transition-all shadow-md cursor-pointer whitespace-nowrap"
             >
-              DISCUSS YOUR PROJECT
+              SEND US YOUR TENDER
             </button>
             <a 
               href={`tel:${COMPANY_PROFILE.contact.office.replace(/\s+/g, '')}`}
-              className="btn-secondary hidden sm:flex text-[11px] xl:text-xs font-bold py-2 xl:py-2.5 px-2 sm:px-3 whitespace-nowrap items-center gap-1 xl:gap-1.5"
+              className="hidden md:flex text-xs font-bold py-2.5 px-3 rounded-lg border border-slate-700 bg-slate-900/90 hover:bg-slate-800 text-slate-200 hover:text-white transition-all whitespace-nowrap items-center gap-1.5"
             >
-              <Phone className="w-3.5 h-3.5 text-[#29295d]" />
-              <span>{COMPANY_PROFILE.contact.office}</span>
+              <Phone className="w-3.5 h-3.5 text-[#8FB8FF]" />
+              <span className="font-mono-tech">{COMPANY_PROFILE.contact.office}</span>
             </a>
 
-            {/* Mobile hamburger toggle ONLY for tablets and mobile devices (< 1024px) */}
+            {/* Mobile / Tablet Menu Button with bright blue text label matching reference */}
             <button 
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)} 
-              className="lg:hidden p-2 text-slate-700 hover:text-slate-950 focus:outline-none cursor-pointer rounded-lg hover:bg-slate-100 transition-colors"
+              className="lg:hidden flex items-center gap-1.5 px-3 py-2 text-[#8FB8FF] hover:text-white rounded-lg border border-slate-700/80 bg-slate-900/90 transition-colors cursor-pointer text-xs font-mono-tech font-bold uppercase tracking-wider"
               aria-label="Toggle navigation"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              <span>Menu</span>
+              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
         </div>
 
-        {/* Mobile & Tablet menu drawer (only below lg: 1024px) */}
+        {/* Mobile & Tablet menu drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden glass-panel border-t border-slate-200 px-6 py-6 flex flex-col gap-4 text-base font-semibold shadow-2xl bg-white/98">
-            <button onClick={() => navigateTo('home', '/')} className="text-left py-2 border-b border-slate-100">Home</button>
-            <button onClick={() => navigateTo('about', '/about')} className="text-left py-2 border-b border-slate-100">About Us</button>
-            <button onClick={() => navigateTo('team', '/team')} className="text-left py-2 pl-4 text-sm text-slate-600 border-b border-slate-100">↳ Our Management Team</button>
+          <div className="lg:hidden border-t border-slate-800 px-6 py-6 flex flex-col gap-4 text-base font-semibold shadow-2xl bg-[#0e121d] text-slate-200">
+            <button onClick={() => navigateTo('home', '/')} className="text-left py-2 border-b border-slate-800 text-white">Home</button>
+            <button onClick={() => navigateTo('about', '/about')} className="text-left py-2 border-b border-slate-800">About Us</button>
+            <button onClick={() => navigateTo('team', '/team')} className="text-left py-2 pl-4 text-sm text-slate-400 border-b border-slate-800">↳ Our Management Team</button>
             <div>
               <button 
                 onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)} 
-                className="w-full text-left py-2 flex items-center justify-between border-b border-slate-100"
+                className="w-full text-left py-2 flex items-center justify-between border-b border-slate-800"
               >
                 <span>Services</span>
                 <ChevronDown className={`w-4 h-4 transition ${servicesDropdownOpen ? 'rotate-180' : ''}`} />
               </button>
               {servicesDropdownOpen && (
-                <div className="pl-4 py-2 flex flex-col gap-2 text-sm text-slate-600">
+                <div className="pl-4 py-2 flex flex-col gap-2 text-sm text-slate-400">
                   {SERVICES_DATA.map(s => (
-                    <button key={s.id} onClick={() => openService(s.slug)} className="text-left py-1 hover:text-[#29295d]">
+                    <button key={s.id} onClick={() => openService(s.slug)} className="text-left py-1 hover:text-[#8FB8FF]">
                       • {s.title}
                     </button>
                   ))}
                 </div>
               )}
             </div>
-            <button onClick={() => navigateTo('projects', '/projects')} className="text-left py-2 border-b border-slate-100">Projects</button>
-            <button onClick={() => navigateTo('careers', '/careers')} className="text-left py-2 border-b border-slate-100">Careers</button>
-            <button onClick={() => navigateTo('contact', '/contact')} className="text-left py-2 border-b border-slate-100">Contact</button>
-            <div className="pt-2 flex flex-col gap-3">
-              <button onClick={() => navigateTo('contact', '/contact')} className="btn-primary w-full py-3">DISCUSS YOUR PROJECT</button>
-              <a href={`tel:${COMPANY_PROFILE.contact.office}`} className="btn-secondary w-full py-3 flex items-center justify-center gap-2">
-                <Phone className="w-4 h-4" /> Call {COMPANY_PROFILE.contact.office}
+            <button onClick={() => navigateTo('projects', '/projects')} className="text-left py-2 border-b border-slate-800">Projects</button>
+            <button onClick={() => navigateTo('careers', '/careers')} className="text-left py-2 border-b border-slate-800">Careers</button>
+            <button onClick={() => navigateTo('contact', '/contact')} className="text-left py-2 border-b border-slate-800">Contact</button>
+            <div className="pt-3 flex flex-col gap-3">
+              <button 
+                onClick={() => navigateTo('contact', '/contact')} 
+                className="w-full py-3.5 bg-[#2F6FDE] hover:bg-[#255ec4] text-white font-bold rounded-lg text-xs uppercase tracking-wider shadow-lg"
+              >
+                SEND US YOUR TENDER
+              </button>
+              <button 
+                onClick={() => navigateTo('projects', '/projects')} 
+                className="w-full py-3.5 bg-slate-900 border border-slate-700 text-white font-bold rounded-lg text-xs uppercase tracking-wider"
+              >
+                EXPLORE OUR PROJECTS
+              </button>
+              <a 
+                href={`tel:${COMPANY_PROFILE.contact.office}`} 
+                className="w-full py-3 border border-slate-700/80 text-slate-300 rounded-lg flex items-center justify-center gap-2 text-xs font-mono-tech"
+              >
+                <Phone className="w-4 h-4 text-[#8FB8FF]" /> Call {COMPANY_PROFILE.contact.office}
               </a>
             </div>
           </div>
@@ -547,63 +562,149 @@ export function App() {
 
       {/* Main Dynamic View Content */}
       <main className="flex-grow">
-        {/* VIEW: HOME */}
         {/* VIEW: HOME — REDESIGNED ARCHITECTURAL & INDUSTRIAL CONCEPT */}
         {currentRoute === 'home' && (
           <div className="bg-[#0b0d14] text-slate-100">
-            {/* 1. POWERFUL HERO SECTION (PHOTOGRAPHY-LED, REPLACING SCROLL ANIMATION) */}
-            <section className="relative min-h-[92vh] flex items-center justify-center overflow-hidden border-b border-slate-800 bg-[#0b0d14]">
-              {/* Genuine ZNB High-Rise Reinforced Concrete Project Photograph */}
-              <div 
-                className="absolute inset-0 z-0 bg-cover bg-center"
-                style={{ 
-                  backgroundImage: `url('/assets/page_1_asset_3.jpg')`,
-                  filter: 'brightness(0.55) contrast(1.15)',
-                }}
-              />
-              {/* Architectural Dark Gradient Overlays for Razor-Sharp Text Contrast */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d14] via-[#0b0d14]/70 to-[#0b0d14]/50 z-10" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#0b0d14]/90 via-[#0b0d14]/60 to-transparent z-10" />
+            {/* 1. EXACT HERO STRUCTURE (DESKTOP: TWO-COLUMN 60/40 COMPOSITION | MOBILE: ORDERED STREAM) */}
+            
+            {/* DESKTOP HERO (lg: and above) */}
+            <section className="hidden lg:block relative min-h-[82vh] xl:min-h-[86vh] border-b border-slate-800 bg-[#0b0d14] overflow-hidden">
+              <div className="w-full h-full min-h-[82vh] xl:min-h-[86vh] flex">
+                {/* Left side — approximately 60% width */}
+                <div className="relative w-[58%] xl:w-[60%] 2xl:w-[62%] h-auto min-h-[82vh] xl:min-h-[86vh] overflow-hidden bg-slate-950 flex flex-col justify-end group">
+                  {/* Dominant Genuine ZNB Construction Project Photograph */}
+                  <img 
+                    src="/assets/india-street-glasgow.jpg" 
+                    alt="India Street Glasgow Cores - ZNB Construction Ltd" 
+                    className="absolute inset-0 w-full h-full object-cover object-center filter brightness-[0.92] contrast-[1.08] transition-transform duration-1000 group-hover:scale-105"
+                  />
+                  {/* Subtle darkening overlay for caption legibility without obscuring photography */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/10 pointer-events-none" />
 
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 relative z-20 w-full">
-                <div className="max-w-3xl">
-                  {/* Verified Credential Tag */}
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-slate-900/90 border border-slate-700/80 text-blue-400 font-mono-tech text-xs tracking-wider uppercase mb-6 backdrop-blur-md">
-                    <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
-                    <span>Specialist Concrete Contractor • Manchester & UK-Wide</span>
-                  </div>
+                  {/* Thin vertical blue accent line over photograph matching reference */}
+                  <div className="absolute top-0 bottom-0 left-8 xl:left-12 w-[3px] bg-[#2F6FDE] shadow-[0_0_12px_rgba(47,111,222,0.8)] z-20 pointer-events-none" />
 
-                  {/* Confirmed High-Impact Headline */}
-                  <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white mb-6 leading-[1.08] uppercase">
-                    Specialist Concrete Construction. <br />
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-slate-200">
-                      Delivered with Expertise.
+                  {/* Dark caption strip at bottom */}
+                  <div className="relative z-20 bg-[#0b0d14]/90 backdrop-blur-md border-t border-slate-800/90 px-8 xl:px-12 py-4 flex items-center justify-between">
+                    <div>
+                      <span className="block text-xs xl:text-sm font-bold text-white tracking-wide uppercase font-mono-tech">
+                        Project: India Street, Glasgow Cores
+                      </span>
+                      <span className="block text-[11px] xl:text-xs text-[#8FB8FF] font-mono-tech mt-0.5">
+                        ZNB scope: Full slipform package & turnkey RC works (3 cores • 19 storeys • 18,450 m²)
+                      </span>
+                    </div>
+                    <span className="text-[10px] uppercase font-mono-tech tracking-wider text-slate-400 bg-slate-900/90 border border-slate-700/80 px-2.5 py-1 rounded hidden sm:inline">
+                      Verified Scheme
                     </span>
-                  </h1>
+                  </div>
+                </div>
 
-                  {/* Clear, Straightforward Supporting Copy */}
-                  <p className="text-base sm:text-lg md:text-xl text-slate-300 mb-10 max-w-2xl font-normal leading-relaxed">
-                    ZNB Construction delivers specialist slipform packages, reinforced concrete works and concrete placing and finishing for complex construction schemes across the UK.
-                  </p>
+                {/* Right side — approximately 40% width on solid charcoal/near-black background */}
+                <div className="w-[42%] xl:w-[40%] 2xl:w-[38%] bg-[#0b0d14] border-l border-slate-800/90 flex flex-col justify-center px-10 xl:px-14 2xl:px-16 py-16 xl:py-20 z-20">
+                  <div className="max-w-xl">
+                    {/* Eyebrow: Light blue small text on charcoal */}
+                    <span className="text-[#8FB8FF] font-mono-tech text-xs xl:text-sm uppercase tracking-widest font-bold block mb-4">
+                      SLIPFORM & REINFORCED CONCRETE SPECIALISTS
+                    </span>
 
-                  {/* Dual Action CTAs */}
-                  <div className="flex flex-wrap items-center gap-4 pt-2">
-                    <button 
-                      onClick={() => navigateTo('contact', '/contact')}
-                      className="bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-8 rounded-lg shadow-xl hover:shadow-blue-600/30 transition-all duration-200 flex items-center gap-2 uppercase tracking-wider text-xs sm:text-sm cursor-pointer"
-                    >
-                      DISCUSS YOUR PROJECT <ArrowRight className="w-4 h-4" />
-                    </button>
-                    <button 
-                      onClick={() => navigateTo('contact', '/contact')}
-                      className="bg-slate-900/90 hover:bg-slate-800 text-slate-200 hover:text-white font-bold py-4 px-8 rounded-lg border border-slate-700 hover:border-slate-500 shadow-lg transition-all duration-200 flex items-center gap-2 uppercase tracking-wider text-xs sm:text-sm cursor-pointer backdrop-blur-md"
-                    >
-                      SEND US YOUR TENDER
-                    </button>
+                    {/* Main headline: Confident, architectural, minimal */}
+                    <h1 className="text-4xl xl:text-5xl 2xl:text-6xl font-extrabold text-white tracking-tight leading-[1.08] mb-6 uppercase">
+                      From the core up.
+                    </h1>
+
+                    {/* Supporting description */}
+                    <p className="text-slate-300 text-sm xl:text-base 2xl:text-lg leading-relaxed mb-10 font-normal">
+                      Full slipform packages, reinforced concrete works, and concrete placing and finishing across the UK.
+                    </p>
+
+                    {/* Vertically arranged action CTAs matching reference */}
+                    <div className="flex flex-col gap-4 w-full max-w-md">
+                      {/* Primary CTA */}
+                      <button 
+                        onClick={() => navigateTo('contact', '/contact')}
+                        className="w-full bg-[#2F6FDE] hover:bg-[#255ec4] text-white font-bold py-4 px-8 rounded-lg shadow-xl hover:shadow-[#2F6FDE]/30 transition-all duration-200 flex items-center justify-between uppercase tracking-wider text-xs xl:text-sm cursor-pointer"
+                      >
+                        <span>SEND US YOUR TENDER</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </button>
+
+                      {/* Secondary CTA */}
+                      <button 
+                        onClick={() => navigateTo('projects', '/projects')}
+                        className="w-full bg-[#111624] hover:bg-[#161c2d] text-slate-200 hover:text-white font-bold py-4 px-8 rounded-lg border border-slate-700 hover:border-slate-500 shadow-lg transition-all duration-200 flex items-center justify-between uppercase tracking-wider text-xs xl:text-sm cursor-pointer"
+                      >
+                        <span>EXPLORE OUR PROJECTS</span>
+                        <ArrowRight className="w-4 h-4 text-slate-400" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
             </section>
+
+            {/* MOBILE & TABLET HERO (< lg: viewport, strictly ordered per design reference) */}
+            <section className="lg:hidden bg-[#0b0d14] border-b border-slate-800 pt-8 pb-12 px-4 sm:px-6">
+              <div className="max-w-lg mx-auto flex flex-col">
+                {/* 1. Small blue eyebrow text */}
+                <span className="text-[#8FB8FF] font-mono-tech text-[11px] sm:text-xs uppercase tracking-widest font-bold mb-3 block">
+                  SLIPFORM & REINFORCED CONCRETE SPECIALISTS
+                </span>
+
+                {/* 2. Main headline */}
+                <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-4 uppercase">
+                  From the core up.
+                </h1>
+
+                {/* 3. Supporting description */}
+                <p className="text-slate-300 text-sm sm:text-base leading-relaxed mb-7 font-normal">
+                  Full slipform packages, reinforced concrete works, and concrete placing and finishing across the UK.
+                </p>
+
+                {/* 4. Full-width primary CTA */}
+                <button 
+                  onClick={() => navigateTo('contact', '/contact')}
+                  className="w-full bg-[#2F6FDE] hover:bg-[#255ec4] text-white font-bold py-4 px-6 rounded-lg shadow-xl transition-all duration-200 flex items-center justify-center gap-2 uppercase tracking-wider text-xs sm:text-sm cursor-pointer mb-3.5"
+                >
+                  <span>SEND US YOUR TENDER</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+
+                {/* 5. Full-width secondary CTA */}
+                <button 
+                  onClick={() => navigateTo('projects', '/projects')}
+                  className="w-full bg-[#111624] hover:bg-[#161c2d] text-slate-200 hover:text-white font-bold py-4 px-6 rounded-lg border border-slate-700 shadow-md transition-all duration-200 flex items-center justify-center gap-2 uppercase tracking-wider text-xs sm:text-sm cursor-pointer mb-8"
+                >
+                  <span>EXPLORE OUR PROJECTS</span>
+                  <ArrowRight className="w-4 h-4 text-slate-400" />
+                </button>
+
+                {/* 6. Large project photograph underneath */}
+                <div className="relative rounded-xl overflow-hidden border border-slate-800 shadow-2xl bg-slate-950 aspect-[4/5] sm:aspect-[16/11]">
+                  <img 
+                    src="/assets/india-street-glasgow.jpg" 
+                    alt="India Street Glasgow Cores - ZNB Construction Ltd" 
+                    className="w-full h-full object-cover object-center filter brightness-[0.92] contrast-[1.08]"
+                  />
+                  {/* Subtle dark gradient overlay for caption */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent pointer-events-none" />
+
+                  {/* Thin vertical blue accent line over photograph */}
+                  <div className="absolute top-0 bottom-0 left-5 w-[3px] bg-[#2F6FDE] shadow-[0_0_10px_rgba(47,111,222,0.8)] z-10 pointer-events-none" />
+
+                  {/* 7. Project caption at bottom of photograph */}
+                  <div className="absolute bottom-0 inset-x-0 bg-[#0b0d14]/90 backdrop-blur-md border-t border-slate-800 px-5 py-3.5 z-20">
+                    <span className="block text-xs font-bold text-white tracking-wide uppercase font-mono-tech">
+                      India Street, Cores
+                    </span>
+                    <span className="block text-[11px] text-[#8FB8FF] font-mono-tech mt-0.5">
+                      ZNB scope: Full slipform package
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
 
             {/* 2. COMPACT CREDIBILITY STRIP */}
             <section className="py-6 sm:py-8 bg-[#0e121d] border-b border-slate-800">
