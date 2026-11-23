@@ -13,29 +13,29 @@
 
 @layer base {
   :root {
-    --page: #f8fafc;
-    --card: #ffffff;
-    --text: #0b0c16;
-    --muted: #64748b;
-    --border: #e2e8f0;
-    --primary-blue: #29295d;
-    --accent-blue: #3b82f6;
-    --navy: #1e1e4a;
+    --page: #0b0d14;
+    --card: #111624;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --border: #1e293b;
+    --primary-blue: #2F6FDE;
+    --accent-blue: #8FB8FF;
+    --navy: #0e121d;
     --white: #ffffff;
   }
 
   html {
     scroll-behavior: smooth;
-    color-scheme: light;
-    background-color: #f8fafc;
+    color-scheme: dark;
+    background-color: #0b0d14;
     font-size: 16px;
   }
 
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: #f8fafc;
-    color: #090e17;
+    background-color: #0b0d14;
+    color: #f8fafc;
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     font-size: 1rem;
     -webkit-font-smoothing: antialiased;
@@ -46,7 +46,8 @@
 
   .container {
     width: 100%;
-    max-width: 80rem; /* 1280px standard container */
+    max-width: 80rem;
+    /* 1280px standard container */
     margin-left: auto;
     margin-right: auto;
     padding-left: 1rem;
@@ -69,20 +70,46 @@
 }
 
 /* Headings: Clean, modern, high-contrast, uncluttered */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   letter-spacing: -0.025em;
   font-weight: 800;
-  color: #090e17;
+  color: #ffffff;
 }
 
 /* Ensure headings on dark backgrounds are bright crisp pure white */
-.text-white h1, .text-white h2, .text-white h3, .text-white h4, .text-white h5, .text-white h6,
-.bg-slate-950 h1, .bg-slate-950 h2, .bg-slate-950 h3, .bg-slate-950 h4, .bg-slate-950 h5, .bg-slate-950 h6,
-.bg-slate-900 h1, .bg-slate-900 h2, .bg-slate-900 h3, .bg-slate-900 h4, .bg-slate-900 h5, .bg-slate-900 h6,
-section.text-white h1, section.text-white h2, section.text-white h3,
-section[class*="from-[#1e1e4a]"] h1, section[class*="from-[#1e1e4a]"] h2, section[class*="from-[#1e1e4a]"] h3,
-section[class*="from-[#1e1e4a]"] h4, section[class*="from-[#1e1e4a]"] h5, section[class*="from-[#1e1e4a]"] h6 {
+.text-white h1,
+.text-white h2,
+.text-white h3,
+.text-white h4,
+.text-white h5,
+.text-white h6,
+.bg-slate-950 h1,
+.bg-slate-950 h2,
+.bg-slate-950 h3,
+.bg-slate-950 h4,
+.bg-slate-950 h5,
+.bg-slate-950 h6,
+.bg-slate-900 h1,
+.bg-slate-900 h2,
+.bg-slate-900 h3,
+.bg-slate-900 h4,
+.bg-slate-900 h5,
+.bg-slate-900 h6,
+section.text-white h1,
+section.text-white h2,
+section.text-white h3,
+section[class*="from-[#1e1e4a]"] h1,
+section[class*="from-[#1e1e4a]"] h2,
+section[class*="from-[#1e1e4a]"] h3,
+section[class*="from-[#1e1e4a]"] h4,
+section[class*="from-[#1e1e4a]"] h5,
+section[class*="from-[#1e1e4a]"] h6 {
   color: #ffffff !important;
 }
 
@@ -239,7 +266,7 @@ p {
 /* Architectural blueprint grid */
 .bg-grid-blueprint {
   background-size: 32px 32px;
-  background-image: 
+  background-image:
     linear-gradient(to right, rgba(148, 163, 184, 0.12) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
 }
@@ -248,13 +275,16 @@ p {
 ::-webkit-scrollbar {
   width: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: #f8fafc;
 }
+
 ::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 3px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
@@ -262,24 +292,27 @@ p {
 /* High-Legibility & Ultra-Clear Text Rules Across All Sections */
 .bg-white .text-slate-600,
 .bg-slate-50 .text-slate-600 {
-  color: #1e293b !important; /* deep slate-800: ultra-crisp high contrast */
+  color: #1e293b !important;
 }
 
 .bg-white .text-slate-500,
 .bg-slate-50 .text-slate-500 {
-  color: #334155 !important; /* slate-700: clear, bold and easily readable */
+  color: #334155 !important;
 }
 
 .bg-white .text-slate-400,
 .bg-slate-50 .text-slate-400 {
-  color: #475569 !important; /* slate-600: prominent metadata */
+  color: #475569 !important;
 }
 
 /* Ensure dark architectural sections maintain crisp light contrast */
 .bg-\[\#0b0d14\] p,
 .bg-\[\#0e121d\] p,
-.bg-\[\#111624\] p {
-  color: #e2e8f0 !important;
+.bg-\[\#111624\] p,
+.bg-\[\#0b0d14\],
+.bg-\[\#0e121d\],
+.bg-\[\#111624\] {
+  color: #e2e8f0;
 }
 
 .bg-\[\#0b0d14\] .text-slate-400,
@@ -316,8 +349,8 @@ p {
 }
 
 label {
-  color: #090e17 !important; /* rich black for all form labels */
-  font-weight: 700 !important;
+  color: #cbd5e1;
+  font-weight: 700;
 }
 
 /* Ensure white and light text on all dark backgrounds, footers, and call-to-action sections */
@@ -345,7 +378,8 @@ section[class*="from-[#1e1e4a]"] * {
 .bg-slate-950 address p,
 .bg-slate-950 .text-slate-300,
 .bg-slate-950 .text-slate-400 {
-  color: #e2e8f0 !important; /* ultra-crisp slate-200 for flawless footer legibility */
+  color: #e2e8f0 !important;
+  /* ultra-crisp slate-200 for flawless footer legibility */
 }
 
 section[class*="from-[#1e1e4a]"] h3,
@@ -357,7 +391,8 @@ section[class*="from-[#1e1e4a]"] h1 {
 section[class*="from-[#1e1e4a]"] p,
 section[class*="from-[#1e1e4a]"] .text-slate-200,
 section[class*="from-[#1e1e4a]"] .text-slate-300 {
-  color: #f8fafc !important; /* pure legible light contrast on dark callout */
+  color: #f8fafc !important;
+  /* pure legible light contrast on dark callout */
 }
 
 section[class*="from-[#1e1e4a]"] span {
