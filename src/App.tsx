@@ -1278,9 +1278,9 @@ export function App() {
               </div>
 
               {/* Direct Link to Leadership Team under About */}
-              <div className="card-clean bg-slate-900 text-white p-8 sm:p-10 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-6 mb-16">
+              <div className="bg-[#0b0d14] text-white p-8 sm:p-10 rounded-2xl border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-6 mb-16 shadow-xl">
                 <div>
-                  <span className="text-xs font-mono-tech uppercase text-blue-300 font-bold tracking-wider block mb-1">Company Leadership</span>
+                  <span className="text-xs font-mono-tech uppercase text-[#8FB8FF] font-bold tracking-wider block mb-1">Company Leadership</span>
                   <h3 className="text-2xl font-extrabold text-white">Meet Our Management Team</h3>
                   <p className="text-sm text-slate-300 mt-1 max-w-xl">
                     Discover the site experience and commercial governance guiding our high-rise slipform and structural RC schemes.
@@ -1288,7 +1288,7 @@ export function App() {
                 </div>
                 <button
                   onClick={() => navigateTo('team', '/team')}
-                  className="btn-amber py-3.5 px-7 text-xs font-bold whitespace-nowrap shrink-0"
+                  className="bg-[#2F6FDE] hover:bg-[#255ec4] text-white font-bold py-3.5 px-7 rounded-lg text-xs uppercase tracking-wider whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer shadow-lg"
                 >
                   View Management Team <ArrowRight className="w-4 h-4 ml-1" />
                 </button>
