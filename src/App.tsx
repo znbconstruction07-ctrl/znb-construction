@@ -409,7 +409,8 @@ export function App() {
             >
               Home
             </button>
-            <div className="relative group">
+            {/* About Dropdown */}
+            <div className="relative group py-2">
               <button 
                 onClick={() => navigateTo('about', '/about')} 
                 className={`flex items-center gap-1 hover:text-[#8FB8FF] transition py-1 cursor-pointer ${currentRoute === 'about' || currentRoute === 'team' ? 'text-[#8FB8FF] border-b-2 border-[#2F6FDE]' : ''}`}
@@ -417,24 +418,27 @@ export function App() {
                 <span>About</span>
                 <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:rotate-180 transition-transform duration-200" />
               </button>
-              <div className="absolute top-full left-0 mt-2 w-48 bg-[#111624] rounded-xl shadow-2xl border border-slate-700 p-2 hidden group-hover:flex flex-col gap-1 z-50">
-                <button
-                  onClick={() => navigateTo('about', '/about')}
-                  className="text-left text-xs py-2 px-3 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-white transition cursor-pointer"
-                >
-                  Company Overview
-                </button>
-                <button
-                  onClick={() => navigateTo('team', '/team')}
-                  className="text-left text-xs py-2 px-3 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-white transition cursor-pointer"
-                >
-                  Our Management Team
-                </button>
+              {/* Invisible bridge to prevent mouse leaving hover area */}
+              <div className="absolute top-full left-0 pt-1 hidden group-hover:block z-50">
+                <div className="w-52 bg-[#111624] rounded-xl shadow-2xl border border-slate-700 p-2 flex flex-col gap-1">
+                  <button
+                    onClick={() => navigateTo('about', '/about')}
+                    className="text-left text-xs py-2 px-3 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-white transition cursor-pointer"
+                  >
+                    Company Overview
+                  </button>
+                  <button
+                    onClick={() => navigateTo('team', '/team')}
+                    className="text-left text-xs py-2 px-3 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-white transition cursor-pointer"
+                  >
+                    Our Management Team
+                  </button>
+                </div>
               </div>
             </div>
 
             {/* Services Dropdown */}
-            <div className="relative group">
+            <div className="relative group py-2">
               <button 
                 onClick={() => navigateTo('services', '/services')}
                 className={`flex items-center gap-1 hover:text-[#8FB8FF] transition py-1 cursor-pointer ${currentRoute.startsWith('service') ? 'text-[#8FB8FF] border-b-2 border-[#2F6FDE]' : ''}`}
@@ -443,21 +447,24 @@ export function App() {
                 <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:rotate-180 transition-transform duration-200" />
               </button>
 
-              <div className="absolute top-full left-0 mt-2 w-72 bg-[#111624] rounded-xl shadow-2xl border border-slate-700 p-2 hidden group-hover:flex flex-col gap-1 z-50">
-                {SERVICES_DATA.map(s => (
-                  <button
-                    key={s.id}
-                    onClick={() => openService(s.slug)}
-                    className="text-left text-xs py-2 px-3 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-white transition flex items-center justify-between cursor-pointer"
-                  >
-                    <span>{s.title}</span>
-                    {s.id === 'full-slipform-packages' && (
-                      <span className="text-[9px] bg-[#2F6FDE]/30 text-[#8FB8FF] border border-[#2F6FDE]/50 px-1.5 py-0.5 rounded font-mono-tech font-bold uppercase">
-                        Principal
-                      </span>
-                    )}
-                  </button>
-                ))}
+              {/* Invisible bridge to prevent mouse leaving hover area */}
+              <div className="absolute top-full left-0 pt-1 hidden group-hover:block z-50">
+                <div className="w-72 bg-[#111624] rounded-xl shadow-2xl border border-slate-700 p-2 flex flex-col gap-1">
+                  {SERVICES_DATA.map(s => (
+                    <button
+                      key={s.id}
+                      onClick={() => openService(s.slug)}
+                      className="text-left text-xs py-2 px-3 rounded-lg text-slate-200 hover:bg-slate-800 hover:text-white transition flex items-center justify-between cursor-pointer"
+                    >
+                      <span>{s.title}</span>
+                      {s.id === 'full-slipform-packages' && (
+                        <span className="text-[9px] bg-[#2F6FDE]/30 text-[#8FB8FF] border border-[#2F6FDE]/50 px-1.5 py-0.5 rounded font-mono-tech font-bold uppercase">
+                          Principal
+                        </span>
+                      )}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
 
