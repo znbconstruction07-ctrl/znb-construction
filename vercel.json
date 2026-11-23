@@ -1,9 +1,7 @@
 {
-  "framework": "vite",
-  "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/((?!assets/|frames/|favicon.svg|icons.svg|robots.txt|sitemap.xml|api/).*)",
+      "source": "/(.*)",
       "destination": "/index.html"
     }
   ]
