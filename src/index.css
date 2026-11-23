@@ -99,7 +99,6 @@ section.bg-gradient-to-b h3,
 }
 
 p {
-  color: #1e293b;
   line-height: 1.75;
 }
 
@@ -278,6 +277,12 @@ p {
 }
 
 /* Ensure dark architectural sections maintain crisp light contrast */
+.bg-\[\#0b0d14\] p,
+.bg-\[\#0e121d\] p,
+.bg-\[\#111624\] p {
+  color: #e2e8f0 !important;
+}
+
 .bg-\[\#0b0d14\] .text-slate-400,
 .bg-\[\#0e121d\] .text-slate-400,
 .bg-\[\#111624\] .text-slate-400 {
