@@ -952,7 +952,7 @@ export function App() {
               </div>
             </section>
 
-            {/* 4. FEATURED PROJECTS SECTION (INTERACTIVE ARCHITECTURAL CARDS & MULTI-LAYOUT SHOWCASE) */}
+            {/* 4. FEATURED PROJECTS SECTION (INTERACTIVE MULTI-LAYOUT SHOWCASE: BENTO, EDITORIAL CARDS & SCROLL DECK) */}
             <HomeProjectsShowcase 
               onSelectProject={openProject}
               onViewAllProjects={() => navigateTo('projects', '/projects')}
