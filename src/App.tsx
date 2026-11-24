@@ -38,6 +38,7 @@ import { ConcreteGridBackground } from './components/ConcreteGridBackground';
 import { ConcreteVolumeCalculator } from './components/ConcreteVolumeCalculator';
 import { LuxuryProjectGallery } from './components/LuxuryProjectGallery';
 import { HomeProjectsShowcase } from './components/HomeProjectsShowcase';
+import { HeroProjectCardStack } from './components/HeroProjectCardStack';
 
 export function App() {
   const [currentRoute, setCurrentRoute] = useState<string>('home');
@@ -578,34 +579,9 @@ export function App() {
             {/* DESKTOP HERO (lg: and above) */}
             <section className="hidden lg:block relative min-h-[82vh] xl:min-h-[86vh] border-b border-slate-800 bg-[#0b0d14] overflow-hidden">
               <div className="w-full h-full min-h-[82vh] xl:min-h-[86vh] flex">
-                {/* Left side — approximately 60% width */}
-                <div className="relative w-[58%] xl:w-[60%] 2xl:w-[62%] h-auto min-h-[82vh] xl:min-h-[86vh] overflow-hidden bg-slate-950 flex flex-col justify-end group">
-                  {/* Dominant Genuine ZNB Construction Project Photograph */}
-                  <img 
-                    src="/assets/india-street-glasgow.jpg" 
-                    alt="India Street Glasgow Cores - ZNB Construction Ltd" 
-                    className="absolute inset-0 w-full h-full object-cover object-center filter brightness-[0.92] contrast-[1.08] transition-transform duration-1000 group-hover:scale-105"
-                  />
-                  {/* Subtle darkening overlay for caption legibility without obscuring photography */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/10 pointer-events-none" />
-
-                  {/* Thin vertical blue accent line over photograph matching reference */}
-                  <div className="absolute top-0 bottom-0 left-8 xl:left-12 w-[3px] bg-[#2F6FDE] shadow-[0_0_12px_rgba(47,111,222,0.8)] z-20 pointer-events-none" />
-
-                  {/* Dark caption strip at bottom */}
-                  <div className="relative z-20 bg-[#0b0d14]/90 backdrop-blur-md border-t border-slate-800/90 px-8 xl:px-12 py-4 flex items-center justify-between">
-                    <div>
-                      <span className="block text-xs xl:text-sm font-bold text-white tracking-wide uppercase font-mono-tech">
-                        Project: India Street, Glasgow Cores
-                      </span>
-                      <span className="block text-[11px] xl:text-xs text-[#8FB8FF] font-mono-tech mt-0.5">
-                        ZNB scope: Full slipform package & turnkey RC works (3 cores • 19 storeys • 18,450 m²)
-                      </span>
-                    </div>
-                    <span className="text-[10px] uppercase font-mono-tech tracking-wider text-slate-400 bg-slate-900/90 border border-slate-700/80 px-2.5 py-1 rounded hidden sm:inline">
-                      Verified Scheme
-                    </span>
-                  </div>
+                {/* Left side — approximately 60% width: Interactive Project Cards Stack & Real Site Photography */}
+                <div className="relative w-[58%] xl:w-[60%] 2xl:w-[62%] h-auto min-h-[82vh] xl:min-h-[86vh] overflow-hidden bg-slate-950 flex flex-col justify-end">
+                  <HeroProjectCardStack onSelectProject={openProject} />
                 </div>
 
                 {/* Right side — approximately 40% width on solid charcoal/near-black background */}
@@ -651,7 +627,7 @@ export function App() {
               </div>
             </section>
 
-            {/* MOBILE & TABLET HERO (< lg: viewport, strictly ordered per design reference) */}
+            {/* MOBILE & TABLET HERO (< lg: viewport, strictly ordered per design reference with Interactive Project Card Stack) */}
             <section className="lg:hidden bg-[#0b0d14] border-b border-slate-800 pt-8 pb-12 px-4 sm:px-6">
               <div className="max-w-lg mx-auto flex flex-col">
                 {/* 1. Small blue eyebrow text */}
@@ -687,28 +663,9 @@ export function App() {
                   <ArrowRight className="w-4 h-4 text-slate-400" />
                 </button>
 
-                {/* 6. Large project photograph underneath */}
-                <div className="relative rounded-xl overflow-hidden border border-slate-800 shadow-2xl bg-slate-950 aspect-[4/5] sm:aspect-[16/11]">
-                  <img 
-                    src="/assets/india-street-glasgow.jpg" 
-                    alt="India Street Glasgow Cores - ZNB Construction Ltd" 
-                    className="w-full h-full object-cover object-center filter brightness-[0.92] contrast-[1.08]"
-                  />
-                  {/* Subtle dark gradient overlay for caption */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent pointer-events-none" />
-
-                  {/* Thin vertical blue accent line over photograph */}
-                  <div className="absolute top-0 bottom-0 left-5 w-[3px] bg-[#2F6FDE] shadow-[0_0_10px_rgba(47,111,222,0.8)] z-10 pointer-events-none" />
-
-                  {/* 7. Project caption at bottom of photograph */}
-                  <div className="absolute bottom-0 inset-x-0 bg-[#0b0d14]/90 backdrop-blur-md border-t border-slate-800 px-5 py-3.5 z-20">
-                    <span className="block text-xs font-bold text-white tracking-wide uppercase font-mono-tech">
-                      India Street, Cores
-                    </span>
-                    <span className="block text-[11px] text-[#8FB8FF] font-mono-tech mt-0.5">
-                      ZNB scope: Full slipform package
-                    </span>
-                  </div>
+                {/* 6. Interactive Project Cards Stack for Mobile */}
+                <div className="rounded-xl overflow-hidden border border-slate-800 shadow-2xl bg-slate-950">
+                  <HeroProjectCardStack onSelectProject={openProject} />
                 </div>
               </div>
             </section>
