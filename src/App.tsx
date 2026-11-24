@@ -37,6 +37,7 @@ import {
 import { ConcreteGridBackground } from './components/ConcreteGridBackground';
 import { ConcreteVolumeCalculator } from './components/ConcreteVolumeCalculator';
 import { LuxuryProjectGallery } from './components/LuxuryProjectGallery';
+import { HomeProjectsShowcase } from './components/HomeProjectsShowcase';
 
 export function App() {
   const [currentRoute, setCurrentRoute] = useState<string>('home');
@@ -951,93 +952,11 @@ export function App() {
               </div>
             </section>
 
-            {/* 4. FEATURED PROJECTS SECTION (IMAGE-LED, ACTUAL VERIFIED SCHEMES) */}
-            <section className="py-20 sm:py-28 bg-[#0e121d] border-b border-slate-800">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
-                  <div>
-                    <span className="text-xs font-mono-tech uppercase tracking-widest text-blue-400 font-semibold block mb-2">
-                      Verified Track Record
-                    </span>
-                    <h2 className="text-3xl sm:text-5xl font-extrabold text-white uppercase tracking-tight">
-                      Featured Projects
-                    </h2>
-                    <p className="text-slate-400 text-base sm:text-lg mt-3">
-                      Large-scale concrete structures and vertical slipform packages delivered across the UK.
-                    </p>
-                  </div>
-                  <button 
-                    onClick={() => navigateTo('projects', '/projects')} 
-                    className="bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-700 font-bold text-xs py-3.5 px-6 rounded-lg uppercase tracking-wider flex items-center gap-2 self-start md:self-auto cursor-pointer"
-                  >
-                    View All Case Studies ({PROJECTS_DATA.length}) <ArrowRight className="w-3.5 h-3.5 text-blue-400" />
-                  </button>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                  {[
-                    PROJECTS_DATA.find(p => p.id === 'watkin-road-wembley') || PROJECTS_DATA[0],
-                    PROJECTS_DATA.find(p => p.id === 'india-street-glasgow') || PROJECTS_DATA[1],
-                    PROJECTS_DATA.find(p => p.id === 'rockingham-street-london') || PROJECTS_DATA[2],
-                  ].map((proj) => (
-                    <div 
-                      key={proj.id} 
-                      className="group bg-[#111624] border border-slate-800 hover:border-slate-600 rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-300 cursor-pointer shadow-lg"
-                      onClick={() => openProject(proj.id)}
-                    >
-                      <div>
-                        <div className="relative h-72 overflow-hidden">
-                          <img 
-                            src={proj.heroImage} 
-                            alt={proj.title} 
-                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#111624] via-[#111624]/20 to-transparent" />
-                          <div className="absolute top-4 left-4 bg-slate-900/90 backdrop-blur px-3 py-1 rounded text-xs font-semibold text-white border border-slate-700">
-                            {proj.location}
-                          </div>
-                          <div className={`absolute top-4 right-4 text-xs font-mono-tech font-bold uppercase px-3 py-1 rounded ${
-                            proj.status === 'Current' 
-                              ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40' 
-                              : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                          }`}>
-                            {proj.status}
-                          </div>
-                        </div>
-
-                        <div className="p-7">
-                          {proj.client && (
-                            <span className="text-[11px] font-mono-tech uppercase tracking-wider text-blue-400 font-semibold block mb-1.5">
-                              Client: {proj.client}
-                            </span>
-                          )}
-                          <h3 className="text-xl font-bold text-white group-hover:text-blue-400 transition mb-3">
-                            {proj.title}
-                          </h3>
-                          <p className="text-xs sm:text-sm text-slate-300 line-clamp-3 mb-6 leading-relaxed">
-                            {proj.summary}
-                          </p>
-
-                          <div className="grid grid-cols-2 gap-3 p-3.5 rounded-lg bg-slate-900/80 border border-slate-800">
-                            {proj.technicalMetrics.slice(0, 2).map((m, i) => (
-                              <div key={i}>
-                                <span className="block text-[10px] uppercase font-bold text-slate-400">{m.label}</span>
-                                <span className="text-xs font-bold text-white font-mono-tech">{m.value}</span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="p-7 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs font-bold text-blue-400 group-hover:text-blue-300">
-                        <span>VIEW PROJECT DETAILS</span>
-                        <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </section>
+            {/* 4. FEATURED PROJECTS SECTION (INTERACTIVE ARCHITECTURAL CARDS & MULTI-LAYOUT SHOWCASE) */}
+            <HomeProjectsShowcase 
+              onSelectProject={openProject}
+              onViewAllProjects={() => navigateTo('projects', '/projects')}
+            />
 
             {/* 5. SHORT COMPANY INTRODUCTION */}
             <section className="py-20 sm:py-28 bg-[#0b0d14] border-b border-slate-800">
