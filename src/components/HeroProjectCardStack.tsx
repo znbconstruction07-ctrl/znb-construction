@@ -100,9 +100,6 @@ export const HeroProjectCardStack: React.FC<HeroProjectCardStackProps> = ({ onSe
         </div>
       ))}
 
-      {/* Signature vertical blue glowing accent line */}
-      <div className="absolute top-0 bottom-0 left-6 sm:left-10 w-[3px] bg-[#2F6FDE] shadow-[0_0_14px_rgba(47,111,222,0.85)] z-30 pointer-events-none" />
-
       {/* Top Floating Glass Badge Bar */}
       <div className="relative z-30 pt-6 px-6 sm:px-10 flex items-center justify-between">
         <div className="flex items-center gap-2">
