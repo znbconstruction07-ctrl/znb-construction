@@ -133,42 +133,42 @@ export const HeroProjectCardStack: React.FC<HeroProjectCardStackProps> = ({ onSe
         </div>
       </div>
 
-      {/* Center/Bottom Floating Active Project Highlight Card - positioned downward to leave project image clearly visible */}
-      <div className="relative z-30 px-6 sm:px-10 mt-auto mb-4 pt-16">
+      {/* Center/Bottom Floating Active Project Highlight Card - compact & positioned downward to keep project image fully visible */}
+      <div className="relative z-30 px-4 sm:px-8 mt-auto mb-3">
         <div 
           onClick={() => onSelectProject(activeProject.id)}
-          className="max-w-xl bg-[#FFFFFF]/95 backdrop-blur-md border border-[#E2D9C8] hover:border-[#B45309] rounded-2xl p-5 sm:p-6 shadow-xl transition-all duration-300 cursor-pointer group/card hover:scale-[1.01]"
+          className="max-w-md sm:max-w-lg bg-[#FFFFFF]/95 backdrop-blur-md border border-[#E2D9C8] hover:border-[#B45309] rounded-xl p-3.5 sm:p-4 shadow-lg transition-all duration-300 cursor-pointer group/card hover:scale-[1.01]"
         >
-          <div className="flex items-center justify-between gap-3 mb-2.5">
-            <span className="text-[10px] sm:text-xs font-mono font-bold tracking-wider uppercase text-[#B45309] bg-[#FEF3C7] border border-[#F59E0B]/40 px-2.5 py-0.5 rounded">
+          <div className="flex items-center justify-between gap-2 mb-1.5">
+            <span className="text-[9px] sm:text-[10px] font-mono font-bold tracking-wider uppercase text-[#B45309] bg-[#FEF3C7] border border-[#F59E0B]/40 px-2 py-0.5 rounded">
               {activeProject.badge}
             </span>
-            <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]">
+            <span className="text-[9px] sm:text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]">
               {activeProject.status} Scheme
             </span>
           </div>
 
-          <h2 className="text-xl sm:text-2xl md:text-3xl font-extrabold text-[#18181B] uppercase tracking-tight group-hover/card:text-[#B45309] transition mb-2">
+          <h2 className="text-base sm:text-lg md:text-xl font-extrabold text-[#18181B] uppercase tracking-tight group-hover/card:text-[#B45309] transition mb-1 leading-snug">
             {activeProject.title}
           </h2>
 
-          <p className="text-xs sm:text-sm text-[#3F3F46] leading-relaxed mb-4 line-clamp-2">
+          <p className="text-[11px] sm:text-xs text-[#3F3F46] leading-relaxed mb-2.5 line-clamp-2">
             {activeProject.summary}
           </p>
 
           {/* Quick Metrics Bar inside Floating Card */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-3 border-t border-[#E5DEC9] text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-2 border-t border-[#E5DEC9] text-[11px]">
             <div>
-              <span className="block text-[10px] font-mono text-[#645E55] uppercase">Scale / Height</span>
+              <span className="block text-[9px] font-mono text-[#645E55] uppercase">Scale / Height</span>
               <span className="font-bold text-[#18181B] font-mono">{activeProject.statPrimary}</span>
             </div>
             <div>
-              <span className="block text-[10px] font-mono text-[#645E55] uppercase">Key Spec</span>
+              <span className="block text-[9px] font-mono text-[#645E55] uppercase">Key Spec</span>
               <span className="font-bold text-[#B45309] font-mono">{activeProject.statSecondary}</span>
             </div>
             <div className="hidden sm:flex flex-col justify-center items-end">
-              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#B45309] group-hover/card:underline transition">
-                Full Spec <ExternalLink className="w-3 h-3" />
+              <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#B45309] group-hover/card:underline transition">
+                Full Spec <ExternalLink className="w-2.5 h-2.5" />
               </span>
             </div>
           </div>
