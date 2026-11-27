@@ -382,22 +382,22 @@ export function App() {
 
       {/* Main Clean Sticky Navigation */}
       <nav aria-label="Main Navigation" className="sticky top-0 z-50 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E5DEC9] transition-all duration-200 shadow-sm">
-        <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between gap-4">
-          {/* Logo brand mark: ZNB logo + crisp white/light-blue branding */}
+        <div className="w-full max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 h-20 sm:h-24 flex items-center justify-between gap-4 sm:gap-6">
+          {/* Logo brand mark: ZNB logo enlarged + prominent bold branding */}
           <button 
             onClick={() => navigateTo('home', '/')} 
-            className="flex items-center gap-2.5 sm:gap-3 cursor-pointer group shrink-0 text-left focus:outline-none border-none bg-transparent p-0"
+            className="flex items-center gap-3 sm:gap-4 cursor-pointer group shrink-0 text-left focus:outline-none border-none bg-transparent p-0"
           >
             <img 
               src="/assets/znb-logo.jpg" 
               alt="ZNB Construction Ltd Logo" 
-              className="h-9 sm:h-10 w-auto rounded border border-[#E5DEC9] shadow-xs group-hover:scale-105 transition-transform" 
+              className="h-12 sm:h-14 md:h-16 w-auto rounded-lg border-2 border-[#18181B] shadow-md group-hover:scale-105 transition-transform bg-white object-contain" 
             />
-            <div className="flex flex-col">
-              <span className="font-extrabold text-[#18181B] text-xs sm:text-sm tracking-tight uppercase leading-none whitespace-nowrap">
+            <div className="flex flex-col justify-center">
+              <span className="font-black text-[#18181B] text-sm sm:text-base md:text-lg lg:text-xl tracking-tight uppercase leading-none whitespace-nowrap">
                 ZNB CONSTRUCTION LTD
               </span>
-              <span className="text-[9px] sm:text-[10px] text-[#B45309] font-mono-tech font-bold uppercase tracking-wider mt-0.5 whitespace-nowrap">
+              <span className="text-[10px] sm:text-xs md:text-sm text-[#B45309] font-mono-tech font-extrabold uppercase tracking-widest mt-1 sm:mt-1.5 whitespace-nowrap">
                 Specialist Concrete & Slipform
               </span>
             </div>
