@@ -629,7 +629,7 @@ export function App() {
 
             {/* MOBILE & TABLET HERO (< lg: viewport, strictly ordered per design reference with Interactive Project Card Stack) */}
             <section className="lg:hidden bg-[#FAF7F2] border-b border-[#E5DEC9] pt-8 pb-12 px-4 sm:px-6">
-              <div className="max-w-lg mx-auto flex flex-col">
+              <div className="max-w-xl md:max-w-3xl mx-auto flex flex-col">
                 {/* 1. Small blue eyebrow text */}
                 <span className="text-[#B45309] font-mono-tech text-[11px] sm:text-xs uppercase tracking-widest font-bold mb-3 block">
                   SLIPFORM & REINFORCED CONCRETE SPECIALISTS
@@ -645,10 +645,11 @@ export function App() {
                   Full slipform packages, reinforced concrete works, and concrete placing and finishing across the UK.
                 </p>
 
-                {/* 4. Full-width primary CTA */}
+                <div className="flex flex-col sm:flex-row gap-3 w-full mb-8">
+                  {/* 4. Full-width primary CTA */}
                 <button 
                   onClick={() => navigateTo('contact', '/contact')}
-                  className="w-full bg-[#18181B] hover:bg-[#B45309] text-white font-bold py-4 px-6 rounded-lg shadow-xl transition-all duration-200 flex items-center justify-center gap-2 uppercase tracking-wider text-xs sm:text-sm cursor-pointer mb-3.5"
+                  className="w-full sm:flex-1 bg-[#18181B] hover:bg-[#B45309] text-white font-bold py-3.5 sm:py-4 px-6 rounded-lg shadow-xl transition-all duration-200 flex items-center justify-center gap-2 uppercase tracking-wider text-xs sm:text-sm cursor-pointer"
                 >
                   <span>SEND US YOUR TENDER</span>
                   <ArrowRight className="w-4 h-4" />
@@ -657,11 +658,12 @@ export function App() {
                 {/* 5. Full-width secondary CTA */}
                 <button 
                   onClick={() => navigateTo('projects', '/projects')}
-                  className="w-full bg-[#FFFFFF] hover:bg-[#FAF7F2] text-[#18181B] hover:text-[#B45309] font-bold py-4 px-6 rounded-lg border-2 border-[#18181B] hover:border-[#B45309] shadow-sm transition-all duration-200 flex items-center justify-center gap-2 uppercase tracking-wider text-xs sm:text-sm cursor-pointer mb-8"
+                  className="w-full sm:flex-1 bg-[#FFFFFF] hover:bg-[#FAF7F2] text-[#18181B] hover:text-[#B45309] font-bold py-3.5 sm:py-4 px-6 rounded-lg border-2 border-[#18181B] hover:border-[#B45309] shadow-sm transition-all duration-200 flex items-center justify-center gap-2 uppercase tracking-wider text-xs sm:text-sm cursor-pointer"
                 >
                   <span>EXPLORE OUR PROJECTS</span>
                   <ArrowRight className="w-4 h-4 text-[#645E55]" />
                 </button>
+                </div>
 
                 {/* 6. Interactive Project Cards Stack for Mobile */}
                 <div className="rounded-xl overflow-hidden border border-[#E5DEC9] shadow-md bg-[#FAF7F2]">
@@ -676,7 +678,7 @@ export function App() {
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
                   {/* Accreditations & Credentials */}
-                  <div className="flex flex-wrap items-center gap-4 sm:gap-6 shrink-0">
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-6 w-full lg:w-auto shrink-0">
                     <a 
                       href={COMPANY_PROFILE.accreditations.chasCertPath} 
                       target="_blank" 
@@ -701,7 +703,7 @@ export function App() {
                   </div>
 
                   {/* Verified Client Logo Strip */}
-                  <div className="flex items-center gap-3 overflow-x-auto max-w-full py-1">
+                  <div className="flex items-center gap-3 overflow-x-auto max-w-full py-2 scrollbar-none scroll-smooth touch-pan-x">
                     <span className="text-[11px] font-mono-tech uppercase tracking-wider text-[#645E55] font-bold shrink-0 hidden xl:inline">
                       Tier-1 Contractor Partners:
                     </span>
@@ -741,7 +743,7 @@ export function App() {
                 </div>
 
                 {/* 3 Primary Services: Full Slipform Packages, Reinforced Concrete Works, Concrete Placing & Finishing */}
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-14">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-14">
                   {/* 1. FULL SLIPFORM PACKAGES */}
                   <div 
                     onClick={() => openService('full-slipform-packages')}
@@ -887,7 +889,7 @@ export function App() {
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
                     {[
                       { slug: 'formwork-and-shuttering', title: 'Formwork & Shuttering', desc: 'Proprietary systems & timber shuttering' },
                       { slug: 'steel-fixing', title: 'Steel Fixing', desc: 'Prefabricated cages & high-yield rebar fixing' },
@@ -985,7 +987,7 @@ export function App() {
                   </p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
                   {TESTIMONIALS_DATA.map((t) => (
                     <div key={t.id} className="bg-[#FFFFFF] p-7 rounded-xl border border-[#E5DEC9] flex flex-col justify-between">
                       <p className="text-xs sm:text-sm text-[#3F3F46] italic mb-6 leading-relaxed">

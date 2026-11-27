@@ -188,7 +188,7 @@ export const HeroProjectCardStack: React.FC<HeroProjectCardStackProps> = ({ onSe
         </div>
 
         {/* Thumbnails Row */}
-        <div className="grid grid-cols-4 gap-2.5 sm:gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
           {heroProjects.map((proj, idx) => {
             const isSelected = idx === activeIndex;
             return (
