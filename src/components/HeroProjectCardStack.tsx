@@ -75,11 +75,11 @@ export const HeroProjectCardStack: React.FC<HeroProjectCardStackProps> = ({ onSe
 
   return (
     <div 
-      className="relative w-full h-full min-h-[520px] lg:min-h-[82vh] xl:min-h-[86vh] flex flex-col justify-between overflow-hidden bg-[#FAF7F2] select-none group border-r border-[#E5DEC9]"
+      className="relative w-full h-full min-h-[580px] lg:min-h-[82vh] xl:min-h-[86vh] flex flex-col justify-between overflow-hidden bg-[#FAF7F2] select-none group border-r border-[#E5DEC9]"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      {/* Background Images with smooth cross-fade */}
+      {/* Background Images with smooth cross-fade - unobstructed visibility */}
       {heroProjects.map((proj, idx) => (
         <div
           key={proj.id}
@@ -90,13 +90,12 @@ export const HeroProjectCardStack: React.FC<HeroProjectCardStackProps> = ({ onSe
           <img
             src={proj.heroImage}
             alt={proj.title}
-            className={`w-full h-full object-cover object-center filter brightness-[0.98] contrast-[1.04] transition-transform duration-[7000ms] ease-out ${
+            className={`w-full h-full object-cover object-center filter contrast-[1.05] transition-transform duration-[7000ms] ease-out ${
               idx === activeIndex ? 'scale-105' : 'scale-100'
             }`}
           />
-          {/* Warm directional gradient overlay so imagery shines while floating cards stay crisp */}
-          <div className="absolute inset-0 bg-gradient-to-t from-[#FAF7F2]/90 via-[#FAF7F2]/30 to-transparent pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#FAF7F2]/70 via-transparent to-[#FAF7F2]/40 pointer-events-none" />
+          {/* Subtle directional vignette only at the very bottom so text stays crisp while upper 75% of image is completely clear */}
+          <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#FAF7F2]/80 via-[#FAF7F2]/20 to-transparent pointer-events-none" />
         </div>
       ))}
 
@@ -134,8 +133,8 @@ export const HeroProjectCardStack: React.FC<HeroProjectCardStackProps> = ({ onSe
         </div>
       </div>
 
-      {/* Center Floating Active Project Highlight Card */}
-      <div className="relative z-30 px-6 sm:px-10 my-auto py-8">
+      {/* Center/Bottom Floating Active Project Highlight Card - positioned downward to leave project image clearly visible */}
+      <div className="relative z-30 px-6 sm:px-10 mt-auto mb-4 pt-16">
         <div 
           onClick={() => onSelectProject(activeProject.id)}
           className="max-w-xl bg-[#FFFFFF]/95 backdrop-blur-md border border-[#E2D9C8] hover:border-[#B45309] rounded-2xl p-5 sm:p-6 shadow-xl transition-all duration-300 cursor-pointer group/card hover:scale-[1.01]"
