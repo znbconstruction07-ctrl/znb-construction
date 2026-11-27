@@ -21,8 +21,8 @@ export const ConcreteGridBackground: React.FC = () => {
 
     window.addEventListener('resize', handleResize);
 
-    // Subtle particles simulating structural engineering points
-    const particleCount = Math.floor(Math.min(width, 1400) / 45);
+    // Subtle particles simulating structural engineering points in warm bronze/stone
+    const particleCount = Math.floor(Math.min(width, 1400) / 50);
     const particles: {
       x: number;
       y: number;
@@ -35,16 +35,16 @@ export const ConcreteGridBackground: React.FC = () => {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.25,
-        vy: (Math.random() - 0.5) * 0.25,
-        radius: Math.random() * 1.5 + 0.8,
+        vx: (Math.random() - 0.5) * 0.2,
+        vy: (Math.random() - 0.5) * 0.2,
+        radius: Math.random() * 1.5 + 0.6,
       });
     }
 
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Render ultra-subtle connecting lines between nodes
+      // Render ultra-subtle connecting lines between nodes in warm stone tones
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         p.x += p.vx;
@@ -57,7 +57,7 @@ export const ConcreteGridBackground: React.FC = () => {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(41, 41, 93, 0.45)';
+        ctx.fillStyle = 'rgba(180, 83, 9, 0.25)'; // Terracotta amber tint
         ctx.fill();
 
         for (let j = i + 1; j < particles.length; j++) {
@@ -67,11 +67,11 @@ export const ConcreteGridBackground: React.FC = () => {
           const dist = Math.sqrt(dx * dx + dy * dy);
 
           if (dist < 110) {
-            const alpha = (1 - dist / 110) * 0.12;
+            const alpha = (1 - dist / 110) * 0.08;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(148, 163, 184, ${alpha})`;
+            ctx.strokeStyle = `rgba(100, 94, 85, ${alpha})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
@@ -92,7 +92,7 @@ export const ConcreteGridBackground: React.FC = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-0 opacity-40"
+      className="fixed inset-0 pointer-events-none z-0 opacity-30"
     />
   );
 };
