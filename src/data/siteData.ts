@@ -875,6 +875,26 @@ export const JOB_LISTINGS: JobListing[] = [
       'Maintaining orderly and safe work decks at all times',
     ],
   },
+  {
+    id: 'construction-supervisor',
+    title: 'Construction Supervisor',
+    employmentType: 'Full-Time / CIS',
+    salary: 'Competitive Day Rates / Package',
+    training: 'SSSTS / SMSTS supported',
+    status: 'Ongoing Need',
+    requirements: [
+      'Valid SSSTS or SMSTS certification and CSCS Gold/Black card',
+      'Proven supervisory experience on slipform cores or RC frame packages',
+      'Strong understanding of RAMS, ITPs, concrete pour sequencing, and UK CDM regulations',
+      'Right to work in the UK',
+    ],
+    responsibilities: [
+      'Supervising shuttering, steel fixing, and concrete placing gangs on site',
+      'Conducting daily pre-start briefings, toolbox talks, and RAMS compliance checks',
+      'Coordinating with Tier-1 main contractor site management on programme milestones',
+      'Completing pre-pour inspections, quality sign-offs, and daily site diaries',
+    ],
+  },
 ];
 
 export interface SectorItem {

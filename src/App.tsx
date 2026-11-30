@@ -1969,6 +1969,7 @@ export function App() {
                           if (job.id === 'concrete-finishers') setCareerTrade('Concrete Finisher / Power Float');
                           else if (job.id === 'steel-fixers') setCareerTrade('Steel Fixer (Reinforcement)');
                           else if (job.id === 'shuttering-carpenters') setCareerTrade('Shuttering Carpenter (Formwork)');
+                          else if (job.id === 'construction-supervisor') setCareerTrade('Site Supervisor (SSSTS / SMSTS)');
                           document.getElementById('operative-registration-form')?.scrollIntoView({ behavior: 'smooth' });
                         }}
                         className="w-full py-2.5 px-4 rounded-lg bg-[#FAF7F2] hover:bg-[#B45309] text-[#18181B] hover:text-white border border-[#E5DEC9] hover:border-[#B45309] text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-1.5 cursor-pointer"
