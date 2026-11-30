@@ -1174,27 +1174,26 @@ export function App() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-16">
                 {TEAM_DATA.map((member) => (
                   <div key={member.id} className="bg-[#FFFFFF] overflow-hidden border border-[#E5DEC9] rounded-2xl shadow-xl flex flex-col">
-                    <div className="h-80 overflow-hidden relative">
+                    <div className="h-80 overflow-hidden relative bg-[#F2ECE1]">
                       <img 
                         src={member.image} 
                         alt={member.name} 
                         className="w-full h-full object-cover object-top" 
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#111624] via-[#111624]/30 to-transparent" />
-                      <div className="absolute bottom-4 left-6 right-6">
-                        <span className="text-xs uppercase tracking-wider text-[#B45309] font-bold block mb-1 font-mono-tech">
-                          {member.role} {member.qualifications ? `• ${member.qualifications}` : ''}
-                        </span>
-                        <h3 className="text-[#18181B] uppercase">
-                          {member.name} {member.nickname ? `("${member.nickname}")` : ''}
-                        </h3>
-                      </div>
                     </div>
 
                     <div className="p-8 flex-grow flex flex-col justify-between">
-                      <p className="text-sm text-[#3F3F46] leading-relaxed mb-6">
-                        {member.bio}
-                      </p>
+                      <div>
+                        <span className="text-xs uppercase tracking-wider text-[#B45309] font-bold block mb-1.5 font-mono-tech">
+                          {member.role} {member.qualifications ? `• ${member.qualifications}` : ''}
+                        </span>
+                        <h3 className="text-xl sm:text-2xl font-extrabold text-[#18181B] uppercase mb-3">
+                          {member.name} {member.nickname ? `("${member.nickname}")` : ''}
+                        </h3>
+                        <p className="text-sm text-[#3F3F46] leading-relaxed mb-6">
+                          {member.bio}
+                        </p>
+                      </div>
                       <div className="pt-4 border-t border-[#E5DEC9] flex items-center justify-between text-xs text-[#645E55]">
                         <span>Industry Experience</span>
                         <span className="font-bold text-[#B45309] font-mono-tech">{member.experienceYears}+ Years</span>
