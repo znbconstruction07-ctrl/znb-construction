@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Calculator, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Calculator, ArrowRight } from 'lucide-react';
 
 export const ConcreteVolumeCalculator: React.FC<{ onApplyToQuote?: (scope: string) => void }> = ({ onApplyToQuote }) => {
   const [length, setLength] = useState<number>(30);
@@ -111,21 +111,16 @@ export const ConcreteVolumeCalculator: React.FC<{ onApplyToQuote?: (scope: strin
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#E5DEC9] text-xs">
-        <div className="flex items-center gap-2 text-[#3F3F46]">
-          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-          <span>Includes pump washout contingency calculation and Tier-1 standard site allowance.</span>
-        </div>
-
-        {onApplyToQuote && (
+      {onApplyToQuote && (
+        <div className="flex justify-end pt-4 border-t border-[#E5DEC9] text-xs">
           <button
             onClick={handleApply}
-            className="bg-[#B45309] hover:bg-[#92400E] text-white rounded-lg py-2.5 px-6 text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1 shadow-sm"
+            className="bg-[#B45309] hover:bg-[#92400E] text-white rounded-lg py-2.5 px-6 text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1 shadow-sm w-full sm:w-auto"
           >
             Transfer to Quotation Request <ArrowRight className="w-3.5 h-3.5 ml-1" />
           </button>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 };
