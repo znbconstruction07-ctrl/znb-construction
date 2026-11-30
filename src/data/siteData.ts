@@ -399,7 +399,7 @@ export const PROJECTS_DATA: CaseStudy[] = [
     status: 'Completed',
     value: '609 Student Beds across 27 & 21 Storeys',
     duration: 'Completed Scheme',
-    heroImage: '/assets/watkin-road-wembley-3.jpg',
+    heroImage: '/assets/watkin-road-wembley-1.jpg',
     galleryImages: [
       '/assets/watkin-road-wembley-1.jpg',
       '/assets/watkin-road-wembley-2.jpg',
@@ -434,7 +434,7 @@ export const PROJECTS_DATA: CaseStudy[] = [
     sector: 'Student Accommodation & Rail Infrastructure',
     status: 'Completed',
     value: '24-Storey RC Core Package',
-    heroImage: '/assets/rockingham/00_HERO_Rockingham_Street_1920x1080.webp',
+    heroImage: '/assets/rockingham/10_Final_Core_and_Crane.webp',
     galleryImages: [
       '/assets/rockingham/01_Hero_Slipform_Progress.webp',
       '/assets/rockingham/02_Rig_Assembly.webp',
