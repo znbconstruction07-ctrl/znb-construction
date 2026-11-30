@@ -674,40 +674,39 @@ export function App() {
 
 
             {/* 2. COMPACT CREDIBILITY STRIP */}
-            <section className="py-6 sm:py-8 bg-[#F2ECE1] border-b border-[#E5DEC9]">
+            <section className="py-8 sm:py-10 bg-[#F2ECE1] border-b border-[#E5DEC9]">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
-                  {/* Accreditations & Credentials */}
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-6 w-full lg:w-auto shrink-0">
-                    <div className="flex items-center gap-3 px-4 py-2.5 rounded-lg bg-[#FFFFFF] border border-[#E5DEC9] shadow-xs">
-                      <span className="font-mono-tech font-extrabold text-[#B45309] text-sm">2013</span>
+                <div className="flex flex-col gap-6">
+                  {/* Top Row: Heritage Badge & Partners Heading */}
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="flex items-center gap-3 px-4 py-2.5 rounded-xl bg-[#FFFFFF] border border-[#E2D9C8] shadow-xs w-fit">
+                      <span className="font-mono-tech font-extrabold text-[#B45309] text-base">2013</span>
                       <div>
                         <span className="block text-xs font-bold text-[#18181B] uppercase tracking-wider">Established Heritage</span>
                         <span className="block text-[10px] text-[#645E55] font-mono-tech">13+ Years Delivering UK Schemes</span>
                       </div>
                     </div>
+
+                    <span className="text-xs font-mono-tech uppercase tracking-widest text-[#645E55] font-bold">
+                      Tier-1 Contractor Partners
+                    </span>
                   </div>
 
-                  {/* Verified Client Logo Strip */}
-                  <div className="flex items-center gap-3 overflow-x-auto max-w-full py-2 scrollbar-none scroll-smooth touch-pan-x">
-                    <span className="text-[11px] font-mono-tech uppercase tracking-wider text-[#645E55] font-bold shrink-0 hidden xl:inline">
-                      Tier-1 Contractor Partners:
-                    </span>
-                    <div className="flex items-center gap-3">
-                      {CLIENT_LOGOS.slice(0, 7).map((client, idx) => (
-                        <div 
-                          key={idx}
-                          className="h-10 px-3 bg-[#FFFFFF] rounded border border-[#E5DEC9] flex items-center justify-center shrink-0 shadow-xs"
-                          title={client.name}
-                        >
-                          <img 
-                            src={client.image} 
-                            alt={client.name} 
-                            className="h-6 w-auto object-contain opacity-80 hover:opacity-100 transition-opacity filter contrast-125"
-                          />
-                        </div>
-                      ))}
-                    </div>
+                  {/* Verified Client Logo Grid — Large & Fully Visible */}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 sm:gap-4 w-full">
+                    {CLIENT_LOGOS.slice(0, 7).map((client, idx) => (
+                      <div 
+                        key={idx}
+                        className="h-16 sm:h-20 px-4 bg-[#FFFFFF] rounded-xl border border-[#E2D9C8] hover:border-[#B45309] flex items-center justify-center shadow-sm transition-all hover:-translate-y-0.5"
+                        title={client.name}
+                      >
+                        <img 
+                          src={client.image} 
+                          alt={client.name} 
+                          className="h-9 sm:h-11 max-w-full w-auto object-contain opacity-95 hover:opacity-100 transition-opacity filter contrast-125"
+                        />
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>
