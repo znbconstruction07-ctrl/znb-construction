@@ -786,7 +786,7 @@ export function App() {
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-[#111624] via-[#111624]/40 to-transparent" />
                         <span className="absolute top-4 left-4 bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] text-[11px] font-mono-tech uppercase font-bold px-3 py-1 rounded">
-                          Turnkey Structures
+                          Structural RC Frames
                         </span>
                       </div>
                       <div className="p-7">
