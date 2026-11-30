@@ -397,9 +397,6 @@ export function App() {
               <span className="font-black text-[#18181B] text-sm sm:text-base md:text-lg lg:text-xl tracking-tight uppercase leading-none whitespace-nowrap">
                 ZNB CONSTRUCTION LTD
               </span>
-              <span className="text-[10px] sm:text-xs md:text-sm text-[#B45309] font-mono-tech font-extrabold uppercase tracking-widest mt-1 sm:mt-1.5 whitespace-nowrap">
-                Specialist Concrete & Slipform
-              </span>
             </div>
           </button>
 
@@ -2243,7 +2240,6 @@ export function App() {
               <img src="/assets/znb-logo.jpg" alt="ZNB Logo" className="h-14 w-auto rounded-lg border border-[#E5DEC9] shadow-sm" />
               <div>
                 <span className="block font-extrabold text-[#18181B] text-xl tracking-tight">ZNB CONSTRUCTION LTD</span>
-                <span className="block text-xs uppercase text-[#60a5fa] tracking-widest font-bold mt-1">Specialist Concrete & Slipform • Est. 2013</span>
               </div>
             </div>
             <p className="text-sm text-[#3F3F46] leading-relaxed mb-6 max-w-sm">
