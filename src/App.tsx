@@ -1012,7 +1012,7 @@ export function App() {
                       </button>
                       <button 
                         onClick={() => navigateTo('contact', '/contact')}
-                        className="bg-[#FAF7F2] hover:bg-slate-800 text-[#18181B] hover:text-white border border-[#E5DEC9] font-bold py-4 px-8 rounded-lg transition-all duration-200 uppercase tracking-wider text-xs sm:text-sm cursor-pointer"
+                        className="bg-[#FAF7F2] hover:bg-[#F2ECE1] text-[#18181B] hover:text-[#B45309] border border-[#E5DEC9] font-bold py-4 px-8 rounded-lg transition-all duration-200 uppercase tracking-wider text-xs sm:text-sm cursor-pointer"
                       >
                         SEND US YOUR ENQUIRY
                       </button>
@@ -1299,7 +1299,7 @@ export function App() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <button 
                 onClick={() => navigateTo('services', '/services')} 
-                className="inline-flex items-center gap-2 text-xs uppercase font-bold text-[#B45309] hover:text-white hover:underline mb-8 cursor-pointer font-mono-tech"
+                className="inline-flex items-center gap-2 text-xs uppercase font-bold text-[#B45309] hover:text-[#92400E] hover:underline mb-8 cursor-pointer font-mono-tech"
               >
                 ← Back to All Services
               </button>
@@ -1386,7 +1386,7 @@ export function App() {
                     >
                       Enquire for this Service
                     </button>
-                    <a href={`tel:${COMPANY_PROFILE.contact.office}`} className="w-full bg-[#FAF7F2] hover:bg-slate-800 text-[#18181B] border border-[#E5DEC9] font-bold py-3 px-4 rounded-lg text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+                    <a href={`tel:${COMPANY_PROFILE.contact.office}`} className="w-full bg-[#FAF7F2] hover:bg-[#F2ECE1] text-[#18181B] border border-[#E5DEC9] font-bold py-3 px-4 rounded-lg text-xs uppercase tracking-wider flex items-center justify-center gap-2">
                       <Phone className="w-3.5 h-3.5 text-[#B45309]" /> Call Estimating
                     </a>
                   </div>
@@ -1398,7 +1398,7 @@ export function App() {
                         <button
                           key={s.id}
                           onClick={() => openService(s.slug)}
-                          className={`text-left text-xs py-2 px-3 rounded-lg transition cursor-pointer ${s.slug === activeService.slug ? 'bg-[#B45309] text-white font-bold' : 'text-[#3F3F46] hover:bg-slate-800/80 hover:text-white'}`}
+                          className={`text-left text-xs py-2 px-3 rounded-lg transition cursor-pointer ${s.slug === activeService.slug ? 'bg-[#B45309] text-white font-bold' : 'text-[#3F3F46] hover:bg-[#F2ECE1] hover:text-[#B45309]'}`}
                         >
                           {s.title}
                         </button>
@@ -1426,7 +1426,7 @@ export function App() {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <button 
                 onClick={() => navigateTo('projects', '/projects')} 
-                className="inline-flex items-center gap-2 text-xs uppercase font-bold text-[#B45309] hover:text-white hover:underline mb-8 cursor-pointer font-mono"
+                className="inline-flex items-center gap-2 text-xs uppercase font-bold text-[#B45309] hover:text-[#92400E] hover:underline mb-8 cursor-pointer font-mono"
               >
                 ← Back to All Case Studies
               </button>
@@ -1435,7 +1435,7 @@ export function App() {
                 <div className="lg:col-span-8">
                   <div className="flex flex-wrap items-center gap-3 mb-3">
                     <span className="text-[11px] font-mono uppercase tracking-wider text-[#92400E] bg-[#FEF3C7] border border-[#F59E0B]/40 px-2.5 py-1 rounded-full font-semibold">{activeProject.sector}</span>
-                    <span className="text-xs text-slate-600">|</span>
+                    <span className="text-xs text-[#645E55]">|</span>
                     <span className="text-xs text-[#3F3F46] font-semibold font-mono">{activeProject.location}</span>
                   </div>
 
@@ -1522,7 +1522,7 @@ export function App() {
                     >
                       Discuss Your Project
                     </button>
-                    <a href={`tel:${COMPANY_PROFILE.contact.office}`} className="btn-secondary w-full py-3 text-xs flex items-center justify-center gap-2 bg-[#FAF7F2] text-[#18181B] border-[#E5DEC9] hover:bg-slate-800">
+                    <a href={`tel:${COMPANY_PROFILE.contact.office}`} className="btn-secondary w-full py-3 text-xs flex items-center justify-center gap-2 bg-[#FAF7F2] text-[#18181B] border-[#E5DEC9] hover:bg-[#F2ECE1]">
                       <Phone className="w-3.5 h-3.5 text-[#B45309]" /> {COMPANY_PROFILE.contact.office}
                     </a>
                   </div>
@@ -1581,7 +1581,7 @@ export function App() {
                     <h3 className="text-[#18181B]">CHAS Accreditation & Compliance</h3>
                   </div>
                   <div className="flex flex-wrap items-center gap-3">
-                    <span className="text-xs bg-emerald-950/80 text-emerald-400 border border-emerald-800/80 px-3.5 py-1.5 rounded-full font-bold font-mono">
+                    <span className="text-xs bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0] px-3.5 py-1.5 rounded-full font-bold font-mono">
                       Membership No.: {COMPANY_PROFILE.accreditations.chasMembershipNo}
                     </span>
                     <span className="text-xs bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/40 px-3.5 py-1.5 rounded-full font-bold font-mono">
@@ -1613,7 +1613,7 @@ export function App() {
                         </span>
                       </div>
                     </a>
-                    <span className="text-[11px] text-slate-500 mt-2 font-mono-tech">
+                    <span className="text-[11px] text-[#645E55] mt-2 font-mono-tech">
                       Certificate ID: {COMPANY_PROFILE.accreditations.chasCertNumber.slice(0, 16)}...
                     </span>
                   </div>
@@ -1622,7 +1622,7 @@ export function App() {
                   <div className="lg:col-span-7 flex flex-col justify-between space-y-5">
                     <div>
                       <div className="flex items-center gap-3 mb-2">
-                        <ShieldCheck className="w-7 h-7 text-emerald-400 shrink-0" />
+                        <ShieldCheck className="w-7 h-7 text-[#065F46] shrink-0" />
                         <div>
                           <h4 className="text-[#18181B] text-lg">CHAS SSIP Standard Accreditation</h4>
                           <span className="text-xs text-[#645E55] font-medium font-mono">Stage 1 Safety Schemes in Procurement [CDM Core Criteria]</span>
@@ -1637,7 +1637,7 @@ export function App() {
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 rounded-xl bg-[#FAF7F2] border border-[#E5DEC9] text-xs">
                       <div>
                         <span className="block text-[10px] uppercase font-bold text-[#645E55] font-mono">Status</span>
-                        <span className="font-bold text-emerald-400 flex items-center gap-1 mt-0.5">
+                        <span className="font-bold text-[#065F46] flex items-center gap-1 mt-0.5">
                           <CheckCircle2 className="w-3.5 h-3.5" /> Certified
                         </span>
                       </div>
@@ -1672,7 +1672,7 @@ export function App() {
                         href="https://www.ssipportal.org.uk/" 
                         target="_blank" 
                         rel="noreferrer"
-                        className="btn-secondary text-xs py-3 px-4 flex items-center justify-center gap-2 bg-[#FAF7F2] text-[#18181B] border-[#E5DEC9] hover:bg-slate-800"
+                        className="btn-secondary text-xs py-3 px-4 flex items-center justify-center gap-2 bg-[#FAF7F2] text-[#18181B] border-[#E5DEC9] hover:bg-[#F2ECE1]"
                       >
                         <ExternalLink className="w-3.5 h-3.5 text-[#B45309]" /> Verify on SSIP Portal
                       </a>
@@ -1707,8 +1707,8 @@ export function App() {
                     </p>
 
                     {careerSuccessMsg ? (
-                      <div className="p-8 rounded-2xl bg-emerald-950/60 border border-emerald-800/80 text-emerald-200 text-center">
-                        <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto mb-3" />
+                      <div className="p-8 rounded-2xl bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46] text-center">
+                        <CheckCircle2 className="w-12 h-12 text-[#065F46] mx-auto mb-3" />
                         <h4 className="text-[#18181B]">Registration Successfully Logged!</h4>
                         <p className="text-xs text-[#3F3F46] max-w-md mx-auto mb-4">
                           {careerSuccessMsg}
@@ -1746,7 +1746,7 @@ export function App() {
                               value={careerFullName}
                               onChange={(e) => setCareerFullName(e.target.value)}
                               placeholder="e.g. John Davies" 
-                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm text-[#18181B] placeholder-slate-500 focus:border-[#2F6FDE] focus:bg-[#FAF7F2] focus:outline-none" 
+                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm text-[#18181B] placeholder-[#645E55] focus:border-[#B45309] focus:bg-[#FAF7F2] focus:outline-none" 
                             />
                           </div>
                           <div>
@@ -1757,7 +1757,7 @@ export function App() {
                               value={careerPhone}
                               onChange={(e) => setCareerPhone(e.target.value)}
                               placeholder="07..." 
-                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm text-[#18181B] placeholder-slate-500 focus:border-[#2F6FDE] focus:bg-[#FAF7F2] focus:outline-none" 
+                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm text-[#18181B] placeholder-[#645E55] focus:border-[#B45309] focus:bg-[#FAF7F2] focus:outline-none" 
                             />
                           </div>
                         </div>
@@ -1771,7 +1771,7 @@ export function App() {
                               value={careerEmail}
                               onChange={(e) => setCareerEmail(e.target.value)}
                               placeholder="john@example.co.uk" 
-                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm text-[#18181B] placeholder-slate-500 focus:border-[#2F6FDE] focus:bg-[#FAF7F2] focus:outline-none" 
+                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm text-[#18181B] placeholder-[#645E55] focus:border-[#B45309] focus:bg-[#FAF7F2] focus:outline-none" 
                             />
                           </div>
                           <div>
@@ -1779,7 +1779,7 @@ export function App() {
                             <select 
                               value={careerTrade}
                               onChange={(e) => setCareerTrade(e.target.value)}
-                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm text-[#18181B] focus:border-[#2F6FDE] focus:bg-[#FAF7F2] focus:outline-none"
+                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm text-[#18181B] focus:border-[#B45309] focus:bg-[#FAF7F2] focus:outline-none"
                             >
                               <option>Concrete Finisher / Power Float</option>
                               <option>Steel Fixer (Reinforcement)</option>
@@ -1797,7 +1797,7 @@ export function App() {
                             <select 
                               value={careerCscs}
                               onChange={(e) => setCareerCscs(e.target.value)}
-                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm text-[#18181B] focus:border-[#2F6FDE] focus:bg-[#FAF7F2] focus:outline-none"
+                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm text-[#18181B] focus:border-[#B45309] focus:bg-[#FAF7F2] focus:outline-none"
                             >
                               <option>CSCS Blue / Skilled Worker</option>
                               <option>CSCS Gold / Supervisor</option>
@@ -1812,7 +1812,7 @@ export function App() {
                               value={careerExperience}
                               onChange={(e) => setCareerExperience(e.target.value)}
                               placeholder="e.g. 5 Years on commercial slabs" 
-                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm text-[#18181B] placeholder-slate-500 focus:border-[#2F6FDE] focus:bg-[#FAF7F2] focus:outline-none" 
+                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm text-[#18181B] placeholder-[#645E55] focus:border-[#B45309] focus:bg-[#FAF7F2] focus:outline-none" 
                             />
                           </div>
                         </div>
@@ -1826,7 +1826,7 @@ export function App() {
                             className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-2.5 text-xs text-[#3F3F46] file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#B45309] file:text-white hover:file:bg-[#2563eb]" 
                           />
                           {careerFile && (
-                            <span className="block text-[11px] text-emerald-400 font-semibold mt-1 font-mono">
+                            <span className="block text-[11px] text-[#065F46] font-semibold mt-1 font-mono">
                               ✓ {careerFile.name} ({(careerFile.size / 1024).toFixed(0)} KB) attached
                             </span>
                           )}
@@ -1839,7 +1839,7 @@ export function App() {
                             value={careerMessage}
                             onChange={(e) => setCareerMessage(e.target.value)}
                             placeholder="Tell us your location, notice period, transport, and recent projects..." 
-                            className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm text-[#18181B] placeholder-slate-500 focus:border-[#2F6FDE] focus:bg-[#FAF7F2] focus:outline-none" 
+                            className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm text-[#18181B] placeholder-[#645E55] focus:border-[#B45309] focus:bg-[#FAF7F2] focus:outline-none" 
                           />
                         </div>
 
@@ -1986,7 +1986,7 @@ export function App() {
                       href={COMPANY_PROFILE.contact.linkedin} 
                       target="_blank" 
                       rel="noreferrer" 
-                      className="btn-secondary w-full py-2.5 text-xs flex items-center justify-center gap-2 bg-[#FAF7F2] text-[#18181B] border-[#E5DEC9] hover:bg-slate-800"
+                      className="btn-secondary w-full py-2.5 text-xs flex items-center justify-center gap-2 bg-[#FAF7F2] text-[#18181B] border-[#E5DEC9] hover:bg-[#F2ECE1]"
                     >
                       <svg className="w-4 h-4 fill-current text-[#B45309]" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
                       <span>ZNB Construction LinkedIn</span>
@@ -2004,8 +2004,8 @@ export function App() {
                     </p>
 
                     {quoteSuccessMsg ? (
-                      <div className="p-8 rounded-xl bg-emerald-950/60 border border-emerald-800/80 text-emerald-200 text-center">
-                        <CheckCircle2 className="w-12 h-12 text-emerald-400 mx-auto mb-3" />
+                      <div className="p-8 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46] text-center">
+                        <CheckCircle2 className="w-12 h-12 text-[#065F46] mx-auto mb-3" />
                         <h4 className="text-[#18181B]">Quotation Request Logged!</h4>
                         <p className="text-sm text-[#3F3F46] max-w-md mx-auto mb-4">
                           {quoteSuccessMsg}
@@ -2044,7 +2044,7 @@ export function App() {
                               value={quoteName}
                               onChange={(e) => setQuoteName(e.target.value)}
                               placeholder="e.g. John Smith" 
-                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-lg p-3 text-sm text-[#18181B] placeholder-slate-500 focus:border-[#2F6FDE] focus:outline-none" 
+                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-lg p-3 text-sm text-[#18181B] placeholder-[#645E55] focus:border-[#B45309] focus:outline-none" 
                             />
                           </div>
                           <div>
@@ -2055,7 +2055,7 @@ export function App() {
                               value={quoteCompany}
                               onChange={(e) => setQuoteCompany(e.target.value)}
                               placeholder="e.g. Main Contracting Ltd" 
-                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-lg p-3 text-sm text-[#18181B] placeholder-slate-500 focus:border-[#2F6FDE] focus:outline-none" 
+                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-lg p-3 text-sm text-[#18181B] placeholder-[#645E55] focus:border-[#B45309] focus:outline-none" 
                             />
                           </div>
                         </div>
@@ -2069,7 +2069,7 @@ export function App() {
                               value={quoteEmail}
                               onChange={(e) => setQuoteEmail(e.target.value)}
                               placeholder="john@contractor.co.uk" 
-                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-lg p-3 text-sm text-[#18181B] placeholder-slate-500 focus:border-[#2F6FDE] focus:outline-none" 
+                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-lg p-3 text-sm text-[#18181B] placeholder-[#645E55] focus:border-[#B45309] focus:outline-none" 
                             />
                           </div>
                           <div>
@@ -2080,7 +2080,7 @@ export function App() {
                               value={quotePhone}
                               onChange={(e) => setQuotePhone(e.target.value)}
                               placeholder="0161 ... or 07..." 
-                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-lg p-3 text-sm text-[#18181B] placeholder-slate-500 focus:border-[#2F6FDE] focus:outline-none" 
+                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-lg p-3 text-sm text-[#18181B] placeholder-[#645E55] focus:border-[#B45309] focus:outline-none" 
                             />
                           </div>
                         </div>
@@ -2091,7 +2091,7 @@ export function App() {
                             <select 
                               value={quoteService}
                               onChange={(e) => setQuoteService(e.target.value)}
-                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-lg p-3 text-sm text-[#18181B] focus:border-[#2F6FDE] focus:outline-none"
+                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-lg p-3 text-sm text-[#18181B] focus:border-[#B45309] focus:outline-none"
                             >
                               <option>Full Slipform Packages</option>
                               <option>Reinforced Concrete Frames</option>
@@ -2111,7 +2111,7 @@ export function App() {
                               value={quoteLocation}
                               onChange={(e) => setQuoteLocation(e.target.value)}
                               placeholder="e.g. Manchester, London, Leeds" 
-                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-lg p-3 text-sm text-[#18181B] placeholder-slate-500 focus:border-[#2F6FDE] focus:outline-none" 
+                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-lg p-3 text-sm text-[#18181B] placeholder-[#645E55] focus:border-[#B45309] focus:outline-none" 
                             />
                           </div>
                         </div>
@@ -2125,7 +2125,7 @@ export function App() {
                             className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-lg p-2 text-xs text-[#3F3F46] file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-[#B45309] file:text-white hover:file:bg-[#2563eb]" 
                           />
                           {quoteFile && (
-                            <span className="block text-[11px] text-emerald-400 font-semibold mt-1 font-mono">
+                            <span className="block text-[11px] text-[#065F46] font-semibold mt-1 font-mono">
                               ✓ {quoteFile.name} ({(quoteFile.size / 1024).toFixed(0)} KB) attached
                             </span>
                           )}
@@ -2139,7 +2139,7 @@ export function App() {
                             value={quoteScopeMessage}
                             onChange={(e) => setQuoteScopeMessage(e.target.value)}
                             placeholder="Please provide details of concrete volume, slab depths, core heights, anticipated start dates, or specific programme requirements..." 
-                            className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-lg p-3 text-sm text-[#18181B] placeholder-slate-500 focus:border-[#2F6FDE] focus:outline-none" 
+                            className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-lg p-3 text-sm text-[#18181B] placeholder-[#645E55] focus:border-[#B45309] focus:outline-none" 
                           />
                         </div>
 
@@ -2251,10 +2251,10 @@ export function App() {
                 href={COMPANY_PROFILE.accreditations.chasCertPath} 
                 target="_blank" 
                 rel="noreferrer"
-                className="px-3 py-1.5 rounded-lg bg-[#FAF7F2] border border-[#E5DEC9] text-xs text-emerald-400 font-bold hover:border-emerald-500/50 transition flex items-center gap-1.5"
+                className="px-3 py-1.5 rounded-lg bg-[#FAF7F2] border border-[#E5DEC9] text-xs text-[#065F46] font-bold hover:border-emerald-500/50 transition flex items-center gap-1.5"
                 title="View Verified CHAS SSIP Certificate"
               >
-                <ShieldCheck className="w-4 h-4 text-emerald-400" /> CHAS SSIP 170693 (2027)
+                <ShieldCheck className="w-4 h-4 text-[#065F46]" /> CHAS SSIP 170693 (2027)
               </a>
               <span className="px-3 py-1.5 rounded-lg bg-[#FAF7F2] border border-[#E5DEC9] text-xs text-[#3F3F46] font-semibold">
                 Family-Run Business
