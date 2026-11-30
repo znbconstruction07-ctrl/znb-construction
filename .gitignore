@@ -29,6 +29,7 @@ Rockingham_Website_Photos/
 *.MOV
 *.mov
 *.pdf
+!public/assets/Certificate_Standard_GB.pdf
 WhatsApp Image*
 scratch_served_css.js
 .vercel

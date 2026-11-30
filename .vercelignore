@@ -3,4 +3,5 @@ dist
 .git
 *.mp4
 *.pdf
+!public/assets/Certificate_Standard_GB.pdf
 scratch_served_css.js
