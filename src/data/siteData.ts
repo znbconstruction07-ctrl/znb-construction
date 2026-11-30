@@ -399,9 +399,9 @@ export const PROJECTS_DATA: CaseStudy[] = [
     status: 'Completed',
     value: '609 Student Beds across 27 & 21 Storeys',
     duration: 'Completed Scheme',
-    heroImage: '/assets/watkin-road-wembley-1.jpg',
+    heroImage: '/assets/final-watkin-road-wembley.jpg',
     galleryImages: [
-      '/assets/watkin-road-wembley-1.jpg',
+      '/assets/final-watkin-road-wembley.jpg',
       '/assets/watkin-road-wembley-2.jpg',
       '/assets/watkin-road-wembley-3.jpg',
       '/assets/watkin-road-wembley-4.jpg',
