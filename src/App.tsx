@@ -21,7 +21,9 @@ import {
   FileText, 
   Send,
   HardHat,
-  AlertCircle
+  AlertCircle,
+  Gauge,
+  Handshake
 } from 'lucide-react';
 import { 
   COMPANY_PROFILE, 
@@ -1109,7 +1111,7 @@ export function App() {
               {/* Company Values */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
                 <div className="bg-[#FFFFFF] p-7 border border-[#E5DEC9] rounded-2xl shadow-lg">
-                  <div className="w-12 h-12 rounded-xl bg-blue-950/60 border border-[#B45309]/30 flex items-center justify-center text-[#B45309] mb-4">
+                  <div className="w-12 h-12 rounded-xl bg-[#FEF3C7] border border-[#F59E0B]/40 flex items-center justify-center text-[#B45309] mb-4">
                     <ShieldCheck className="w-6 h-6" />
                   </div>
                   <h4 className="text-[#18181B] mb-2 uppercase">Safety Paramount</h4>
@@ -1118,8 +1120,8 @@ export function App() {
                   </p>
                 </div>
                 <div className="bg-[#FFFFFF] p-7 border border-[#E5DEC9] rounded-2xl shadow-lg">
-                  <div className="w-12 h-12 rounded-xl bg-blue-950/60 border border-[#B45309]/30 flex items-center justify-center text-[#B45309] mb-4">
-                    <Sparkles className="w-6 h-6" />
+                  <div className="w-12 h-12 rounded-xl bg-[#FEF3C7] border border-[#F59E0B]/40 flex items-center justify-center text-[#B45309] mb-4">
+                    <Gauge className="w-6 h-6" />
                   </div>
                   <h4 className="text-[#18181B] mb-2 uppercase">Working Smarter</h4>
                   <p className="text-xs text-[#3F3F46] leading-relaxed">
@@ -1127,8 +1129,8 @@ export function App() {
                   </p>
                 </div>
                 <div className="bg-[#FFFFFF] p-7 border border-[#E5DEC9] rounded-2xl shadow-lg">
-                  <div className="w-12 h-12 rounded-xl bg-blue-950/60 border border-[#B45309]/30 flex items-center justify-center text-[#B45309] mb-4">
-                    <Users className="w-6 h-6" />
+                  <div className="w-12 h-12 rounded-xl bg-[#FEF3C7] border border-[#F59E0B]/40 flex items-center justify-center text-[#B45309] mb-4">
+                    <Handshake className="w-6 h-6" />
                   </div>
                   <h4 className="text-[#18181B] mb-2 uppercase">Family Values</h4>
                   <p className="text-xs text-[#3F3F46] leading-relaxed">
@@ -1306,7 +1308,7 @@ export function App() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start mb-16">
                 <div className="lg:col-span-8">
                   <div className="mb-3">
-                    <span className="text-xs font-mono-tech uppercase tracking-wider text-[#B45309] font-bold bg-blue-950/60 border border-[#B45309]/30 px-3 py-1 rounded-full">
+                    <span className="text-xs font-mono-tech uppercase tracking-wider text-[#92400E] font-bold bg-[#FEF3C7] border border-[#F59E0B]/40 px-3 py-1 rounded-full">
                       Specialist Service Category
                     </span>
                   </div>
@@ -1433,7 +1435,7 @@ export function App() {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start mb-16">
                 <div className="lg:col-span-8">
                   <div className="flex flex-wrap items-center gap-3 mb-3">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#B45309] bg-blue-950/60 border border-blue-900/60 px-2.5 py-1 rounded-full font-semibold">{activeProject.sector}</span>
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#92400E] bg-[#FEF3C7] border border-[#F59E0B]/40 px-2.5 py-1 rounded-full font-semibold">{activeProject.sector}</span>
                     <span className="text-xs text-slate-600">|</span>
                     <span className="text-xs text-[#3F3F46] font-semibold font-mono">{activeProject.location}</span>
                   </div>
@@ -1583,7 +1585,7 @@ export function App() {
                     <span className="text-xs bg-emerald-950/80 text-emerald-400 border border-emerald-800/80 px-3.5 py-1.5 rounded-full font-bold font-mono">
                       Membership No.: {COMPANY_PROFILE.accreditations.chasMembershipNo}
                     </span>
-                    <span className="text-xs bg-blue-950/80 text-[#B45309] border border-blue-900/80 px-3.5 py-1.5 rounded-full font-bold font-mono">
+                    <span className="text-xs bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/40 px-3.5 py-1.5 rounded-full font-bold font-mono">
                       SSIP Approved [CDM]
                     </span>
                     <span className="text-xs bg-[#FAF7F2] text-[#3F3F46] border border-[#E5DEC9] px-3.5 py-1.5 rounded-full font-semibold font-mono">
