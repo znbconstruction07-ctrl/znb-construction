@@ -83,12 +83,12 @@ export const COMPANY_PROFILE = {
     mobile: '07733113812',
     emails: [
       {
-        address: 'info@znbconstruction.co.uk',
+        address: 'enquiries@znbconstruction.co.uk',
         label: 'Commercial & Tender Enquiries',
         verified: true,
       },
     ],
-    primaryEmail: 'info@znbconstruction.co.uk',
+    primaryEmail: 'enquiries@znbconstruction.co.uk',
     address: {
       line1: '32 Mersey Bank Avenue',
       city: 'Manchester',
