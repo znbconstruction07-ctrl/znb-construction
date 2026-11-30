@@ -218,7 +218,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     fullDescription:
       'ZNB provides highly experienced steel fixers for all structural concrete elements. We maintain strict compliance with structural bending schedules, cover spacer requirements, lap lengths, and tying integrity, ensuring seamless inspection sign-off by structural clerks of works across complex civil and multi-storey builds.',
     iconName: 'Wrench',
-    heroImage: '/assets/page_12_asset_3.jpg',
+    heroImage: '/assets/steel-fixing-rebar.jpg',
     galleryImages: [
       '/assets/installation-3.jpg',
       '/assets/page_5_asset_1.jpg',
