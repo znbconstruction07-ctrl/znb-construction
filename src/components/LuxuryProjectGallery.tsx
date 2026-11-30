@@ -89,7 +89,7 @@ export const LuxuryProjectGallery: React.FC<{ onSelectProject: (id: string) => v
                   <span>{project.location}</span>
                 </div>
 
-                <h4 className="text-lg font-bold text-[#18181B] group-hover:text-[#B45309] transition line-clamp-1 mb-2">
+                <h4 className="text-lg font-bold text-[#18181B] group-hover:text-[#B45309] transition mb-2">
                   {project.title}
                 </h4>
 

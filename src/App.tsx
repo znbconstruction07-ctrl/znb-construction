@@ -2188,7 +2188,7 @@ export function App() {
                     ) : (
                       <form onSubmit={handleQuoteSubmit} className="space-y-4">
                         {quoteErrorMsg && (
-                          <div className="p-4 rounded-xl bg-red-950/60 border border-red-800/80 text-red-300 text-xs flex items-center gap-2">
+                          <div className="p-4 rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B] text-xs flex items-center gap-2">
                             <AlertCircle className="w-4 h-4 shrink-0" />
                             <span>{quoteErrorMsg}</span>
                           </div>
@@ -2427,7 +2427,7 @@ export function App() {
             <ul className="space-y-2.5">
               {SERVICES_DATA.map(s => (
                 <li key={s.id}>
-                  <button onClick={() => openService(s.slug)} className="hover:text-white transition text-left text-[#3F3F46] text-xs sm:text-sm cursor-pointer font-medium">
+                  <button onClick={() => openService(s.slug)} className="hover:text-[#B45309] transition text-left text-[#3F3F46] text-xs sm:text-sm cursor-pointer font-medium">
                     {s.title}
                   </button>
                 </li>
@@ -2439,12 +2439,12 @@ export function App() {
           <div>
             <h4 className="text-[#18181B] font-extrabold text-sm uppercase tracking-wider mb-4 border-b border-[#D6CCB8] pb-2">Navigation</h4>
             <ul className="space-y-2.5">
-              <li><button onClick={() => navigateTo('about', '/about')} className="hover:text-white transition text-[#3F3F46] text-xs sm:text-sm cursor-pointer font-medium">About Us</button></li>
-              <li><button onClick={() => navigateTo('team', '/team')} className="hover:text-white transition text-[#3F3F46] text-xs sm:text-sm cursor-pointer font-medium">Our Management Team</button></li>
-              <li><button onClick={() => navigateTo('projects', '/projects')} className="hover:text-white transition text-[#3F3F46] text-xs sm:text-sm cursor-pointer font-medium">Case Studies Archive</button></li>
-              <li><button onClick={() => navigateTo('health-safety', '/health-and-safety')} className="hover:text-white transition text-[#3F3F46] text-xs sm:text-sm cursor-pointer font-medium">Health & Safety</button></li>
-              <li><button onClick={() => navigateTo('careers', '/careers')} className="hover:text-white transition text-[#3F3F46] text-xs sm:text-sm cursor-pointer font-medium">Careers & Operatives</button></li>
-              <li><button onClick={() => navigateTo('contact', '/contact')} className="hover:text-white transition text-[#3F3F46] text-xs sm:text-sm cursor-pointer font-medium">Contact & Quotations</button></li>
+              <li><button onClick={() => navigateTo('about', '/about')} className="hover:text-[#B45309] transition text-[#3F3F46] text-xs sm:text-sm cursor-pointer font-medium">About Us</button></li>
+              <li><button onClick={() => navigateTo('team', '/team')} className="hover:text-[#B45309] transition text-[#3F3F46] text-xs sm:text-sm cursor-pointer font-medium">Our Management Team</button></li>
+              <li><button onClick={() => navigateTo('projects', '/projects')} className="hover:text-[#B45309] transition text-[#3F3F46] text-xs sm:text-sm cursor-pointer font-medium">Case Studies Archive</button></li>
+              <li><button onClick={() => navigateTo('health-safety', '/health-and-safety')} className="hover:text-[#B45309] transition text-[#3F3F46] text-xs sm:text-sm cursor-pointer font-medium">Health & Safety</button></li>
+              <li><button onClick={() => navigateTo('careers', '/careers')} className="hover:text-[#B45309] transition text-[#3F3F46] text-xs sm:text-sm cursor-pointer font-medium">Careers & Operatives</button></li>
+              <li><button onClick={() => navigateTo('contact', '/contact')} className="hover:text-[#B45309] transition text-[#3F3F46] text-xs sm:text-sm cursor-pointer font-medium">Contact & Quotations</button></li>
             </ul>
           </div>
 
@@ -2472,16 +2472,16 @@ export function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 border-t border-[#D6CCB8] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#645E55]">
           <p>© {new Date().getFullYear()} ZNB Construction Ltd. All rights reserved. Registered in England & Wales.</p>
           <div className="flex items-center gap-6">
-            <a href={COMPANY_PROFILE.contact.linkedin} target="_blank" rel="noreferrer" className="hover:text-white font-medium">
+            <a href={COMPANY_PROFILE.contact.linkedin} target="_blank" rel="noreferrer" className="hover:text-[#B45309] font-medium">
               LinkedIn
             </a>
-            <button onClick={() => navigateTo('health-safety', '/health-and-safety')} className="hover:text-white cursor-pointer font-medium">
+            <button onClick={() => navigateTo('health-safety', '/health-and-safety')} className="hover:text-[#B45309] cursor-pointer font-medium">
               HSE Compliance
             </button>
-            <button onClick={() => navigateTo('privacy-policy', '/privacy-policy')} className="hover:text-white cursor-pointer font-medium">
+            <button onClick={() => navigateTo('privacy-policy', '/privacy-policy')} className="hover:text-[#B45309] cursor-pointer font-medium">
               Privacy Policy
             </button>
-            <button onClick={() => navigateTo('cookie-policy', '/cookie-policy')} className="hover:text-white cursor-pointer font-medium">
+            <button onClick={() => navigateTo('cookie-policy', '/cookie-policy')} className="hover:text-[#B45309] cursor-pointer font-medium">
               Cookie Policy
             </button>
           </div>
