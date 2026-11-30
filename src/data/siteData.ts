@@ -120,7 +120,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     fullDescription:
       'ZNB Construction Ltd operates as a principal specialist contractor undertaking full slipform packages for complex multi-storey residential towers, commercial cores, and major infrastructure across the United Kingdom.\n\nWe coordinate the complete vertical climbing operation under strict engineering supervision: from pre-construction methodology and hydraulic rig design through ground-level assembly, reinforcement fixing, continuous 24-hour concrete pouring and compaction, laser verticality alignment, and controlled crane-assisted dismantling. Our turnkey capability guarantees seamless core progression ahead of programme.',
     iconName: 'Building2',
-    heroImage: '/assets/watkin-road-wembley-1.jpg',
+    heroImage: '/assets/final-watkin-road-wembley.jpg',
     galleryImages: [
       '/assets/rockingham/01_Hero_Slipform_Progress.webp',
       '/assets/rockingham/05_Slipform_Climb.webp',
@@ -366,7 +366,7 @@ export const PROJECTS_DATA: CaseStudy[] = [
     status: 'Completed',
     value: '591 Vita Student Apartments across 19 Storeys',
     duration: 'Full RC Package (3 Cores & Slabs)',
-    heroImage: '/assets/india-street-glasgow.jpg',
+    heroImage: '/assets/final-india-street-glasgow.jpg',
     galleryImages: [
       '/assets/india-street-glasgow.jpg',
     ],
@@ -434,7 +434,7 @@ export const PROJECTS_DATA: CaseStudy[] = [
     sector: 'Student Accommodation & Rail Infrastructure',
     status: 'Completed',
     value: '24-Storey RC Core Package',
-    heroImage: '/assets/rockingham/10_Final_Core_and_Crane.webp',
+    heroImage: '/assets/final-rockingham-street.jpg',
     galleryImages: [
       '/assets/rockingham/01_Hero_Slipform_Progress.webp',
       '/assets/rockingham/02_Rig_Assembly.webp',
@@ -594,7 +594,7 @@ export const PROJECTS_DATA: CaseStudy[] = [
     location: 'Nottingham City Centre',
     sector: 'Student Living & Mixed-Use',
     status: 'Completed',
-    heroImage: '/assets/page_6_asset_2.jpg',
+    heroImage: '/assets/final-island-quarter.jpg',
     galleryImages: [
       '/assets/page_5_asset_1.jpg',
       '/assets/About-1.jpg',
@@ -619,7 +619,7 @@ export const PROJECTS_DATA: CaseStudy[] = [
     location: 'Croydon, Greater London',
     sector: 'Build-to-Rent (BTR) High-Rise Scheme',
     status: 'Completed',
-    heroImage: '/assets/page_7_asset_1.jpg',
+    heroImage: '/assets/page_1_asset_3.jpg',
     galleryImages: [
       '/assets/page_1_asset_3.jpg',
       '/assets/float-1.jpg',
@@ -645,7 +645,7 @@ export const PROJECTS_DATA: CaseStudy[] = [
     location: 'Manchester City Centre',
     sector: 'Landmark Mixed-Use Regeneration',
     status: 'Completed',
-    heroImage: '/assets/page_8_asset_1.jpg',
+    heroImage: '/assets/final-st-michaels.jpg',
     galleryImages: [
       '/assets/page_1_asset_2.jpg',
       '/assets/Installation-2.jpg',
@@ -671,7 +671,7 @@ export const PROJECTS_DATA: CaseStudy[] = [
     client: 'Tide Construction',
     sector: 'High-Rise Residential RC Frame',
     status: 'Completed',
-    heroImage: '/assets/page_8_asset_2.jpg',
+    heroImage: '/assets/final-stoke-on-trent.jpg',
     galleryImages: [
       '/assets/About-1.jpg',
       '/assets/installation-3.jpg',
@@ -721,7 +721,7 @@ export const PROJECTS_DATA: CaseStudy[] = [
     location: 'Lightbody Street, Liverpool',
     sector: 'Residential & Commercial Waterfront',
     status: 'Completed',
-    heroImage: '/assets/page_9_asset_3.jpg',
+    heroImage: '/assets/final-lightbody-street.jpg',
     galleryImages: [
       '/assets/page_9_asset_1.jpg',
       '/assets/About-2.jpg',
