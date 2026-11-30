@@ -736,7 +736,7 @@ export function App() {
                     <div>
                       <div className="relative h-64 overflow-hidden">
                         <img 
-                          src="/assets/page_1_asset_3.jpg" 
+                          src="/assets/watkin-road-wembley-1.jpg" 
                           alt="Full Slipform Packages" 
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
                         />
@@ -779,7 +779,7 @@ export function App() {
                     <div>
                       <div className="relative h-64 overflow-hidden">
                         <img 
-                          src="/assets/page_3_asset_1.jpg" 
+                          src="/assets/page_1_asset_3.jpg" 
                           alt="Reinforced Concrete Works" 
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
                         />

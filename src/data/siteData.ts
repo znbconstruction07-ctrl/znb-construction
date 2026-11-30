@@ -120,7 +120,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     fullDescription:
       'ZNB Construction Ltd operates as a principal specialist contractor undertaking full slipform packages for complex multi-storey residential towers, commercial cores, and major infrastructure across the United Kingdom.\n\nWe coordinate the complete vertical climbing operation under strict engineering supervision: from pre-construction methodology and hydraulic rig design through ground-level assembly, reinforcement fixing, continuous 24-hour concrete pouring and compaction, laser verticality alignment, and controlled crane-assisted dismantling. Our turnkey capability guarantees seamless core progression ahead of programme.',
     iconName: 'Building2',
-    heroImage: '/assets/page_1_asset_3.jpg',
+    heroImage: '/assets/watkin-road-wembley-1.jpg',
     galleryImages: [
       '/assets/rockingham/01_Hero_Slipform_Progress.webp',
       '/assets/rockingham/05_Slipform_Climb.webp',
@@ -160,7 +160,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     fullDescription:
       'ZNB Construction delivers complete reinforced concrete frames engineered to demanding architectural tolerances. We manage the complete cycle of structural works — integrating proprietary formwork systems, dense steel reinforcement cages, high-specification concrete pumping, and post-tensioning installations to maintain strict multi-storey construction programmes.',
     iconName: 'Layers',
-    heroImage: '/assets/page_3_asset_1.jpg',
+    heroImage: '/assets/page_1_asset_3.jpg',
     galleryImages: [
       '/assets/Installation-2.jpg',
       '/assets/page_5_asset_1.jpg',
@@ -305,7 +305,7 @@ export const SERVICES_DATA: ServiceItem[] = [
     fullDescription:
       'Unforeseen issues during concrete installation — such as misjudged mixes, honeycombing, grout loss, or premature setting — require immediate, specialist intervention. Because concrete hardens rapidly, timely remedial action prevents costly structural condemnations.\n\nZNB provides rapid-response teams equipped with structural mortars, polymer-modified fairing coats, and surface grinding equipment to make good imperfections, salvage threatened pours, and restore structural and aesthetic compliance.',
     iconName: 'AlertTriangle',
-    heroImage: '/assets/response-1.jpg',
+    heroImage: '/assets/concrete-repairs.jpg',
     galleryImages: [
       '/assets/response-3.jpg',
       '/assets/response.jpg',
