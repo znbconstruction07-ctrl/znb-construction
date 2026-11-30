@@ -1140,7 +1140,7 @@ export function App() {
               </div>
 
               {/* Direct Link to Leadership Team under About */}
-              <div className="bg-[#FAF7F2] text-white p-8 sm:p-10 rounded-2xl border border-[#E5DEC9] flex flex-col md:flex-row items-center justify-between gap-6 mb-16 shadow-xl">
+              <div className="bg-[#FAF7F2] text-[#18181B] p-8 sm:p-10 rounded-2xl border border-[#E5DEC9] flex flex-col md:flex-row items-center justify-between gap-6 mb-16 shadow-xl">
                 <div>
                   <span className="text-xs font-mono-tech uppercase text-[#B45309] font-bold tracking-wider block mb-1">Company Leadership</span>
                   <h3 className="text-2xl font-extrabold text-[#18181B] uppercase">Meet Our Management Team</h3>
@@ -1976,6 +1976,19 @@ export function App() {
                       >
                         Apply for this Trade <ArrowRight className="w-3.5 h-3.5" />
                       </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (job.id === 'concrete-finishers') setCareerTrade('Concrete Finisher / Power Float');
+                          else if (job.id === 'steel-fixers') setCareerTrade('Steel Fixer (Reinforcement)');
+                          else if (job.id === 'shuttering-carpenters') setCareerTrade('Shuttering Carpenter (Formwork)');
+                          document.getElementById('operative-registration-form')?.scrollIntoView({ behavior: 'smooth' });
+                        }}
+                        className="w-full py-2.5 px-4 rounded-lg bg-[#FAF7F2] hover:bg-[#B45309] text-[#18181B] hover:text-white border border-[#E5DEC9] hover:border-[#B45309] text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-1.5 cursor-pointer"
+                      >
+                        Apply for this Trade <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
                     </div>
                   ))}
                 </div>
@@ -2089,7 +2102,7 @@ export function App() {
                           <strong className="text-[#645E55] block text-xs uppercase tracking-wider font-mono">Direct Mobile:</strong>
                           <a 
                             href={`tel:${COMPANY_PROFILE.contact.mobile.replace(/\s+/g, '')}`} 
-                            className="hover:text-[#B45309] font-bold text-base text-white inline-block font-mono"
+                            className="hover:text-[#B45309] font-bold text-base text-[#18181B] inline-block font-mono"
                           >
                             {COMPANY_PROFILE.contact.mobile}
                           </a>
@@ -2356,7 +2369,7 @@ export function App() {
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
               <h1 className="text-[#18181B] mb-6">Cookie Policy</h1>
               <div className="rounded-2xl bg-[#FFFFFF] p-8 border border-[#E5DEC9] space-y-4 text-sm text-[#3F3F46] leading-relaxed shadow-xl">
-                <p><strong className="text-white">Last Updated: November 2026</strong></p>
+                <p><strong className="text-[#18181B]">Last Updated: November 2026</strong></p>
                 <p>
                   This Cookie Policy explains how ZNB Construction Ltd uses cookies and similar technologies on znbconstruction.co.uk.
                 </p>
