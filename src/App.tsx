@@ -1686,17 +1686,88 @@ export function App() {
 
         {/* VIEW: CAREERS (FUNCTIONAL ENDPOINT INTEGRATION) */}
         {currentRoute === 'careers' && (
-          <div className="py-20 sm:py-24 bg-[#FAF7F2] text-[#18181B]">
+          <div id="careers-page-top" className="py-20 sm:py-24 bg-[#FAF7F2] text-[#18181B]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="max-w-3xl mx-auto mb-16 text-center">
-                <span className="inline-block text-[11px] font-mono uppercase tracking-wider text-[#B45309] font-semibold mb-3">Work With ZNB</span>
-                <h1 className="text-[#18181B] mb-4">Careers & Operatives</h1>
-                <p className="text-base sm:text-lg text-[#3F3F46]">
-                  Join our nationwide concrete and slipform teams. We are continuously recruiting skilled trade operatives for active UK packages.
+              {/* Hero Header */}
+              <div className="max-w-3xl mx-auto mb-14 text-center">
+                <span className="inline-block text-[11px] font-mono uppercase tracking-wider text-[#B45309] font-bold mb-3">Work With ZNB Construction Ltd</span>
+                <h1 className="text-3xl sm:text-5xl font-extrabold text-[#18181B] mb-4 uppercase tracking-tight">Careers & Site Operatives</h1>
+                <p className="text-base sm:text-lg text-[#3F3F46] leading-relaxed">
+                  Join our nationwide concrete and vertical slipform teams. Since 2013, we have built a reputation for retaining the UK’s best shuttering carpenters, steel fixers, concrete finishers, and site supervisors on landmark Tier-1 projects.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start mb-20">
+              {/* Why Work With ZNB — 4 Key Pillars */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-14">
+                <div className="bg-[#FFFFFF] p-6 rounded-2xl border border-[#E2D9C8] shadow-sm">
+                  <div className="w-10 h-10 rounded-xl bg-[#FEF3C7] border border-[#F59E0B]/40 flex items-center justify-center text-[#B45309] mb-4">
+                    <MapPin className="w-5 h-5" />
+                  </div>
+                  <h4 className="text-sm font-extrabold text-[#18181B] uppercase mb-1.5">Nationwide UK Sites</h4>
+                  <p className="text-xs text-[#3F3F46] leading-relaxed">
+                    Long-term continuity across active high-rise slipform and RC frame packages in London, Manchester, Birmingham, Liverpool, and Glasgow.
+                  </p>
+                </div>
+
+                <div className="bg-[#FFFFFF] p-6 rounded-2xl border border-[#E2D9C8] shadow-sm">
+                  <div className="w-10 h-10 rounded-xl bg-[#FEF3C7] border border-[#F59E0B]/40 flex items-center justify-center text-[#B45309] mb-4">
+                    <Clock className="w-5 h-5" />
+                  </div>
+                  <h4 className="text-sm font-extrabold text-[#18181B] uppercase mb-1.5">Prompt Weekly Pay</h4>
+                  <p className="text-xs text-[#3F3F46] leading-relaxed">
+                    Competitive day rates and structured price-work packages with reliable weekly CIS & PAYE payment runs every Friday.
+                  </p>
+                </div>
+
+                <div className="bg-[#FFFFFF] p-6 rounded-2xl border border-[#E2D9C8] shadow-sm">
+                  <div className="w-10 h-10 rounded-xl bg-[#FEF3C7] border border-[#F59E0B]/40 flex items-center justify-center text-[#B45309] mb-4">
+                    <ShieldCheck className="w-5 h-5" />
+                  </div>
+                  <h4 className="text-sm font-extrabold text-[#18181B] uppercase mb-1.5">Safety-First Culture</h4>
+                  <p className="text-xs text-[#3F3F46] leading-relaxed">
+                    CHAS SSIP accredited sites, full PPE & safety briefings, and experienced site supervisors who prioritise operative welfare.
+                  </p>
+                </div>
+
+                <div className="bg-[#FFFFFF] p-6 rounded-2xl border border-[#E2D9C8] shadow-sm">
+                  <div className="w-10 h-10 rounded-xl bg-[#FEF3C7] border border-[#F59E0B]/40 flex items-center justify-center text-[#B45309] mb-4">
+                    <HardHat className="w-5 h-5" />
+                  </div>
+                  <h4 className="text-sm font-extrabold text-[#18181B] uppercase mb-1.5">Training & Progression</h4>
+                  <p className="text-xs text-[#3F3F46] leading-relaxed">
+                    Ongoing support for NVQ Level 2/3 trade qualifications, SSSTS/SMSTS supervisor tickets, and CPCS/NPORS plant certification.
+                  </p>
+                </div>
+              </div>
+
+              {/* Editorial Workforce Banner */}
+              <div className="rounded-2xl bg-[#FFFFFF] border border-[#E2D9C8] overflow-hidden shadow-md mb-16 grid grid-cols-1 lg:grid-cols-12 items-center">
+                <div className="lg:col-span-5 h-64 lg:h-full min-h-[260px] bg-[#F2ECE1]">
+                  <img
+                    src="/assets/site-operative.jpg"
+                    alt="ZNB Site Operatives on Commercial Concrete Pour"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="lg:col-span-7 p-8 sm:p-10 space-y-4">
+                  <span className="inline-block text-[11px] font-mono uppercase tracking-wider text-[#B45309] font-bold">
+                    Family-Run Values • Tier-1 Standards
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-extrabold text-[#18181B] uppercase tracking-tight">
+                    Built on Mutual Respect & Craftsmanship
+                  </h2>
+                  <p className="text-sm text-[#3F3F46] leading-relaxed">
+                    Whether you are an individual CSCS-carded operative or an experienced concrete gang looking for steady programme work, ZNB offers direct engagement without agency layers. Our Manchester resourcing team coordinates mobilisations, site inductions, and accommodation support where required for travelling gangs.
+                  </p>
+                  <div className="flex flex-wrap gap-3 pt-2 text-xs font-mono">
+                    <span className="px-3 py-1.5 rounded-lg bg-[#FAF7F2] border border-[#E5DEC9] text-[#18181B] font-semibold">100% CSCS-Carded Workforce</span>
+                    <span className="px-3 py-1.5 rounded-lg bg-[#FAF7F2] border border-[#E5DEC9] text-[#18181B] font-semibold">Direct CIS / PAYE Engagement</span>
+                    <span className="px-3 py-1.5 rounded-lg bg-[#FAF7F2] border border-[#E5DEC9] text-[#18181B] font-semibold">Individual Operatives & Gangs Welcome</span>
+                  </div>
+                </div>
+              </div>
+
+              <div id="operative-registration-form" className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start mb-16">
                 {/* Operative Registration Form */}
                 <div className="lg:col-span-7">
                   <div className="rounded-2xl bg-[#FFFFFF] p-8 sm:p-10 border border-[#E5DEC9] shadow-xl">
@@ -1731,7 +1802,7 @@ export function App() {
                     ) : (
                       <form onSubmit={handleCareerSubmit} className="space-y-4">
                         {careerErrorMsg && (
-                          <div className="p-4 rounded-xl bg-red-950/60 border border-red-800/80 text-red-300 text-xs flex items-center gap-2">
+                          <div className="p-4 rounded-xl bg-[#FEF2F2] border border-[#FECACA] text-[#991B1B] text-xs flex items-center gap-2">
                             <AlertCircle className="w-4 h-4 shrink-0" />
                             <span>{careerErrorMsg}</span>
                           </div>
@@ -1746,7 +1817,7 @@ export function App() {
                               value={careerFullName}
                               onChange={(e) => setCareerFullName(e.target.value)}
                               placeholder="e.g. John Davies" 
-                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm text-[#18181B] placeholder-[#645E55] focus:border-[#B45309] focus:bg-[#FAF7F2] focus:outline-none" 
+                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm placeholder-[#645E55] focus:border-[#B45309] focus:bg-[#FAF7F2] focus:outline-none" 
                             />
                           </div>
                           <div>
@@ -1757,7 +1828,7 @@ export function App() {
                               value={careerPhone}
                               onChange={(e) => setCareerPhone(e.target.value)}
                               placeholder="07..." 
-                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm text-[#18181B] placeholder-[#645E55] focus:border-[#B45309] focus:bg-[#FAF7F2] focus:outline-none" 
+                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm placeholder-[#645E55] focus:border-[#B45309] focus:bg-[#FAF7F2] focus:outline-none" 
                             />
                           </div>
                         </div>
@@ -1771,7 +1842,7 @@ export function App() {
                               value={careerEmail}
                               onChange={(e) => setCareerEmail(e.target.value)}
                               placeholder="john@example.co.uk" 
-                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm text-[#18181B] placeholder-[#645E55] focus:border-[#B45309] focus:bg-[#FAF7F2] focus:outline-none" 
+                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm placeholder-[#645E55] focus:border-[#B45309] focus:bg-[#FAF7F2] focus:outline-none" 
                             />
                           </div>
                           <div>
@@ -1779,7 +1850,7 @@ export function App() {
                             <select 
                               value={careerTrade}
                               onChange={(e) => setCareerTrade(e.target.value)}
-                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm text-[#18181B] focus:border-[#B45309] focus:bg-[#FAF7F2] focus:outline-none"
+                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm focus:border-[#B45309] focus:bg-[#FAF7F2] focus:outline-none"
                             >
                               <option>Concrete Finisher / Power Float</option>
                               <option>Steel Fixer (Reinforcement)</option>
@@ -1797,7 +1868,7 @@ export function App() {
                             <select 
                               value={careerCscs}
                               onChange={(e) => setCareerCscs(e.target.value)}
-                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm text-[#18181B] focus:border-[#B45309] focus:bg-[#FAF7F2] focus:outline-none"
+                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm focus:border-[#B45309] focus:bg-[#FAF7F2] focus:outline-none"
                             >
                               <option>CSCS Blue / Skilled Worker</option>
                               <option>CSCS Gold / Supervisor</option>
@@ -1812,7 +1883,7 @@ export function App() {
                               value={careerExperience}
                               onChange={(e) => setCareerExperience(e.target.value)}
                               placeholder="e.g. 5 Years on commercial slabs" 
-                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm text-[#18181B] placeholder-[#645E55] focus:border-[#B45309] focus:bg-[#FAF7F2] focus:outline-none" 
+                              className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm placeholder-[#645E55] focus:border-[#B45309] focus:bg-[#FAF7F2] focus:outline-none" 
                             />
                           </div>
                         </div>
@@ -1823,7 +1894,7 @@ export function App() {
                             type="file" 
                             onChange={(e) => handleFileUpload(e, 'career')}
                             accept=".pdf,.doc,.docx"
-                            className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-2.5 text-xs text-[#3F3F46] file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#B45309] file:text-white hover:file:bg-[#2563eb]" 
+                            className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-2.5 text-xs file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#B45309] file:text-white hover:file:bg-[#92400E]" 
                           />
                           {careerFile && (
                             <span className="block text-[11px] text-[#065F46] font-semibold mt-1 font-mono">
@@ -1839,7 +1910,7 @@ export function App() {
                             value={careerMessage}
                             onChange={(e) => setCareerMessage(e.target.value)}
                             placeholder="Tell us your location, notice period, transport, and recent projects..." 
-                            className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm text-[#18181B] placeholder-[#645E55] focus:border-[#B45309] focus:bg-[#FAF7F2] focus:outline-none" 
+                            className="w-full bg-[#FFFFFF] border border-[#E5DEC9] text-[#18181B] rounded-xl p-3 text-sm placeholder-[#645E55] focus:border-[#B45309] focus:bg-[#FAF7F2] focus:outline-none" 
                           />
                         </div>
 
@@ -1857,14 +1928,16 @@ export function App() {
 
                 {/* Active Construction Trade Roles */}
                 <div className="lg:col-span-5 space-y-6">
-                  <span className="inline-block text-[11px] font-mono uppercase tracking-wider text-[#B45309] font-semibold mb-2">Active Trade Requirements</span>
-                  <h3 className="text-[#18181B] mb-4">Ongoing Workforce Needs</h3>
+                  <div>
+                    <span className="inline-block text-[11px] font-mono uppercase tracking-wider text-[#B45309] font-semibold mb-1">Active Trade Requirements</span>
+                    <h3 className="text-[#18181B]">Ongoing Workforce Needs</h3>
+                  </div>
 
                   {JOB_LISTINGS.map((job) => (
-                    <div key={job.id} className="rounded-2xl bg-[#FFFFFF] p-7 border border-[#E5DEC9] shadow-xl">
+                    <div key={job.id} className="rounded-2xl bg-[#FFFFFF] p-7 border border-[#E5DEC9] shadow-lg">
                       <div className="flex items-center justify-between gap-2 mb-2">
-                        <h4 className="text-[#18181B]">{job.title}</h4>
-                        <span className="text-[10px] bg-[#FAF7F2] text-[#3F3F46] border border-[#E5DEC9] px-2 py-0.5 rounded font-mono font-bold">
+                        <h4 className="text-[#18181B] font-bold">{job.title}</h4>
+                        <span className="text-[10px] bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/40 px-2 py-0.5 rounded font-mono font-bold shrink-0">
                           {job.employmentType}
                         </span>
                       </div>
@@ -1881,7 +1954,7 @@ export function App() {
                         </ul>
                       </div>
 
-                      <div className="text-xs text-[#3F3F46] space-y-1">
+                      <div className="text-xs text-[#3F3F46] space-y-1 mb-4">
                         <strong className="text-[#18181B] block font-mono">Key Responsibilities:</strong>
                         <ul className="list-disc pl-4 space-y-0.5 text-[#3F3F46]">
                           {job.responsibilities.slice(0, 3).map((resp, i) => (
@@ -1889,8 +1962,80 @@ export function App() {
                           ))}
                         </ul>
                       </div>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (job.id === 'concrete-finishers') setCareerTrade('Concrete Finisher / Power Float');
+                          else if (job.id === 'steel-fixers') setCareerTrade('Steel Fixer (Reinforcement)');
+                          else if (job.id === 'shuttering-carpenters') setCareerTrade('Shuttering Carpenter (Formwork)');
+                          document.getElementById('operative-registration-form')?.scrollIntoView({ behavior: 'smooth' });
+                        }}
+                        className="w-full py-2.5 px-4 rounded-lg bg-[#FAF7F2] hover:bg-[#B45309] text-[#18181B] hover:text-white border border-[#E5DEC9] hover:border-[#B45309] text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-1.5 cursor-pointer"
+                      >
+                        Apply for this Trade <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
                     </div>
                   ))}
+                </div>
+              </div>
+
+              {/* 3-Step Mobilisation Process */}
+              <div className="rounded-2xl bg-[#F2ECE1] border border-[#E5DEC9] p-8 sm:p-10 mb-12">
+                <div className="max-w-2xl mb-8">
+                  <span className="text-xs font-mono uppercase tracking-widest text-[#B45309] font-bold block mb-2">Fast-Track Mobilisation</span>
+                  <h3 className="text-2xl font-extrabold text-[#18181B] uppercase">How Our Site Recruitment Works</h3>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  <div className="bg-[#FFFFFF] p-6 rounded-xl border border-[#E2D9C8]">
+                    <span className="font-mono font-extrabold text-xl text-[#B45309] block mb-2">01</span>
+                    <h4 className="text-sm font-bold text-[#18181B] uppercase mb-1.5">Submit Your Details</h4>
+                    <p className="text-xs text-[#3F3F46] leading-relaxed">
+                      Complete the operative registration form with your primary trade, CSCS/CPCS card status, and current location.
+                    </p>
+                  </div>
+
+                  <div className="bg-[#FFFFFF] p-6 rounded-xl border border-[#E2D9C8]">
+                    <span className="font-mono font-extrabold text-xl text-[#B45309] block mb-2">02</span>
+                    <h4 className="text-sm font-bold text-[#18181B] uppercase mb-1.5">Vetting & Site Matching</h4>
+                    <p className="text-xs text-[#3F3F46] leading-relaxed">
+                      Our Manchester site resourcing coordinator reviews your credentials and matches you to active UK packages within 24–48 hours.
+                    </p>
+                  </div>
+
+                  <div className="bg-[#FFFFFF] p-6 rounded-xl border border-[#E2D9C8]">
+                    <span className="font-mono font-extrabold text-xl text-[#B45309] block mb-2">03</span>
+                    <h4 className="text-sm font-bold text-[#18181B] uppercase mb-1.5">Induction & Start On Site</h4>
+                    <p className="text-xs text-[#3F3F46] leading-relaxed">
+                      Receive confirmed start dates, RAMS briefing, and site induction details directly from our contracts management team.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Direct Resourcing Helpline */}
+              <div className="rounded-2xl bg-[#EDE5D5] border border-[#DFD5C0] p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div>
+                  <span className="text-xs font-mono uppercase tracking-widest text-[#B45309] font-bold block mb-1">Direct Workforce Enquiries</span>
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#18181B] uppercase">Available for Immediate Start?</h3>
+                  <p className="text-sm text-[#3F3F46] mt-1 max-w-xl">
+                    Call our Manchester office directly to speak with our site resourcing team about current slipform and RC frame starts.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-3 shrink-0">
+                  <a
+                    href={`tel:${COMPANY_PROFILE.contact.office.replace(/\s+/g, '')}`}
+                    className="bg-[#18181B] hover:bg-[#B45309] text-white font-bold py-3.5 px-6 rounded-lg text-xs uppercase tracking-wider flex items-center gap-2 transition shadow-sm"
+                  >
+                    <Phone className="w-4 h-4" /> Call {COMPANY_PROFILE.contact.office}
+                  </a>
+                  <a
+                    href={`mailto:${COMPANY_PROFILE.contact.primaryEmail}`}
+                    className="bg-[#FFFFFF] hover:bg-[#FAF7F2] text-[#18181B] border border-[#E2D9C8] font-bold py-3.5 px-6 rounded-lg text-xs uppercase tracking-wider flex items-center gap-2 transition"
+                  >
+                    <Mail className="w-4 h-4 text-[#B45309]" /> {COMPANY_PROFILE.contact.primaryEmail}
+                  </a>
                 </div>
               </div>
             </div>
