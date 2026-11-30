@@ -396,9 +396,9 @@ export const PROJECTS_DATA: CaseStudy[] = [
     location: 'Watkin Road, Wembley, London',
     client: 'HG Construction',
     sector: 'Student Living Schemes & High-Rise Commercial',
-    status: 'Current',
+    status: 'Completed',
     value: '609 Student Beds across 27 & 21 Storeys',
-    duration: 'Current Scheme',
+    duration: 'Completed Scheme',
     heroImage: '/assets/watkin-road-wembley-3.jpg',
     galleryImages: [
       '/assets/watkin-road-wembley-1.jpg',
@@ -644,7 +644,7 @@ export const PROJECTS_DATA: CaseStudy[] = [
     title: 'St Michael’s, Manchester City Centre',
     location: 'Manchester City Centre',
     sector: 'Landmark Mixed-Use Regeneration',
-    status: 'Current',
+    status: 'Completed',
     heroImage: '/assets/page_8_asset_1.jpg',
     galleryImages: [
       '/assets/page_1_asset_2.jpg',
@@ -670,7 +670,7 @@ export const PROJECTS_DATA: CaseStudy[] = [
     location: 'Stoke-on-Trent, Staffordshire',
     client: 'Tide Construction',
     sector: 'High-Rise Residential RC Frame',
-    status: 'Current',
+    status: 'Completed',
     heroImage: '/assets/page_8_asset_2.jpg',
     galleryImages: [
       '/assets/About-1.jpg',
@@ -720,7 +720,7 @@ export const PROJECTS_DATA: CaseStudy[] = [
     title: 'Lightbody Street, Liverpool',
     location: 'Lightbody Street, Liverpool',
     sector: 'Residential & Commercial Waterfront',
-    status: 'Current',
+    status: 'Completed',
     heroImage: '/assets/page_9_asset_3.jpg',
     galleryImages: [
       '/assets/page_9_asset_1.jpg',
