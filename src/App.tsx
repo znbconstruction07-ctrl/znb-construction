@@ -496,7 +496,7 @@ export function App() {
               onClick={() => navigateTo('contact', '/contact')}
               className="hidden sm:inline-flex items-center justify-center bg-[#B45309] hover:bg-[#92400E] text-white text-xs font-bold uppercase tracking-wider py-2.5 px-5 rounded-lg transition-all shadow-md cursor-pointer whitespace-nowrap"
             >
-              SEND US YOUR TENDER
+              SEND US YOUR ENQUIRY
             </button>
             <a 
               href={`tel:${COMPANY_PROFILE.contact.office.replace(/\s+/g, '')}`}
@@ -550,7 +550,7 @@ export function App() {
                 onClick={() => navigateTo('contact', '/contact')} 
                 className="w-full py-3.5 bg-[#B45309] hover:bg-[#92400E] text-white font-bold rounded-lg text-xs uppercase tracking-wider shadow-lg"
               >
-                SEND US YOUR TENDER
+                SEND US YOUR ENQUIRY
               </button>
               <button 
                 onClick={() => navigateTo('projects', '/projects')} 
@@ -609,7 +609,7 @@ export function App() {
                         onClick={() => navigateTo('contact', '/contact')}
                         className="w-full bg-[#18181B] hover:bg-[#B45309] text-white font-bold py-4 px-8 rounded-lg shadow-xl hover:shadow-[rgba(180,83,9,0.2)] transition-all duration-200 flex items-center justify-between uppercase tracking-wider text-xs xl:text-sm cursor-pointer"
                       >
-                        <span>SEND US YOUR TENDER</span>
+                        <span>SEND US YOUR ENQUIRY</span>
                         <ArrowRight className="w-4 h-4" />
                       </button>
 
@@ -651,7 +651,7 @@ export function App() {
                   onClick={() => navigateTo('contact', '/contact')}
                   className="w-full sm:flex-1 bg-[#18181B] hover:bg-[#B45309] text-white font-bold py-3.5 sm:py-4 px-6 rounded-lg shadow-xl transition-all duration-200 flex items-center justify-center gap-2 uppercase tracking-wider text-xs sm:text-sm cursor-pointer"
                 >
-                  <span>SEND US YOUR TENDER</span>
+                  <span>SEND US YOUR ENQUIRY</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
@@ -1030,7 +1030,7 @@ export function App() {
                         onClick={() => navigateTo('contact', '/contact')}
                         className="bg-[#FAF7F2] hover:bg-slate-800 text-[#18181B] hover:text-white border border-[#E5DEC9] font-bold py-4 px-8 rounded-lg transition-all duration-200 uppercase tracking-wider text-xs sm:text-sm cursor-pointer"
                       >
-                        SEND US YOUR TENDER
+                        SEND US YOUR ENQUIRY
                       </button>
                       <a 
                         href={`tel:${COMPANY_PROFILE.contact.office.replace(/\s+/g, '')}`} 
