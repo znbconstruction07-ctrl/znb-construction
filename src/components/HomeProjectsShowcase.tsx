@@ -228,24 +228,29 @@ export const HomeProjectsShowcase: React.FC<HomeProjectsShowcaseProps> = ({
                 onClick={() => onSelectProject(secondaryLead.id)}
                 className="lg:col-span-4 group relative bg-[#FFFFFF] border border-[#E2D9C8] hover:border-[#B45309] rounded-2xl overflow-hidden cursor-pointer shadow-lg transition-all duration-300 flex flex-col justify-between"
               >
-                {/* Photo Stack Header */}
-                <div className="relative h-64 overflow-hidden">
+                {/* Photo Stack Header — Full Uncropped View */}
+                <div className="relative h-72 overflow-hidden bg-[#F2ECE1] flex items-center justify-center">
+                  <img 
+                    src={secondaryLead.heroImage} 
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-30 pointer-events-none"
+                  />
                   <img 
                     src={secondaryLead.heroImage} 
                     alt={secondaryLead.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="relative z-10 w-full h-full object-contain p-2 group-hover:scale-[1.03] transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#FFFFFF] via-[#FFFFFF]/20 to-transparent" />
                   
-                  <div className="absolute top-4 left-4 bg-[#FFFFFF]/95 backdrop-blur border border-[#E5DEC9] px-3 py-1 rounded text-xs font-mono text-[#18181B] font-bold shadow-xs">
+                  <div className="absolute top-4 left-4 z-20 bg-[#FFFFFF]/95 backdrop-blur border border-[#E5DEC9] px-3 py-1 rounded text-xs font-mono text-[#18181B] font-bold shadow-xs">
                     {secondaryLead.location}
                   </div>
-                  <div className="absolute top-4 right-4 bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B] text-xs font-mono font-bold uppercase px-3 py-1 rounded">
+                  <div className="absolute top-4 right-4 z-20 bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B] text-xs font-mono font-bold uppercase px-3 py-1 rounded">
                     {secondaryLead.status} Scheme
                   </div>
 
                   {/* Thumbnail gallery pill */}
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between bg-[#FFFFFF]/95 backdrop-blur px-3 py-1.5 rounded-lg border border-[#E5DEC9] text-[11px] font-mono text-[#18181B] shadow-xs">
+                  <div className="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between bg-[#FFFFFF]/95 backdrop-blur px-3 py-1.5 rounded-lg border border-[#E5DEC9] text-[11px] font-mono text-[#18181B] shadow-xs">
                     <span>HG Construction Package</span>
                     <span className="text-[#B45309] font-bold">27 & 21 Storeys</span>
                   </div>
@@ -286,17 +291,22 @@ export const HomeProjectsShowcase: React.FC<HomeProjectsShowcaseProps> = ({
                 onClick={() => onSelectProject(tertiaryLead.id)}
                 className="group bg-[#FFFFFF] border border-[#E2D9C8] hover:border-[#B45309] rounded-2xl overflow-hidden cursor-pointer shadow-md transition-all duration-300 flex flex-col justify-between"
               >
-                <div className="relative h-56 overflow-hidden">
+                <div className="relative h-64 overflow-hidden bg-[#F2ECE1] flex items-center justify-center">
+                  <img 
+                    src={tertiaryLead.heroImage} 
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-30 pointer-events-none"
+                  />
                   <img 
                     src={tertiaryLead.heroImage} 
                     alt={tertiaryLead.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="relative z-10 w-full h-full object-contain p-2 group-hover:scale-[1.03] transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#FFFFFF] via-[#FFFFFF]/25 to-transparent" />
-                  <div className="absolute top-3 left-3 bg-[#FFFFFF]/95 backdrop-blur px-2.5 py-1 rounded text-[11px] font-mono text-[#18181B] border border-[#E5DEC9] font-bold shadow-xs">
+                  <div className="absolute top-3 left-3 z-20 bg-[#FFFFFF]/95 backdrop-blur px-2.5 py-1 rounded text-[11px] font-mono text-[#18181B] border border-[#E5DEC9] font-bold shadow-xs">
                     {tertiaryLead.location}
                   </div>
-                  <span className="absolute bottom-3 left-3 bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/50 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase shadow-xs">
+                  <span className="absolute bottom-3 left-3 z-20 bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/50 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase shadow-xs">
                     3 Cores • Watkin Jones Group
                   </span>
                 </div>
@@ -334,17 +344,22 @@ export const HomeProjectsShowcase: React.FC<HomeProjectsShowcaseProps> = ({
                 onClick={() => onSelectProject(quaternaryLead.id)}
                 className="group bg-[#FFFFFF] border border-[#E2D9C8] hover:border-[#B45309] rounded-2xl overflow-hidden cursor-pointer shadow-md transition-all duration-300 flex flex-col justify-between"
               >
-                <div className="relative h-56 overflow-hidden">
+                <div className="relative h-64 overflow-hidden bg-[#F2ECE1] flex items-center justify-center">
+                  <img 
+                    src={quaternaryLead.heroImage} 
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-30 pointer-events-none"
+                  />
                   <img 
                     src={quaternaryLead.heroImage} 
                     alt={quaternaryLead.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="relative z-10 w-full h-full object-contain p-2 group-hover:scale-[1.03] transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#FFFFFF] via-[#FFFFFF]/25 to-transparent" />
-                  <div className="absolute top-3 left-3 bg-[#FFFFFF]/95 backdrop-blur px-2.5 py-1 rounded text-[11px] font-mono text-[#18181B] border border-[#E5DEC9] font-bold shadow-xs">
+                  <div className="absolute top-3 left-3 z-20 bg-[#FFFFFF]/95 backdrop-blur px-2.5 py-1 rounded text-[11px] font-mono text-[#18181B] border border-[#E5DEC9] font-bold shadow-xs">
                     {quaternaryLead.location}
                   </div>
-                  <span className="absolute bottom-3 left-3 bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/50 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase shadow-xs">
+                  <span className="absolute bottom-3 left-3 z-20 bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/50 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase shadow-xs">
                     Twin Towers • Vermont
                   </span>
                 </div>
@@ -382,17 +397,22 @@ export const HomeProjectsShowcase: React.FC<HomeProjectsShowcaseProps> = ({
                 onClick={() => onSelectProject(quinaryLead.id)}
                 className="group bg-[#FFFFFF] border border-[#E2D9C8] hover:border-[#B45309] rounded-2xl overflow-hidden cursor-pointer shadow-md transition-all duration-300 flex flex-col justify-between"
               >
-                <div className="relative h-56 overflow-hidden">
+                <div className="relative h-64 overflow-hidden bg-[#F2ECE1] flex items-center justify-center">
+                  <img 
+                    src={quinaryLead.heroImage} 
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-30 pointer-events-none"
+                  />
                   <img 
                     src={quinaryLead.heroImage} 
                     alt={quinaryLead.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    className="relative z-10 w-full h-full object-contain p-2 group-hover:scale-[1.03] transition-transform duration-700"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#FFFFFF] via-[#FFFFFF]/25 to-transparent" />
-                  <div className="absolute top-3 left-3 bg-[#FFFFFF]/95 backdrop-blur px-2.5 py-1 rounded text-[11px] font-mono text-[#18181B] border border-[#E5DEC9] font-bold shadow-xs">
+                  <div className="absolute top-3 left-3 z-20 bg-[#FFFFFF]/95 backdrop-blur px-2.5 py-1 rounded text-[11px] font-mono text-[#18181B] border border-[#E5DEC9] font-bold shadow-xs">
                     {quinaryLead.location}
                   </div>
-                  <span className="absolute bottom-3 left-3 bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/50 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase shadow-xs">
+                  <span className="absolute bottom-3 left-3 z-20 bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]/50 px-2.5 py-0.5 rounded text-[10px] font-mono font-bold uppercase shadow-xs">
                     36,000 m³ Concrete • Laing O'Rourke
                   </span>
                 </div>
@@ -440,22 +460,27 @@ export const HomeProjectsShowcase: React.FC<HomeProjectsShowcaseProps> = ({
                 className="group bg-[#FFFFFF] border border-[#E2D9C8] hover:border-[#B45309] rounded-2xl overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1.5"
               >
                 <div>
-                  {/* Photo with Overlay Badge */}
-                  <div className="relative h-64 overflow-hidden bg-[#F2ECE1]">
+                  {/* Photo with Overlay Badge — Full Uncropped View */}
+                  <div className="relative h-72 overflow-hidden bg-[#F2ECE1] flex items-center justify-center">
+                    <img
+                      src={project.heroImage}
+                      alt=""
+                      aria-hidden="true"
+                      className="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-30 pointer-events-none"
+                    />
                     <img
                       src={project.heroImage}
                       alt={project.title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="relative z-10 w-full h-full object-contain p-2 transition-transform duration-700 group-hover:scale-[1.03]"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#FFFFFF] via-[#FFFFFF]/15 to-transparent" />
                     
-                    <div className="absolute top-4 left-4 flex flex-wrap gap-2">
+                    <div className="absolute top-4 left-4 z-20 flex flex-wrap gap-2">
                       <span className="bg-[#FFFFFF]/95 backdrop-blur px-2.5 py-1 rounded text-xs font-mono text-[#18181B] border border-[#E5DEC9] font-bold flex items-center gap-1 shadow-xs">
                         <MapPin className="w-3 h-3 text-[#B45309]" /> {project.location}
                       </span>
                     </div>
 
-                    <div className="absolute top-4 right-4">
+                    <div className="absolute top-4 right-4 z-20">
                       <span className={`text-[11px] font-mono font-bold uppercase px-2.5 py-1 rounded shadow-xs ${
                         project.status === 'Current'
                           ? 'bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]'
@@ -521,17 +546,22 @@ export const HomeProjectsShowcase: React.FC<HomeProjectsShowcaseProps> = ({
                   onClick={() => onSelectProject(project.id)}
                   className="min-w-[320px] sm:min-w-[420px] md:min-w-[460px] snap-start bg-[#FFFFFF] border border-[#E2D9C8] hover:border-[#B45309] rounded-2xl overflow-hidden cursor-pointer shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
                 >
-                  <div className="relative h-64 overflow-hidden bg-[#F2ECE1]">
+                  <div className="relative h-72 overflow-hidden bg-[#F2ECE1] flex items-center justify-center">
+                    <img
+                      src={project.heroImage}
+                      alt=""
+                      aria-hidden="true"
+                      className="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-30 pointer-events-none"
+                    />
                     <img
                       src={project.heroImage}
                       alt={project.title}
-                      className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                      className="relative z-10 w-full h-full object-contain p-2 transition-transform duration-700 hover:scale-[1.03]"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#FFFFFF] via-transparent to-transparent" />
-                    <div className="absolute top-4 left-4 bg-[#FFFFFF]/95 backdrop-blur px-3 py-1 rounded text-xs font-mono text-[#18181B] border border-[#E5DEC9] font-bold shadow-xs">
+                    <div className="absolute top-4 left-4 z-20 bg-[#FFFFFF]/95 backdrop-blur px-3 py-1 rounded text-xs font-mono text-[#18181B] border border-[#E5DEC9] font-bold shadow-xs">
                       {project.location}
                     </div>
-                    <div className={`absolute top-4 right-4 text-xs font-mono font-bold uppercase px-3 py-1 rounded shadow-xs ${
+                    <div className={`absolute top-4 right-4 z-20 text-xs font-mono font-bold uppercase px-3 py-1 rounded shadow-xs ${
                       project.status === 'Current' ? 'bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B]' : 'bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0]'
                     }`}>
                       {project.status}

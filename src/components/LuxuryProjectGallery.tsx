@@ -47,16 +47,22 @@ export const LuxuryProjectGallery: React.FC<{ onSelectProject: (id: string) => v
             onClick={() => onSelectProject(project.id)}
             className="group cursor-pointer flex flex-col bg-[#FFFFFF] border border-[#E2D9C8] hover:border-[#B45309]/50 rounded-2xl overflow-hidden transition-all duration-200 hover:-translate-y-1 shadow-[0_4px_16px_rgba(28,25,23,0.05)]"
           >
-            {/* Card Hero Image */}
-            <div className="relative h-56 overflow-hidden bg-[#F2ECE1]">
+            {/* Card Hero Image — Full Uncropped View */}
+            <div className="relative h-72 sm:h-80 overflow-hidden bg-[#F2ECE1] flex items-center justify-center">
+              {/* Soft ambient fill so portrait/landscape photos fit harmoniously without empty bars */}
+              <img 
+                src={project.heroImage} 
+                alt=""
+                aria-hidden="true"
+                className="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-30 pointer-events-none" 
+              />
               <img 
                 src={project.heroImage} 
                 alt={project.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition duration-500" 
+                className="relative z-10 w-full h-full object-contain p-2 group-hover:scale-[1.03] transition duration-500" 
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#18181B]/80 via-transparent to-transparent opacity-60" />
               
-              <div className="absolute top-3 left-3 flex gap-2">
+              <div className="absolute top-3 left-3 z-20 flex gap-2">
                 <span className={`px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-wide uppercase ${
                   project.status === 'Completed' 
                     ? 'bg-[#ECFDF5] text-[#065F46] border border-[#A7F3D0] shadow-xs' 
@@ -67,8 +73,10 @@ export const LuxuryProjectGallery: React.FC<{ onSelectProject: (id: string) => v
               </div>
 
               {project.client && (
-                <div className="absolute bottom-3 left-3 right-3 text-white">
-                  <span className="text-[11px] font-mono-tech text-slate-100 block truncate font-medium">{project.client}</span>
+                <div className="absolute bottom-3 left-3 z-20 max-w-[calc(100%-1.5rem)]">
+                  <span className="text-[11px] font-mono-tech text-[#18181B] bg-[#FFFFFF]/90 backdrop-blur-sm border border-[#E5DEC9] px-2.5 py-1 rounded-md block truncate font-semibold shadow-xs">
+                    {project.client}
+                  </span>
                 </div>
               )}
             </div>
