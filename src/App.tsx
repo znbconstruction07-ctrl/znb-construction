@@ -679,20 +679,6 @@ export function App() {
                 <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
                   {/* Accreditations & Credentials */}
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-6 w-full lg:w-auto shrink-0">
-                    <a 
-                      href={COMPANY_PROFILE.accreditations.chasCertPath} 
-                      target="_blank" 
-                      rel="noreferrer" 
-                      className="flex items-center gap-3 px-4 py-2.5 rounded-lg bg-[#FFFFFF] border border-[#E5DEC9] hover:border-[#B45309] transition group cursor-pointer shadow-xs"
-                      title="View Verified CHAS SSIP Certificate"
-                    >
-                      <ShieldCheck className="w-5 h-5 text-[#B45309] group-hover:scale-110 transition-transform" />
-                      <div>
-                        <span className="block text-xs font-bold text-[#18181B] uppercase tracking-wider">CHAS SSIP Approved</span>
-                        <span className="block text-[10px] text-[#645E55] font-mono-tech">Contractor [CDM] • Valid to 2027</span>
-                      </div>
-                    </a>
-
                     <div className="flex items-center gap-3 px-4 py-2.5 rounded-lg bg-[#FFFFFF] border border-[#E5DEC9] shadow-xs">
                       <span className="font-mono-tech font-extrabold text-[#B45309] text-sm">2013</span>
                       <div>
