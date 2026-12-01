@@ -5,6 +5,8 @@ import {
 } from 'lucide-react';
 import { PROJECTS_DATA } from '../data/siteData';
 import type { CaseStudy } from '../data/siteData';
+import { motion } from 'framer-motion';
+import { ARCHITECTURAL_EASE } from './ArchitecturalMotion';
 
 export const LuxuryProjectGallery: React.FC<{ onSelectProject: (id: string) => void }> = ({ onSelectProject }) => {
   const [activeFilter, setActiveFilter] = useState<'All' | 'Completed' | 'Current'>('All');
@@ -41,11 +43,16 @@ export const LuxuryProjectGallery: React.FC<{ onSelectProject: (id: string) => v
 
       {/* Grid of Architectural Project Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredProjects.map((project: CaseStudy) => (
-          <div 
+        {filteredProjects.map((project: CaseStudy, index: number) => (
+          <motion.div 
             key={project.id}
+            data-cursor="VIEW PROJECT"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.65, delay: Math.min(index * 0.06, 0.3), ease: ARCHITECTURAL_EASE }}
             onClick={() => onSelectProject(project.id)}
-            className="group cursor-pointer flex flex-col bg-[#FFFFFF] border border-[#E2D9C8] hover:border-[#B45309]/50 rounded-2xl overflow-hidden transition-all duration-200 hover:-translate-y-1 shadow-[0_4px_16px_rgba(28,25,23,0.05)]"
+            className="group cursor-pointer flex flex-col bg-[#FFFFFF] border border-[#E2D9C8] hover:border-[#B45309]/50 rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 shadow-[0_4px_16px_rgba(28,25,23,0.05)] hover:shadow-[0_16px_36px_rgba(28,25,23,0.09)]"
           >
             {/* Card Hero Image — Full Uncropped View */}
             <div className="relative h-72 sm:h-80 overflow-hidden bg-[#F2ECE1] flex items-center justify-center">
@@ -111,7 +118,7 @@ export const LuxuryProjectGallery: React.FC<{ onSelectProject: (id: string) => v
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         ))}
       </div>
     </div>

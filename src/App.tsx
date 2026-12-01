@@ -41,6 +41,16 @@ import { ConcreteVolumeCalculator } from './components/ConcreteVolumeCalculator'
 import { LuxuryProjectGallery } from './components/LuxuryProjectGallery';
 import { HomeProjectsShowcase } from './components/HomeProjectsShowcase';
 import { HeroProjectCardStack } from './components/HeroProjectCardStack';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  SmoothScrollProvider,
+  ScrollProgressIndicator,
+  ArchitecturalPreloader,
+  MaskedTextReveal,
+  ArchitecturalDivider,
+  MagneticCursor,
+  ARCHITECTURAL_EASE,
+} from './components/ArchitecturalMotion';
 
 export function App() {
   const [currentRoute, setCurrentRoute] = useState<string>('home');
@@ -378,7 +388,11 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#3F3F46] selection:bg-[#B45309] selection:text-white relative overflow-x-clip">
+    <SmoothScrollProvider>
+      <ScrollProgressIndicator />
+      <ArchitecturalPreloader />
+      <MagneticCursor />
+      <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#3F3F46] selection:bg-[#B45309] selection:text-white relative overflow-x-clip">
       {/* Dynamic Animated Canvas Grid Background */}
       <ConcreteGridBackground />
 
@@ -568,8 +582,16 @@ export function App() {
         )}
       </nav>
 
-      {/* Main Dynamic View Content */}
+      {/* Main Dynamic View Content with Architectural Route Transition */}
       <main className="flex-grow">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={`${currentRoute}-${selectedProjectSlug || ''}-${selectedServiceSlug || ''}`}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.45, ease: ARCHITECTURAL_EASE }}
+          >
         {/* VIEW: HOME — REDESIGNED ARCHITECTURAL & INDUSTRIAL CONCEPT */}
         {currentRoute === 'home' && (
           <div className="bg-[#FAF7F2] text-[#18181B]">
@@ -586,20 +608,26 @@ export function App() {
                 {/* Right side — approximately 40% width on solid charcoal/near-black background */}
                 <div className="w-[42%] xl:w-[40%] 2xl:w-[38%] bg-[#FAF7F2] border-l border-[#E5DEC9] flex flex-col justify-center px-10 xl:px-14 2xl:px-16 py-16 xl:py-20 z-20">
                   <div className="max-w-xl">
-                    {/* Eyebrow: Light blue small text on charcoal */}
-                    <span className="text-[#B45309] font-mono-tech text-xs xl:text-sm uppercase tracking-widest font-bold block mb-4">
-                      SLIPFORM & REINFORCED CONCRETE SPECIALISTS
-                    </span>
+                    {/* Eyebrow */}
+                    <MaskedTextReveal delay={0.05}>
+                      <span className="text-[#B45309] font-mono-tech text-xs xl:text-sm uppercase tracking-widest font-bold block mb-4">
+                        SLIPFORM & REINFORCED CONCRETE SPECIALISTS
+                      </span>
+                    </MaskedTextReveal>
 
                     {/* Main headline: Confident, architectural, minimal */}
-                    <h1 className="text-4xl xl:text-5xl 2xl:text-6xl font-extrabold text-[#18181B] tracking-tight leading-[1.08] mb-6 uppercase">
+                    <MaskedTextReveal delay={0.14} as="h1" className="text-4xl xl:text-5xl 2xl:text-6xl font-extrabold text-[#18181B] tracking-tight leading-[1.08] mb-6 uppercase">
                       From the core up.
-                    </h1>
+                    </MaskedTextReveal>
+
+                    <ArchitecturalDivider className="mb-6" />
 
                     {/* Supporting description */}
-                    <p className="text-[#3F3F46] text-sm xl:text-base 2xl:text-lg leading-relaxed mb-10 font-normal">
-                      Full slipform packages, reinforced concrete works, and concrete placing and finishing across the UK.
-                    </p>
+                    <MaskedTextReveal delay={0.22}>
+                      <p className="text-[#3F3F46] text-sm xl:text-base 2xl:text-lg leading-relaxed mb-10 font-normal">
+                        Full slipform packages, reinforced concrete works, and concrete placing and finishing across the UK.
+                      </p>
+                    </MaskedTextReveal>
 
                     {/* Vertically arranged action CTAs matching reference */}
                     <div className="flex flex-col gap-4 w-full max-w-md">
@@ -2389,6 +2417,8 @@ export function App() {
             </div>
           </div>
         )}
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       {/* Comprehensive Refined Footer */}
@@ -2488,6 +2518,7 @@ export function App() {
         </div>
       </footer>
     </div>
+    </SmoothScrollProvider>
   );
 }
 
