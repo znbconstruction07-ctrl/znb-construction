@@ -1797,7 +1797,7 @@ export function App() {
 
               <div id="operative-registration-form" className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start mb-16">
                 {/* Operative Registration Form */}
-                <div className="lg:col-span-7">
+                <div className="lg:col-span-7 lg:sticky lg:top-28">
                   <div className="rounded-2xl bg-[#FFFFFF] p-8 sm:p-10 border border-[#E5DEC9] shadow-xl">
                     <span className="inline-block text-[11px] font-mono uppercase tracking-wider text-[#B45309] font-semibold mb-2">Trade Operative Registration</span>
                     <h2 className="text-[#18181B] mb-2">Register for Site Operative Work</h2>
@@ -1998,19 +1998,6 @@ export function App() {
                           else if (job.id === 'steel-fixers') setCareerTrade('Steel Fixer (Reinforcement)');
                           else if (job.id === 'shuttering-carpenters') setCareerTrade('Shuttering Carpenter (Formwork)');
                           else if (job.id === 'construction-supervisor') setCareerTrade('Site Supervisor (SSSTS / SMSTS)');
-                          document.getElementById('operative-registration-form')?.scrollIntoView({ behavior: 'smooth' });
-                        }}
-                        className="w-full py-2.5 px-4 rounded-lg bg-[#FAF7F2] hover:bg-[#B45309] text-[#18181B] hover:text-white border border-[#E5DEC9] hover:border-[#B45309] text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-1.5 cursor-pointer"
-                      >
-                        Apply for this Trade <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          if (job.id === 'concrete-finishers') setCareerTrade('Concrete Finisher / Power Float');
-                          else if (job.id === 'steel-fixers') setCareerTrade('Steel Fixer (Reinforcement)');
-                          else if (job.id === 'shuttering-carpenters') setCareerTrade('Shuttering Carpenter (Formwork)');
                           document.getElementById('operative-registration-form')?.scrollIntoView({ behavior: 'smooth' });
                         }}
                         className="w-full py-2.5 px-4 rounded-lg bg-[#FAF7F2] hover:bg-[#B45309] text-[#18181B] hover:text-white border border-[#E5DEC9] hover:border-[#B45309] text-xs font-bold uppercase tracking-wider transition flex items-center justify-center gap-1.5 cursor-pointer"
