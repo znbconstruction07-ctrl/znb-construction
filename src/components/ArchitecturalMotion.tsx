@@ -102,26 +102,39 @@ export function ArchitecturalPreloader() {
           initial={{ y: 0 }}
           exit={{ y: '-100%' }}
           transition={{ duration: 0.75, ease: ARCHITECTURAL_EASE }}
-          className="fixed inset-0 z-[200] bg-[#18181B] text-[#FAF7F2] flex flex-col items-center justify-center overflow-hidden pointer-events-none"
+          className="fixed inset-0 z-[200] bg-[#FAF7F2] text-[#18181B] flex flex-col items-center justify-center overflow-hidden pointer-events-none"
           aria-hidden="true"
         >
           {/* Subtle architectural blueprint grid */}
           <div
-            className="absolute inset-0 opacity-[0.06]"
+            className="absolute inset-0 opacity-[0.045]"
             style={{
               backgroundImage:
-                'linear-gradient(to right, #FAF7F2 1px, transparent 1px), linear-gradient(to bottom, #FAF7F2 1px, transparent 1px)',
+                'linear-gradient(to right, #18181B 1px, transparent 1px), linear-gradient(to bottom, #18181B 1px, transparent 1px)',
               backgroundSize: '64px 64px',
             }}
           />
 
-          <div className="relative z-10 text-center px-6">
-            <div className="overflow-hidden mb-3">
+          <div className="relative z-10 text-center px-6 flex flex-col items-center">
+            <motion.div
+              initial={{ scale: 0.88, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.55, ease: ARCHITECTURAL_EASE }}
+              className="mb-5 p-2 bg-white rounded-2xl border-2 border-[#18181B] shadow-[0_12px_32px_rgba(24,24,27,0.12)]"
+            >
+              <img
+                src="/assets/znb-logo.jpg"
+                alt="ZNB Construction Ltd Logo"
+                className="h-20 sm:h-24 w-auto object-contain rounded-xl"
+              />
+            </motion.div>
+
+            <div className="overflow-hidden mb-2">
               <motion.p
                 initial={{ y: '100%' }}
                 animate={{ y: '0%' }}
-                transition={{ duration: 0.55, ease: ARCHITECTURAL_EASE }}
-                className="font-mono-tech text-[11px] uppercase tracking-[0.28em] text-[#D97706]"
+                transition={{ duration: 0.55, delay: 0.08, ease: ARCHITECTURAL_EASE }}
+                className="font-mono-tech text-[11px] uppercase tracking-[0.28em] text-[#B45309] font-bold"
               >
                 EST. 2013 • MANCHESTER • UNITED KINGDOM
               </motion.p>
@@ -130,8 +143,8 @@ export function ArchitecturalPreloader() {
               <motion.h1
                 initial={{ y: '100%' }}
                 animate={{ y: '0%' }}
-                transition={{ duration: 0.65, delay: 0.1, ease: ARCHITECTURAL_EASE }}
-                className="text-3xl sm:text-5xl font-black tracking-tight text-[#FAF7F2]"
+                transition={{ duration: 0.65, delay: 0.14, ease: ARCHITECTURAL_EASE }}
+                className="text-3xl sm:text-5xl font-black tracking-tight text-[#18181B]"
               >
                 ZNB CONSTRUCTION
               </motion.h1>
@@ -139,8 +152,8 @@ export function ArchitecturalPreloader() {
             <motion.div
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
-              transition={{ duration: 0.7, delay: 0.2, ease: ARCHITECTURAL_EASE }}
-              className="mt-5 h-[1px] w-48 mx-auto bg-gradient-to-r from-transparent via-[#B45309] to-transparent origin-center"
+              transition={{ duration: 0.7, delay: 0.22, ease: ARCHITECTURAL_EASE }}
+              className="mt-5 h-[2px] w-48 mx-auto bg-gradient-to-r from-transparent via-[#B45309] to-transparent origin-center"
             />
           </div>
         </motion.div>
