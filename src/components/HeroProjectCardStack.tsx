@@ -17,7 +17,7 @@ export const HeroProjectCardStack: React.FC<HeroProjectCardStackProps> = ({ onSe
   const heroProjects = [
     {
       ...PROJECTS_DATA.find(p => p.id === 'india-street-glasgow')!,
-      heroImage: '/assets/final-india-street-glasgow.jpg',
+      heroImage: '/assets/india-street-glasgow.jpg',
       badge: 'Watkin Jones Group',
       highlightScope: '3 Slipform Cores & RC Superstructure',
       statPrimary: '19 Storeys',
@@ -25,7 +25,7 @@ export const HeroProjectCardStack: React.FC<HeroProjectCardStackProps> = ({ onSe
     },
     {
       ...PROJECTS_DATA.find(p => p.id === 'rockingham-street-london')!,
-      heroImage: '/assets/final-rockingham-street.jpg',
+      heroImage: '/assets/rockingham/01_Hero_Slipform_Progress.webp',
       badge: 'Live Rail Infrastructure',
       highlightScope: '24-Storey Slipform Climb Cycle',
       statPrimary: '24 Storeys',
@@ -33,7 +33,7 @@ export const HeroProjectCardStack: React.FC<HeroProjectCardStackProps> = ({ onSe
     },
     {
       ...PROJECTS_DATA.find(p => p.id === 'watkin-road-wembley')!,
-      heroImage: '/assets/final-watkin-road-wembley.jpg',
+      heroImage: '/assets/watkin-road-wembley-1.jpg',
       badge: 'HG Construction',
       highlightScope: 'Twin High-Rise Slipform Towers',
       statPrimary: '27 & 21 Storeys',

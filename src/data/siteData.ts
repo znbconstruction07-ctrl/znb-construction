@@ -366,7 +366,7 @@ export const PROJECTS_DATA: CaseStudy[] = [
     status: 'Completed',
     value: '591 Vita Student Apartments across 19 Storeys',
     duration: 'Full RC Package (3 Cores & Slabs)',
-    heroImage: '/assets/final-india-street-glasgow.jpg',
+    heroImage: '/assets/india-street-glasgow.jpg',
     galleryImages: [
       '/assets/india-street-glasgow.jpg',
     ],
@@ -399,9 +399,9 @@ export const PROJECTS_DATA: CaseStudy[] = [
     status: 'Completed',
     value: '609 Student Beds across 27 & 21 Storeys',
     duration: 'Completed Scheme',
-    heroImage: '/assets/final-watkin-road-wembley.jpg',
+    heroImage: '/assets/watkin-road-wembley-1.jpg',
     galleryImages: [
-      '/assets/final-watkin-road-wembley.jpg',
+      '/assets/watkin-road-wembley-1.jpg',
       '/assets/watkin-road-wembley-2.jpg',
       '/assets/watkin-road-wembley-3.jpg',
       '/assets/watkin-road-wembley-4.jpg',
@@ -434,7 +434,7 @@ export const PROJECTS_DATA: CaseStudy[] = [
     sector: 'Student Accommodation & Rail Infrastructure',
     status: 'Completed',
     value: '24-Storey RC Core Package',
-    heroImage: '/assets/final-rockingham-street.jpg',
+    heroImage: '/assets/rockingham/01_Hero_Slipform_Progress.webp',
     galleryImages: [
       '/assets/rockingham/01_Hero_Slipform_Progress.webp',
       '/assets/rockingham/02_Rig_Assembly.webp',
@@ -594,7 +594,7 @@ export const PROJECTS_DATA: CaseStudy[] = [
     location: 'Nottingham City Centre',
     sector: 'Student Living & Mixed-Use',
     status: 'Completed',
-    heroImage: '/assets/final-island-quarter.jpg',
+    heroImage: '/assets/page_5_asset_1.jpg',
     galleryImages: [
       '/assets/page_5_asset_1.jpg',
       '/assets/About-1.jpg',
@@ -645,7 +645,7 @@ export const PROJECTS_DATA: CaseStudy[] = [
     location: 'Manchester City Centre',
     sector: 'Landmark Mixed-Use Regeneration',
     status: 'Completed',
-    heroImage: '/assets/final-st-michaels.jpg',
+    heroImage: '/assets/page_1_asset_2.jpg',
     galleryImages: [
       '/assets/page_1_asset_2.jpg',
       '/assets/Installation-2.jpg',
@@ -671,7 +671,7 @@ export const PROJECTS_DATA: CaseStudy[] = [
     client: 'Tide Construction',
     sector: 'High-Rise Residential RC Frame',
     status: 'Completed',
-    heroImage: '/assets/final-stoke-on-trent.jpg',
+    heroImage: '/assets/About-1.jpg',
     galleryImages: [
       '/assets/About-1.jpg',
       '/assets/installation-3.jpg',
@@ -721,7 +721,7 @@ export const PROJECTS_DATA: CaseStudy[] = [
     location: 'Lightbody Street, Liverpool',
     sector: 'Residential & Commercial Waterfront',
     status: 'Completed',
-    heroImage: '/assets/final-lightbody-street.jpg',
+    heroImage: '/assets/page_9_asset_1.jpg',
     galleryImages: [
       '/assets/page_9_asset_1.jpg',
       '/assets/About-2.jpg',
