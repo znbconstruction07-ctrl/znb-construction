@@ -804,7 +804,6 @@ export const CLIENT_LOGOS = [
   { name: 'Heyrod', image: '/assets/Layer-1-dark.png' },
   { name: 'Graham', image: '/assets/Layer-2-dark.png' },
   { name: 'Jennings', image: '/assets/Layer-3-dark.png' },
-  { name: 'J. Reddington', image: '/assets/Layer-4-dark.png' },
   { name: 'Morrisroe', image: '/assets/Layer-5-dark.png' },
   { name: 'Thames Formwork', image: '/assets/Layer-6-dark.png' },
   { name: 'MPB', image: '/assets/Layer-7-dark.png' },
