@@ -58,6 +58,16 @@ export function App() {
   const [selectedProjectSlug, setSelectedProjectSlug] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
+  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!lightboxImage) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxImage(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxImage]);
 
   // Quote form state
   const [quoteScopeMessage, setQuoteScopeMessage] = useState<string>('');
@@ -392,6 +402,37 @@ export function App() {
       <ScrollProgressIndicator />
       <ArchitecturalPreloader />
       <MagneticCursor />
+      <AnimatePresence>
+        {lightboxImage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
+            onClick={() => setLightboxImage(null)}
+            className="fixed inset-0 z-[250] bg-[#18181B]/92 backdrop-blur-md flex items-center justify-center p-4 sm:p-8 cursor-zoom-out"
+          >
+            <button
+              type="button"
+              onClick={() => setLightboxImage(null)}
+              aria-label="Close full-screen image"
+              className="absolute top-5 right-5 z-10 w-11 h-11 rounded-full bg-[#FAF7F2] text-[#18181B] hover:bg-[#B45309] hover:text-white flex items-center justify-center shadow-xl transition cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+            <motion.img
+              initial={{ scale: 0.94, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.94, opacity: 0 }}
+              transition={{ duration: 0.3, ease: ARCHITECTURAL_EASE }}
+              src={lightboxImage}
+              alt="Full-screen project photograph"
+              onClick={(e) => e.stopPropagation()}
+              className="max-w-full max-h-[90vh] w-auto h-auto object-contain rounded-xl shadow-2xl border border-[#E5DEC9]/20 cursor-default"
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
       <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#3F3F46] selection:bg-[#B45309] selection:text-white relative overflow-x-clip">
       {/* Dynamic Animated Canvas Grid Background */}
       <ConcreteGridBackground />
@@ -1528,9 +1569,19 @@ export function App() {
                       <h3 className="text-[#18181B] mb-4">Project Photography</h3>
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                         {activeProject.galleryImages.map((img, i) => (
-                          <div key={i} className="h-44 rounded-xl overflow-hidden border border-[#E5DEC9] bg-[#FAF7F2]">
-                            <img src={img} alt="Project detail" className="w-full h-full object-cover" />
-                          </div>
+                          <button
+                            type="button"
+                            key={i}
+                            onClick={() => setLightboxImage(img)}
+                            data-cursor="EXPAND"
+                            className="group relative h-44 rounded-xl overflow-hidden border border-[#E5DEC9] hover:border-[#B45309] bg-[#FAF7F2] cursor-pointer transition-all duration-200 hover:shadow-lg focus:outline-none"
+                          >
+                            <img
+                              src={img}
+                              alt={`${activeProject.title} photo ${i + 1}`}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            />
+                          </button>
                         ))}
                       </div>
                     </div>
