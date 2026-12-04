@@ -811,6 +811,9 @@ export const CLIENT_LOGOS = [
   { name: 'Midwest', image: '/assets/logo-midwest.png' },
   { name: 'Wills Bros', image: '/assets/logo-wills-bros.png' },
   { name: 'Tide Construction', image: '/assets/logo-tide.svg' },
+  { name: 'OBR Construction Group', image: '/assets/obr-construction-group.png' },
+  { name: 'R Partner', image: '/assets/r-partner-logo.png' },
+  { name: 'Midwest Est. 1977', image: '/assets/midwest-est-1977.png' },
 ];
 
 export const JOB_LISTINGS: JobListing[] = [
