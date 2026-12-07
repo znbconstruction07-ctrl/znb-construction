@@ -1243,11 +1243,17 @@ export function App() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-16">
                 {TEAM_DATA.map((member) => (
                   <div key={member.id} className="bg-[#FFFFFF] overflow-hidden border border-[#E5DEC9] rounded-2xl shadow-xl flex flex-col">
-                    <div className="h-80 overflow-hidden relative bg-[#F2ECE1]">
+                    <div className="h-80 sm:h-96 overflow-hidden relative bg-[#F2ECE1] flex items-center justify-center">
+                      <img 
+                        src={member.image} 
+                        alt=""
+                        aria-hidden="true"
+                        className="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-30 pointer-events-none" 
+                      />
                       <img 
                         src={member.image} 
                         alt={member.name} 
-                        className="w-full h-full object-cover object-top" 
+                        className="relative z-10 w-full h-full object-contain p-2" 
                       />
                     </div>
 
