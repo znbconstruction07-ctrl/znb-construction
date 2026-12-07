@@ -671,9 +671,8 @@ export const PROJECTS_DATA: CaseStudy[] = [
     client: 'Tide Construction',
     sector: 'High-Rise Residential RC Frame',
     status: 'Completed',
-    heroImage: '/assets/About-1.jpg',
+    heroImage: '/assets/installation-3.jpg',
     galleryImages: [
-      '/assets/About-1.jpg',
       '/assets/installation-3.jpg',
     ],
     summary:
