@@ -762,6 +762,15 @@ export const TEAM_DATA: TeamMember[] = [
     bio:
       'Zobe Naheed is a Director of ZNB Construction Ltd, holding a BSc Honours Degree in Computing. Co-founding the company in 2013, she directs commercial management, compliance, financial administration, and corporate governance, ensuring ZNB maintains robust contractual and operational standards across all UK schemes.',
   },
+  {
+    id: 'sai-prakash',
+    name: 'Sai Prakash',
+    role: 'Office Manager',
+    experienceYears: 5,
+    image: '/assets/sai-prakash.jpg',
+    bio:
+      'Sai Prakash serves as Office Manager at ZNB Construction Ltd with 5 years of experience in construction administration, workforce mobilisation, and operational coordination, supporting seamless day-to-day office and site logistics across UK projects.',
+  },
 ];
 
 export const TESTIMONIALS_DATA: Testimonial[] = [
