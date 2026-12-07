@@ -17,6 +17,8 @@ export interface TeamMember {
   qualifications?: string;
   bio: string;
   image: string;
+  email?: string;
+  linkedin?: string;
 }
 
 export interface CaseStudy {
@@ -749,6 +751,7 @@ export const TEAM_DATA: TeamMember[] = [
     role: 'Project Manager',
     experienceYears: 15,
     image: '/assets/Lucky-1.jpg',
+    email: 'Lucky@znbconstruction.co.uk',
     bio:
       'Surinder Pal Singh is the Project Manager of ZNB Construction Ltd with 15 years of continuous experience in the UK construction industry. Starting on site in concrete operations and progressing rapidly into site supervision, he led major structural contracts across Manchester before co-founding ZNB Construction Ltd in 2013. He oversees daily site operations, slipform logistics, and Tier-1 contractor coordination nationwide.',
   },
@@ -768,6 +771,8 @@ export const TEAM_DATA: TeamMember[] = [
     role: 'Office Manager',
     experienceYears: 5,
     image: '/assets/sai-prakash.jpg',
+    email: 'prakash@znbconstruction.co.uk',
+    linkedin: 'https://www.linkedin.com/in/sai-prakash-563b82189?utm_source=share_via&utm_content=profile&utm_medium=member_ios',
     bio:
       'Sai Prakash serves as Office Manager at ZNB Construction Ltd with 5 years of experience in construction administration, workforce mobilisation, and operational coordination, supporting seamless day-to-day office and site logistics across UK projects.',
   },

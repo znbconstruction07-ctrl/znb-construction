@@ -34,7 +34,8 @@ import {
   CLIENT_LOGOS, 
   JOB_LISTINGS,
   type ServiceItem,
-  type CaseStudy
+  type CaseStudy,
+  type TeamMember
 } from './data/siteData';
 import { ConcreteGridBackground } from './components/ConcreteGridBackground';
 import { ConcreteVolumeCalculator } from './components/ConcreteVolumeCalculator';
@@ -59,6 +60,7 @@ export function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
+  const [selectedTeamMember, setSelectedTeamMember] = useState<TeamMember | null>(null);
 
   useEffect(() => {
     if (!lightboxImage) return;
@@ -1240,43 +1242,178 @@ export function App() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-16">
-                {TEAM_DATA.map((member) => (
-                  <div key={member.id} className="bg-[#FFFFFF] overflow-hidden border border-[#E5DEC9] rounded-2xl shadow-xl flex flex-col">
-                    <div className="h-80 sm:h-96 overflow-hidden relative bg-[#F2ECE1] flex items-center justify-center">
-                      <img 
-                        src={member.image} 
-                        alt=""
-                        aria-hidden="true"
-                        className="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-30 pointer-events-none" 
-                      />
-                      <img 
-                        src={member.image} 
-                        alt={member.name} 
-                        className="relative z-10 w-full h-full object-contain p-2" 
-                      />
+              {/* Interactive Leadership Org Chart */}
+              {(() => {
+                const director = TEAM_DATA.find((m) => m.id === 'zobe-naheed') || TEAM_DATA[1];
+                const projectManager = TEAM_DATA.find((m) => m.id === 'lucky-singh') || TEAM_DATA[0];
+                const officeManager = TEAM_DATA.find((m) => m.id === 'sai-prakash') || TEAM_DATA[2];
+
+                return (
+                  <div className="max-w-3xl mx-auto mb-16 rounded-3xl bg-[#18181B] text-[#FAF7F2] p-8 sm:p-12 shadow-2xl border border-[#27272A]">
+                    <div className="text-center mb-10">
+                      <span className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#A1A1AA] block mb-2">
+                        ZNB CONSTRUCTION LTD
+                      </span>
+                      <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-1.5">
+                        Our Leadership Team
+                      </h2>
+                      <p className="text-xs sm:text-sm text-[#A1A1AA]">
+                        Experience. Leadership. Delivery.
+                      </p>
                     </div>
 
-                    <div className="p-8 flex-grow flex flex-col justify-between">
-                      <div>
-                        <span className="text-xs uppercase tracking-wider text-[#B45309] font-bold block mb-1.5 font-mono-tech">
-                          {member.role} {member.qualifications ? `• ${member.qualifications}` : ''}
-                        </span>
-                        <h3 className="text-xl sm:text-2xl font-extrabold text-[#18181B] uppercase mb-3">
-                          {member.name} {member.nickname ? `("${member.nickname}")` : ''}
-                        </h3>
-                        <p className="text-sm text-[#3F3F46] leading-relaxed mb-6">
-                          {member.bio}
-                        </p>
+                    {/* Org Chart Tree */}
+                    <div className="flex flex-col items-center">
+                      {/* Top Node: Director */}
+                      {director && (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedTeamMember(director)}
+                          className="w-full max-w-[230px] rounded-xl bg-[#27272A] hover:bg-[#323238] border border-[#3F3F46] hover:border-[#B45309] p-5 text-center transition-all duration-200 cursor-pointer group shadow-lg"
+                        >
+                          <Building2 className="w-6 h-6 text-[#FAF7F2] mx-auto mb-2.5 group-hover:text-[#D97706] transition-colors" />
+                          <div className="text-base font-bold text-white mb-0.5">Director</div>
+                          <div className="text-xs text-[#D4D4D8] mb-2">{director.name}</div>
+                          <div className="text-[11px] font-mono-tech text-[#A1A1AA] group-hover:text-[#D97706] transition-colors">
+                            View profile +
+                          </div>
+                        </button>
+                      )}
+
+                      {/* Connector Lines */}
+                      <div className="w-px h-7 bg-[#52525B]" />
+                      <div className="w-3/4 max-w-[360px] h-px bg-[#52525B]" />
+                      <div className="w-3/4 max-w-[360px] flex justify-between">
+                        <div className="w-px h-7 bg-[#52525B]" />
+                        <div className="w-px h-7 bg-[#52525B]" />
                       </div>
-                      <div className="pt-4 border-t border-[#E5DEC9] flex items-center justify-between text-xs text-[#645E55]">
-                        <span>Industry Experience</span>
-                        <span className="font-bold text-[#B45309] font-mono-tech">{member.experienceYears}+ Years</span>
+
+                      {/* Second Tier Nodes */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 w-full max-w-xl">
+                        {projectManager && (
+                          <button
+                            type="button"
+                            onClick={() => setSelectedTeamMember(projectManager)}
+                            className="rounded-xl bg-[#27272A] hover:bg-[#323238] border border-[#3F3F46] hover:border-[#B45309] p-5 text-center transition-all duration-200 cursor-pointer group shadow-lg"
+                          >
+                            <HardHat className="w-6 h-6 text-[#FAF7F2] mx-auto mb-2.5 group-hover:text-[#D97706] transition-colors" />
+                            <div className="text-base font-bold text-white mb-0.5">Project Manager</div>
+                            <div className="text-xs text-[#D4D4D8] mb-2">{projectManager.name}</div>
+                            <div className="text-[11px] font-mono-tech text-[#A1A1AA] group-hover:text-[#D97706] transition-colors">
+                              View profile +
+                            </div>
+                          </button>
+                        )}
+
+                        {officeManager && (
+                          <button
+                            type="button"
+                            onClick={() => setSelectedTeamMember(officeManager)}
+                            className="rounded-xl bg-[#B45309] hover:bg-[#92400E] border border-[#D97706]/50 p-5 text-center transition-all duration-200 cursor-pointer group shadow-lg"
+                          >
+                            <Users className="w-6 h-6 text-white mx-auto mb-2.5" />
+                            <div className="text-base font-bold text-white mb-0.5">Office Manager</div>
+                            <div className="text-xs text-[#FEF3C7] mb-2">{officeManager.name}</div>
+                            <div className="text-[11px] font-mono-tech text-white/90">
+                              View profile +
+                            </div>
+                          </button>
+                        )}
                       </div>
                     </div>
                   </div>
-                ))}
-              </div>
+                );
+              })()}
+
+              {/* Team Profile Modal */}
+              <AnimatePresence>
+                {selectedTeamMember && (
+                  <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.25 }}
+                    onClick={() => setSelectedTeamMember(null)}
+                    className="fixed inset-0 z-[240] bg-[#18181B]/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
+                  >
+                    <motion.div
+                      initial={{ scale: 0.94, opacity: 0, y: 16 }}
+                      animate={{ scale: 1, opacity: 1, y: 0 }}
+                      exit={{ scale: 0.94, opacity: 0, y: 16 }}
+                      transition={{ duration: 0.3, ease: ARCHITECTURAL_EASE }}
+                      onClick={(e) => e.stopPropagation()}
+                      className="relative w-full max-w-2xl bg-[#FFFFFF] border border-[#E5DEC9] rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto"
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setSelectedTeamMember(null)}
+                        aria-label="Close profile"
+                        className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-[#FAF7F2] border border-[#E5DEC9] text-[#18181B] hover:bg-[#B45309] hover:text-white flex items-center justify-center transition cursor-pointer"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+
+                      <div className="h-72 sm:h-80 overflow-hidden relative bg-[#F2ECE1] flex items-center justify-center">
+                        <img
+                          src={selectedTeamMember.image}
+                          alt=""
+                          aria-hidden="true"
+                          className="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-30 pointer-events-none"
+                        />
+                        <img
+                          src={selectedTeamMember.image}
+                          alt={selectedTeamMember.name}
+                          className="relative z-10 w-full h-full object-contain p-3"
+                        />
+                      </div>
+
+                      <div className="p-6 sm:p-8">
+                        <span className="text-xs uppercase tracking-wider text-[#B45309] font-bold block mb-1 font-mono-tech">
+                          {selectedTeamMember.role} {selectedTeamMember.qualifications ? `• ${selectedTeamMember.qualifications}` : ''}
+                        </span>
+                        <h3 className="text-2xl font-extrabold text-[#18181B] uppercase mb-3">
+                          {selectedTeamMember.name} {selectedTeamMember.nickname ? `("${selectedTeamMember.nickname}")` : ''}
+                        </h3>
+                        <p className="text-sm text-[#3F3F46] leading-relaxed mb-6">
+                          {selectedTeamMember.bio}
+                        </p>
+
+                        <div className="pt-4 border-t border-[#E5DEC9] flex flex-wrap items-center justify-between gap-4">
+                          <div className="text-xs text-[#645E55]">
+                            Industry Experience:{' '}
+                            <span className="font-bold text-[#B45309] font-mono-tech">
+                              {selectedTeamMember.experienceYears}+ Years
+                            </span>
+                          </div>
+
+                          <div className="flex flex-wrap items-center gap-2.5">
+                            {selectedTeamMember.email && (
+                              <a
+                                href={`mailto:${selectedTeamMember.email}`}
+                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#FAF7F2] hover:bg-[#B45309] text-[#18181B] hover:text-white border border-[#E5DEC9] hover:border-[#B45309] text-xs font-bold transition"
+                              >
+                                <Mail className="w-3.5 h-3.5" />
+                                <span>{selectedTeamMember.email}</span>
+                              </a>
+                            )}
+                            {selectedTeamMember.linkedin && (
+                              <a
+                                href={selectedTeamMember.linkedin}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#18181B] hover:bg-[#B45309] text-white text-xs font-bold transition"
+                              >
+                                <ExternalLink className="w-3.5 h-3.5" />
+                                <span>LinkedIn Profile</span>
+                              </a>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
               <div className="bg-[#FFFFFF] p-8 sm:p-10 rounded-2xl max-w-4xl mx-auto text-center border border-[#E5DEC9] shadow-xl">
                 <h3 className="text-[#18181B] uppercase mb-3">Expanding Our Workforce</h3>
