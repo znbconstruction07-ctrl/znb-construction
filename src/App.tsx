@@ -1309,12 +1309,12 @@ export function App() {
                           <button
                             type="button"
                             onClick={() => setSelectedTeamMember(officeManager)}
-                            className="rounded-xl bg-[#B45309] hover:bg-[#92400E] border border-[#D97706]/50 p-5 text-center transition-all duration-200 cursor-pointer group shadow-lg"
+                            className="rounded-xl bg-[#27272A] hover:bg-[#323238] border border-[#3F3F46] hover:border-[#B45309] p-5 text-center transition-all duration-200 cursor-pointer group shadow-lg"
                           >
-                            <Users className="w-6 h-6 text-white mx-auto mb-2.5" />
+                            <Users className="w-6 h-6 text-[#FAF7F2] mx-auto mb-2.5 group-hover:text-[#D97706] transition-colors" />
                             <div className="text-base font-bold text-white mb-0.5">Office Manager</div>
-                            <div className="text-xs text-[#FEF3C7] mb-2">{officeManager.name}</div>
-                            <div className="text-[11px] font-mono-tech text-white/90">
+                            <div className="text-xs text-[#D4D4D8] mb-2">{officeManager.name}</div>
+                            <div className="text-[11px] font-mono-tech text-[#A1A1AA] group-hover:text-[#D97706] transition-colors">
                               View profile +
                             </div>
                           </button>
