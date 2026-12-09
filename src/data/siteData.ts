@@ -822,7 +822,6 @@ export const CLIENT_LOGOS = [
   { name: 'Thames Formwork', image: '/assets/Layer-6-dark.png' },
   { name: 'MPB', image: '/assets/Layer-7-dark.png' },
   { name: 'Laing O’Rourke', image: '/assets/Layer-8-dark.png' },
-  { name: 'Midwest', image: '/assets/logo-midwest.png' },
   { name: 'Wills Bros', image: '/assets/logo-wills-bros.png' },
   { name: 'Tide Construction', image: '/assets/logo-tide.svg' },
   { name: 'OBR Construction Group', image: '/assets/obr-construction-group.png' },
