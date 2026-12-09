@@ -752,6 +752,7 @@ export const TEAM_DATA: TeamMember[] = [
     experienceYears: 15,
     image: '/assets/Lucky-1.jpg',
     email: 'Lucky@znbconstruction.co.uk',
+    linkedin: 'https://www.linkedin.com/in/lucky-singh-b53134171?utm_source=share_via&utm_content=profile&utm_medium=member_ios',
     bio:
       'Surinder Pal Singh is the Project Manager of ZNB Construction Ltd with 15 years of continuous experience in the UK construction industry. Starting on site in concrete operations and progressing rapidly into site supervision, he led major structural contracts across Manchester before co-founding ZNB Construction Ltd in 2013. He oversees daily site operations, slipform logistics, and Tier-1 contractor coordination nationwide.',
   },
