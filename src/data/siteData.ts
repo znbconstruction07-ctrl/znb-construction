@@ -432,7 +432,7 @@ export const PROJECTS_DATA: CaseStudy[] = [
     id: 'rockingham-street-london',
     title: 'Rockingham Street, Elephant & Castle',
     location: 'Elephant & Castle, London',
-    client: 'Tier-1 Main Contractor Package',
+    client: 'HG Construction',
     sector: 'Student Accommodation & Rail Infrastructure',
     status: 'Completed',
     value: '24-Storey RC Core Package',
